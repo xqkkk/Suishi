@@ -1,0 +1,119 @@
+.journal-view-tools { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--journal-line,#d9e2d4); }
+.journal-view-tools select { width: 100%; min-height: 38px; padding: 7px 10px; border: 1px solid #cad8c7; border-radius: 7px; background: #fffefa; color: #354f3d; font: inherit; font-size: 14px; }
+.journal-view-tools button { font-size: 12px; padding: 6px 9px; }
+.journal-native-editor { padding: 14px; margin: 0 0 14px; border: 1px solid #d8e2d0; border-radius: 9px; background: #f4f7ef; flex-shrink: 0; }
+.journal-native-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.journal-native-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 12px; color: #566d50; }
+.journal-native-field input,.journal-native-field select { width: 100%; min-width: 0; min-height: 36px; padding: 7px 9px; border: 1px solid #cddcc5; border-radius: 6px; background: #fff; color: #304b37; font: inherit; font-size: 13px; }
+.journal-native-field input[type=color] { padding: 3px; }
+.journal-native-field input:focus,.journal-native-field select:focus { outline: 2px solid #86a77a55; outline-offset: 1px; }
+.journal-native-more { margin-top: 13px; }
+.journal-native-more summary { cursor: pointer; color: #4c6750; font-size: 13px; padding: 4px 0; }
+.journal-native-more[open] > .journal-native-grid { margin-top: 12px; }
+.journal-primary-meta { flex:0 0 auto;border-top:1px solid var(--journal-line,#d9e2d4);padding-top:14px; }
+#diaryEditorOverlay .journal-primary-meta .journal-date-time-row { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;border:0;align-items:start; }
+/* 心情放在“心情、地点、天气与记录信息”折叠菜单的第一项。 */
+.journal-mood-grid { margin-bottom:12px; }
+#journalPrimaryMeta .diary-input { width:100%;min-width:0;max-width:100%; }
+.journal-primary-tags { display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px; }
+.journal-meta-label { width:100%;font-size:12px;color:var(--journal-muted,#65766a); }
+#journalPrimaryMeta #diaryEditorTags { width:100%; }
+/* 加标签框与上方标签同样大小，不跟“所有编辑框”字号走。 */
+#journalPrimaryMeta #diaryNewTag { width:150px;max-width:100%;height:28px;min-height:28px;padding:2px 10px;border-radius:6px;font-size:12px;line-height:1.4; }
+.journal-color-row { display:flex;align-items:center;gap:8px;min-width:0; }
+.journal-color-row input[type=color] { flex:1 1 auto; }
+.journal-color-reset { flex:none;white-space:nowrap; }
+.journal-color-reset:disabled { opacity:.45;cursor:default; }
+#diaryEditorOverlay details.journal-secondary { flex:0 0 auto;padding:0;margin:0;border:1px solid var(--journal-line,#d9e2d4);border-radius:9px;background:transparent; }
+.journal-secondary > summary { padding:12px 14px;cursor:pointer;color:var(--journal-ink,#294338);font-size:13px;font-weight:600; }
+.journal-secondary-body { padding:0 14px 14px; }
+.journal-secondary-body > .journal-inline-actions:first-child { margin-top:0; }
+.journal-display-grid,.journal-location-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.journal-location-grid > label:first-child { grid-column:1/-1; }
+.journal-section-count { margin-left:8px;font-weight:400;color:var(--journal-muted,#65766a); }
+.journal-editor-status { font-size:12px;color:var(--journal-ink,#294338);margin:8px 0 0; }
+.journal-editor-status:empty { display:none; }
+@media(max-width:520px) { #diaryEditorOverlay .journal-primary-meta .journal-date-time-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.journal-inline-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.journal-native-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #53694e; }
+.journal-native-check input { accent-color: var(--accent); }
+.journal-record-info,.journal-context-hint { font-size: 12px; color: #66785d; line-height: 1.6; margin: 10px 0 0; }
+.journal-context-hint:empty { display: none; }
+.journal-context-hint button { margin: 6px 6px 0 0; }
+.journal-card-context { color: #698064; font-size: 12px; line-height: 1.5; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 4px 0 8px; }
+.journal-pin-badge { display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:3px 8px;min-height:23px;border:1px solid #a9c7ba;border-radius:6px;background:#e0eee7;color:#315f4f;font-size:12px;font-weight:650;line-height:1.2;white-space:nowrap; }
+.journal-pin-badge svg { width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
+body[data-journal-theme] #diaryOverlay .diary-card.is-pinned { border-left:3px solid #5b8a77; }
+body[data-journal-theme="dark"] #diaryOverlay .diary-card.is-pinned { border-left-color:#93bda9; }
+body[data-journal-theme="dark"] .journal-pin-badge { color:#def0e7;background:#314a41;border-color:#567d6e; }
+.journal-read-preview { min-height: 240px; flex: 1; padding: 16px; overflow-y: auto; border: 1px solid #dce4d7; border-radius: 7px; background: #fffefa; font-size: var(--diary-font-size,15px); line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.journal-read-preview h1,.journal-read-preview h2,.journal-read-preview h3 { margin: 12px 0; line-height: 1.4; }
+.journal-read-preview p { margin: 0 0 12px; }
+.journal-read-preview img { max-width: 100%; }
+.journal-read-preview code { background: #edf2e8; border-radius: 3px; padding: 2px 4px; }
+.journal-read-preview pre { overflow: auto; padding: 12px; background: #edf2e8; }
+.journal-read-preview blockquote { margin: 12px 0; padding-left: 14px; border-left: 3px solid #9eb696; color: #60775a; }
+.journal-attachments { display: flex; flex-direction: column; gap: 8px; }
+.journal-attachment-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px; border: 1px solid #dce4d5; border-radius: 7px; }
+.journal-attachment-row button:first-child { flex: 1; text-align: left; overflow-wrap: anywhere; }
+.journal-attachment-viewer { position: fixed; inset: 0; z-index: 5500; background: #132219c9; display: grid; place-items: center; padding: 22px; }
+.journal-attachment-viewer-box { width: min(900px,100%); max-height: calc(100vh - 44px); overflow: auto; background: #fafaf6; border-radius: 12px; padding: 18px; }
+.journal-attachment-viewer-box > img,.journal-attachment-viewer-box > video { display: block; max-width: 100%; max-height: calc(100vh - 140px); margin: 14px auto 0; }
+.journal-attachment-viewer-box > audio { display: block; width: 100%; margin: 22px 0; }
+.journal-attachment-viewer-box .journal-inline-actions { margin-top: 0; }
+#journalMediaTools { margin:0; }
+#journalAttachmentSection :is(.journal-tool-button,.journal-editor-more) { box-sizing:border-box;min-height:36px;height:36px;padding:7px 10px;font:inherit;font-size:13px;line-height:20px;white-space:nowrap; }
+#journalMediaTools > button { flex:0 0 108px; }
+#journalEditorTools { margin-top:12px;padding-top:12px;border-top:1px solid var(--journal-line,#d9e2d4); }
+#journalEditorTools [hidden] { display:none!important; }
+#journalAttachmentSection .diary-images:empty,#journalAttachmentList:empty,#diaryImageHint:empty { display:none; }
+@media(max-width:680px) { .journal-native-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .journal-native-editor { padding: 10px; } }
+
+.journal-editor-more { min-height:34px; padding:6px 10px; border:1px solid #d5ded2; border-radius:6px; background:#f4f7ef; color:#3d5e4a; font:inherit; font-size:13px; }
+body[data-journal-theme="dark"] :is(.journal-native-editor,.journal-read-preview,.journal-tool-button,.journal-editor-more,.journal-stat-card,.journal-photo-day) { background:var(--journal-paper); color:var(--journal-ink); border-color:var(--journal-line); }
+body[data-journal-theme="dark"] :is(.journal-native-field,.journal-native-more summary,.journal-native-check,.journal-record-info,.journal-context-hint,.journal-card-context) { color:var(--journal-muted); }
+.journal-record-kind { display:flex; gap:4px; width:100%; }
+.journal-record-kind button { flex:1; }
+.journal-record-kind button[aria-pressed=true] { background:var(--accent,#3e6b61); color:white; }
+.journal-event-summary { margin:7px 0; color:var(--journal-ink,#294e42); font-weight:600; }
+.journal-linked-events { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.journal-event-type-picker { width:100%; min-height:42px; padding:8px; font:inherit; border:1px solid var(--journal-line); border-radius:6px; background:var(--journal-paper); color:var(--journal-ink); }
+.diary-image-box:has(.diary-image-insert) { margin-bottom:24px; overflow:visible; }
+.diary-image-insert { position:absolute; bottom:-24px; left:0; width:100%; padding:3px 0; font-size:11px; line-height:18px; border:0; background:transparent; color:var(--accent,#3e6b61); cursor:pointer; }
+.calendar-journal-section { margin-top:16px;padding-top:14px;border-top:1px solid var(--journal-line,#d1ddd4); }
+#diaryEditorOverlay { z-index:5100; }
+#imageViewer { z-index:5600; }
+.calendar-journal-link { display:flex;justify-content:flex-start;gap:8px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.5; }
+#calendarJournalSection .calendar-journal-link > input[type="checkbox"] { flex:0 0 18px; width:18px; height:18px; min-width:18px; min-height:18px; max-width:18px; padding:0; margin:2px 0 0; appearance:auto; accent-color:var(--accent,#3e6b61); }
+#calendarJournalSection .calendar-journal-link > span { flex:0 1 auto; min-width:0; text-align:left; }
+.calendar-journal-section>small { display:block;margin:6px 0 14px;color:var(--journal-muted,#65766a);font-size:12px; }
+.calendar-journal-heading { display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px; }
+.calendar-journal-open { border:1px solid var(--journal-line,#d1ddd4);border-radius:6px;background:transparent;color:var(--accent,#3e6b61);padding:6px 9px;min-height:32px;cursor:pointer;font:inherit;font-size:12px; }
+.calendar-journal-list { display:flex;flex-direction:column;gap:8px;max-height:240px;overflow:auto;margin-top:10px; }
+.calendar-journal-card { padding:10px 12px;border:1px solid var(--journal-line,#d1ddd4);border-radius:8px;background:var(--journal-paper,#fffefa); }
+.calendar-journal-body { margin-top:7px;max-height:160px;overflow:auto;overflow-wrap:anywhere;font-size:13px;line-height:1.7; }
+.calendar-journal-empty,#calendarJournalStatus { font-size:12px;color:var(--journal-muted,#65766a);margin:8px 0 0; }
+.journal-locked .chronicle-emoji-picker { display:none; }
+
+/* Writing comes first; auxiliary fields follow the body in DOM and tab order. */
+#diaryEditorOverlay .diary-editor-body { gap:14px; }
+#diaryEditorOverlay #diaryTitle { flex:0 0 auto; width:100%; min-width:0; min-height:58px; padding:9px 2px 13px; border:0; border-bottom:1px solid var(--journal-line); border-radius:0; font-family:var(--diary-font-family); font-size:26px; line-height:1.4; font-weight:700; letter-spacing:-.025em; color:var(--journal-ink); background:transparent; }
+#diaryEditorOverlay #diaryTitle::placeholder { color:var(--journal-muted); opacity:.7; }
+#diaryEditorOverlay :is(#diaryContent,#journalReadPreview) { flex:0 0 auto; width:100%; height:clamp(260px,43vh,520px); min-height:240px; padding:16px; tab-size:4; }
+#diaryEditorOverlay #journalNativeEditor { margin:0; }
+#diaryEditorOverlay .diary-details-row { padding-top:12px; border-top:1px solid var(--journal-line); }
+#diaryOverlay .diary-card { margin:0 0 12px; padding:16px 18px; border:1px solid var(--journal-line,#d1ddd4); border-radius:12px; background:var(--journal-paper,#fffefa); box-shadow:0 2px 5px #14291a09; overflow-wrap:anywhere; }
+#diaryOverlay .diary-card:hover { transform:none; border-color:var(--accent,#3e6b61); box-shadow:0 3px 10px #14291a10; }
+@media(max-width:680px) {
+    #diaryEditorOverlay #diaryTitle { font-size:22px; min-height:52px; }
+    #diaryOverlay .diary-card { padding:14px; margin-bottom:12px; }
+    #diaryEditorOverlay :is(#diaryContent,#journalReadPreview) { padding:12px; }
+}
+
+/* 心情：下拉选择，选“自定义…”时下方出现输入框（与手机端共用 shared/mood-picker.js）。 */
+.chronicle-mood-custom{display:block;width:100%;margin-top:6px;box-sizing:border-box}
+.chronicle-mood-custom[hidden]{display:none}
+
+/* 2026-11 信息密度（电脑端只做保守收紧）：日记卡片内边距 16px 18px → 13px 16px，卡片间距 12 → 8px。 */
+#diaryOverlay .diary-card { margin-bottom:8px; padding:13px 16px; }
+@media(max-width:680px) { #diaryOverlay .diary-card { padding:12px 14px; margin-bottom:8px; } }

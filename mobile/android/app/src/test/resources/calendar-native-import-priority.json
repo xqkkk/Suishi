@@ -1,0 +1,820 @@
+{
+  "cases": [
+    {
+      "name": "edited",
+      "docs": [
+        {
+          "version": 2,
+          "tables": {},
+          "tags": {},
+          "diary": {
+            "entries": {},
+            "categories": {},
+            "tags": {}
+          },
+          "usage": {},
+          "usageAnchor": null,
+          "calendarMetadata": {
+            "a": {
+              "2026-10-5": {
+                "version": 1,
+                "values": {
+                  "[\"modifiedAt\"]": 20,
+                  "[\"location\",\"address\"]": "人工最新地点",
+                  "[\"location\",\"latitude\"]": 1,
+                  "[\"location\",\"longitude\"]": 2
+                },
+                "details": {
+                  "modifiedAt": 20,
+                  "location": {
+                    "address": "人工最新地点",
+                    "latitude": 1,
+                    "longitude": 2
+                  }
+                },
+                "clocks": {
+                  "[\"modifiedAt\"]": 20,
+                  "[\"location\",\"address\"]": 20,
+                  "[\"location\",\"latitude\"]": 10,
+                  "[\"location\",\"longitude\"]": 10
+                },
+                "sources": [],
+                "updatedAt": 20
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "tables": {},
+          "tags": {},
+          "diary": {
+            "entries": {},
+            "categories": {},
+            "tags": {}
+          },
+          "usage": {},
+          "usageAnchor": null,
+          "calendarMetadata": {
+            "a": {
+              "2026-10-5": {
+                "version": 1,
+                "values": {
+                  "[\"location\",\"address\"]": "历史地点甲",
+                  "[\"location\",\"latitude\"]": 9,
+                  "[\"location\",\"longitude\"]": 8,
+                  "[\"weather\",\"temperature\"]": "12"
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点甲",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "12"
+                  }
+                },
+                "clocks": {
+                  "[\"location\",\"address\"]": 0,
+                  "[\"location\",\"latitude\"]": 0,
+                  "[\"location\",\"longitude\"]": 0,
+                  "[\"weather\",\"temperature\"]": 0
+                },
+                "sources": [
+                  {
+                    "id": "diary:1",
+                    "snapshot": {
+                      "content": "合成完整原文 1",
+                      "unknown": {
+                        "preserve": true
+                      }
+                    },
+                    "details": {
+                      "location": {
+                        "address": "历史地点乙",
+                        "latitude": 9,
+                        "longitude": 8
+                      },
+                      "weather": {
+                        "temperature": "13"
+                      }
+                    },
+                    "importedAt": 1000001
+                  },
+                  {
+                    "id": "diary:0",
+                    "snapshot": {
+                      "content": "合成完整原文 0",
+                      "unknown": {
+                        "preserve": true
+                      }
+                    },
+                    "details": {
+                      "location": {
+                        "address": "历史地点甲",
+                        "latitude": 9,
+                        "longitude": 8
+                      },
+                      "weather": {
+                        "temperature": "12"
+                      }
+                    },
+                    "importedAt": 1000000
+                  }
+                ],
+                "updatedAt": 1000001
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "a": {
+          "2026-10-5": {
+            "version": 1,
+            "values": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": "人工最新地点",
+              "[\"location\",\"latitude\"]": 1,
+              "[\"location\",\"longitude\"]": 2,
+              "[\"weather\",\"temperature\"]": "12"
+            },
+            "details": {
+              "modifiedAt": 20,
+              "location": {
+                "address": "人工最新地点",
+                "latitude": 1,
+                "longitude": 2
+              },
+              "weather": {
+                "temperature": "12"
+              }
+            },
+            "clocks": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": 20,
+              "[\"location\",\"latitude\"]": 10,
+              "[\"location\",\"longitude\"]": 10,
+              "[\"weather\",\"temperature\"]": 0
+            },
+            "sources": [
+              {
+                "id": "diary:1",
+                "snapshot": {
+                  "content": "合成完整原文 1",
+                  "unknown": {
+                    "preserve": true
+                  }
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点乙",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "13"
+                  }
+                },
+                "importedAt": 1000001
+              },
+              {
+                "id": "diary:0",
+                "snapshot": {
+                  "content": "合成完整原文 0",
+                  "unknown": {
+                    "preserve": true
+                  }
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点甲",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "12"
+                  }
+                },
+                "importedAt": 1000000
+              }
+            ],
+            "updatedAt": 1000001
+          }
+        }
+      }
+    },
+    {
+      "name": "leaf-clear",
+      "docs": [
+        {
+          "version": 2,
+          "tables": {},
+          "tags": {},
+          "diary": {
+            "entries": {},
+            "categories": {},
+            "tags": {}
+          },
+          "usage": {},
+          "usageAnchor": null,
+          "calendarMetadata": {
+            "a": {
+              "2026-10-5": {
+                "version": 1,
+                "values": {
+                  "[\"modifiedAt\"]": 20,
+                  "[\"location\",\"address\"]": "",
+                  "[\"location\",\"latitude\"]": 1,
+                  "[\"location\",\"longitude\"]": 2
+                },
+                "details": {
+                  "modifiedAt": 20,
+                  "location": {
+                    "address": "",
+                    "latitude": 1,
+                    "longitude": 2
+                  }
+                },
+                "clocks": {
+                  "[\"modifiedAt\"]": 20,
+                  "[\"location\",\"address\"]": 20,
+                  "[\"location\",\"latitude\"]": 10,
+                  "[\"location\",\"longitude\"]": 10
+                },
+                "sources": [],
+                "updatedAt": 20
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "tables": {},
+          "tags": {},
+          "diary": {
+            "entries": {},
+            "categories": {},
+            "tags": {}
+          },
+          "usage": {},
+          "usageAnchor": null,
+          "calendarMetadata": {
+            "a": {
+              "2026-10-5": {
+                "version": 1,
+                "values": {
+                  "[\"location\",\"address\"]": "历史地点甲",
+                  "[\"location\",\"latitude\"]": 9,
+                  "[\"location\",\"longitude\"]": 8,
+                  "[\"weather\",\"temperature\"]": "12"
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点甲",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "12"
+                  }
+                },
+                "clocks": {
+                  "[\"location\",\"address\"]": 0,
+                  "[\"location\",\"latitude\"]": 0,
+                  "[\"location\",\"longitude\"]": 0,
+                  "[\"weather\",\"temperature\"]": 0
+                },
+                "sources": [
+                  {
+                    "id": "diary:1",
+                    "snapshot": {
+                      "content": "合成完整原文 1",
+                      "unknown": {
+                        "preserve": true
+                      }
+                    },
+                    "details": {
+                      "location": {
+                        "address": "历史地点乙",
+                        "latitude": 9,
+                        "longitude": 8
+                      },
+                      "weather": {
+                        "temperature": "13"
+                      }
+                    },
+                    "importedAt": 1000001
+                  },
+                  {
+                    "id": "diary:0",
+                    "snapshot": {
+                      "content": "合成完整原文 0",
+                      "unknown": {
+                        "preserve": true
+                      }
+                    },
+                    "details": {
+                      "location": {
+                        "address": "历史地点甲",
+                        "latitude": 9,
+                        "longitude": 8
+                      },
+                      "weather": {
+                        "temperature": "12"
+                      }
+                    },
+                    "importedAt": 1000000
+                  }
+                ],
+                "updatedAt": 1000001
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "a": {
+          "2026-10-5": {
+            "version": 1,
+            "values": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": "",
+              "[\"location\",\"latitude\"]": 1,
+              "[\"location\",\"longitude\"]": 2,
+              "[\"weather\",\"temperature\"]": "12"
+            },
+            "details": {
+              "modifiedAt": 20,
+              "location": {
+                "address": "",
+                "latitude": 1,
+                "longitude": 2
+              },
+              "weather": {
+                "temperature": "12"
+              }
+            },
+            "clocks": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": 20,
+              "[\"location\",\"latitude\"]": 10,
+              "[\"location\",\"longitude\"]": 10,
+              "[\"weather\",\"temperature\"]": 0
+            },
+            "sources": [
+              {
+                "id": "diary:1",
+                "snapshot": {
+                  "content": "合成完整原文 1",
+                  "unknown": {
+                    "preserve": true
+                  }
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点乙",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "13"
+                  }
+                },
+                "importedAt": 1000001
+              },
+              {
+                "id": "diary:0",
+                "snapshot": {
+                  "content": "合成完整原文 0",
+                  "unknown": {
+                    "preserve": true
+                  }
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点甲",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "12"
+                  }
+                },
+                "importedAt": 1000000
+              }
+            ],
+            "updatedAt": 1000001
+          }
+        }
+      }
+    },
+    {
+      "name": "parent-clear",
+      "docs": [
+        {
+          "version": 2,
+          "tables": {},
+          "tags": {},
+          "diary": {
+            "entries": {},
+            "categories": {},
+            "tags": {}
+          },
+          "usage": {},
+          "usageAnchor": null,
+          "calendarMetadata": {
+            "a": {
+              "2026-10-5": {
+                "version": 1,
+                "values": {
+                  "[\"modifiedAt\"]": 20,
+                  "[\"location\",\"address\"]": "已知地点",
+                  "[\"location\",\"latitude\"]": 1,
+                  "[\"location\",\"longitude\"]": 2,
+                  "[\"location\"]": null
+                },
+                "details": {
+                  "location": null,
+                  "modifiedAt": 20
+                },
+                "clocks": {
+                  "[\"modifiedAt\"]": 20,
+                  "[\"location\",\"address\"]": 10,
+                  "[\"location\",\"latitude\"]": 10,
+                  "[\"location\",\"longitude\"]": 10,
+                  "[\"location\"]": 20
+                },
+                "sources": [],
+                "updatedAt": 20
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "tables": {},
+          "tags": {},
+          "diary": {
+            "entries": {},
+            "categories": {},
+            "tags": {}
+          },
+          "usage": {},
+          "usageAnchor": null,
+          "calendarMetadata": {
+            "a": {
+              "2026-10-5": {
+                "version": 1,
+                "values": {
+                  "[\"location\",\"address\"]": "历史地点甲",
+                  "[\"location\",\"latitude\"]": 9,
+                  "[\"location\",\"longitude\"]": 8,
+                  "[\"weather\",\"temperature\"]": "12"
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点甲",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "12"
+                  }
+                },
+                "clocks": {
+                  "[\"location\",\"address\"]": 0,
+                  "[\"location\",\"latitude\"]": 0,
+                  "[\"location\",\"longitude\"]": 0,
+                  "[\"weather\",\"temperature\"]": 0
+                },
+                "sources": [
+                  {
+                    "id": "diary:1",
+                    "snapshot": {
+                      "content": "合成完整原文 1",
+                      "unknown": {
+                        "preserve": true
+                      }
+                    },
+                    "details": {
+                      "location": {
+                        "address": "历史地点乙",
+                        "latitude": 9,
+                        "longitude": 8
+                      },
+                      "weather": {
+                        "temperature": "13"
+                      }
+                    },
+                    "importedAt": 1000001
+                  },
+                  {
+                    "id": "diary:0",
+                    "snapshot": {
+                      "content": "合成完整原文 0",
+                      "unknown": {
+                        "preserve": true
+                      }
+                    },
+                    "details": {
+                      "location": {
+                        "address": "历史地点甲",
+                        "latitude": 9,
+                        "longitude": 8
+                      },
+                      "weather": {
+                        "temperature": "12"
+                      }
+                    },
+                    "importedAt": 1000000
+                  }
+                ],
+                "updatedAt": 1000001
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "a": {
+          "2026-10-5": {
+            "version": 1,
+            "values": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": "已知地点",
+              "[\"location\",\"latitude\"]": 1,
+              "[\"location\",\"longitude\"]": 2,
+              "[\"location\"]": null,
+              "[\"weather\",\"temperature\"]": "12"
+            },
+            "details": {
+              "location": null,
+              "modifiedAt": 20,
+              "weather": {
+                "temperature": "12"
+              }
+            },
+            "clocks": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": 10,
+              "[\"location\",\"latitude\"]": 10,
+              "[\"location\",\"longitude\"]": 10,
+              "[\"location\"]": 20,
+              "[\"weather\",\"temperature\"]": 0
+            },
+            "sources": [
+              {
+                "id": "diary:1",
+                "snapshot": {
+                  "content": "合成完整原文 1",
+                  "unknown": {
+                    "preserve": true
+                  }
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点乙",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "13"
+                  }
+                },
+                "importedAt": 1000001
+              },
+              {
+                "id": "diary:0",
+                "snapshot": {
+                  "content": "合成完整原文 0",
+                  "unknown": {
+                    "preserve": true
+                  }
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点甲",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "12"
+                  }
+                },
+                "importedAt": 1000000
+              }
+            ],
+            "updatedAt": 1000001
+          }
+        }
+      }
+    },
+    {
+      "name": "latitude-clear",
+      "docs": [
+        {
+          "version": 2,
+          "tables": {},
+          "tags": {},
+          "diary": {
+            "entries": {},
+            "categories": {},
+            "tags": {}
+          },
+          "usage": {},
+          "usageAnchor": null,
+          "calendarMetadata": {
+            "a": {
+              "2026-10-5": {
+                "version": 1,
+                "values": {
+                  "[\"modifiedAt\"]": 20,
+                  "[\"location\",\"address\"]": "已知地点",
+                  "[\"location\",\"latitude\"]": null,
+                  "[\"location\",\"longitude\"]": 2
+                },
+                "details": {
+                  "modifiedAt": 20,
+                  "location": {
+                    "address": "已知地点",
+                    "latitude": null,
+                    "longitude": 2
+                  }
+                },
+                "clocks": {
+                  "[\"modifiedAt\"]": 20,
+                  "[\"location\",\"address\"]": 10,
+                  "[\"location\",\"latitude\"]": 20,
+                  "[\"location\",\"longitude\"]": 10
+                },
+                "sources": [],
+                "updatedAt": 20
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "tables": {},
+          "tags": {},
+          "diary": {
+            "entries": {},
+            "categories": {},
+            "tags": {}
+          },
+          "usage": {},
+          "usageAnchor": null,
+          "calendarMetadata": {
+            "a": {
+              "2026-10-5": {
+                "version": 1,
+                "values": {
+                  "[\"location\",\"address\"]": "历史地点甲",
+                  "[\"location\",\"latitude\"]": 9,
+                  "[\"location\",\"longitude\"]": 8,
+                  "[\"weather\",\"temperature\"]": "12"
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点甲",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "12"
+                  }
+                },
+                "clocks": {
+                  "[\"location\",\"address\"]": 0,
+                  "[\"location\",\"latitude\"]": 0,
+                  "[\"location\",\"longitude\"]": 0,
+                  "[\"weather\",\"temperature\"]": 0
+                },
+                "sources": [
+                  {
+                    "id": "diary:1",
+                    "snapshot": {
+                      "content": "合成完整原文 1",
+                      "unknown": {
+                        "preserve": true
+                      }
+                    },
+                    "details": {
+                      "location": {
+                        "address": "历史地点乙",
+                        "latitude": 9,
+                        "longitude": 8
+                      },
+                      "weather": {
+                        "temperature": "13"
+                      }
+                    },
+                    "importedAt": 1000001
+                  },
+                  {
+                    "id": "diary:0",
+                    "snapshot": {
+                      "content": "合成完整原文 0",
+                      "unknown": {
+                        "preserve": true
+                      }
+                    },
+                    "details": {
+                      "location": {
+                        "address": "历史地点甲",
+                        "latitude": 9,
+                        "longitude": 8
+                      },
+                      "weather": {
+                        "temperature": "12"
+                      }
+                    },
+                    "importedAt": 1000000
+                  }
+                ],
+                "updatedAt": 1000001
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "a": {
+          "2026-10-5": {
+            "version": 1,
+            "values": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": "已知地点",
+              "[\"location\",\"latitude\"]": null,
+              "[\"location\",\"longitude\"]": 2,
+              "[\"weather\",\"temperature\"]": "12"
+            },
+            "details": {
+              "modifiedAt": 20,
+              "location": {
+                "address": "已知地点",
+                "latitude": null,
+                "longitude": 2
+              },
+              "weather": {
+                "temperature": "12"
+              }
+            },
+            "clocks": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": 10,
+              "[\"location\",\"latitude\"]": 20,
+              "[\"location\",\"longitude\"]": 10,
+              "[\"weather\",\"temperature\"]": 0
+            },
+            "sources": [
+              {
+                "id": "diary:1",
+                "snapshot": {
+                  "content": "合成完整原文 1",
+                  "unknown": {
+                    "preserve": true
+                  }
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点乙",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "13"
+                  }
+                },
+                "importedAt": 1000001
+              },
+              {
+                "id": "diary:0",
+                "snapshot": {
+                  "content": "合成完整原文 0",
+                  "unknown": {
+                    "preserve": true
+                  }
+                },
+                "details": {
+                  "location": {
+                    "address": "历史地点甲",
+                    "latitude": 9,
+                    "longitude": 8
+                  },
+                  "weather": {
+                    "temperature": "12"
+                  }
+                },
+                "importedAt": 1000000
+              }
+            ],
+            "updatedAt": 1000001
+          }
+        }
+      }
+    }
+  ]
+}

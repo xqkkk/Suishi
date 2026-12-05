@@ -1,0 +1,344 @@
+{
+  "docs": [
+    {
+      "version": 2,
+      "tables": {
+        "a": {
+          "name": "A",
+          "order": 0,
+          "updatedAt": 1,
+          "days": {
+            "2026-10-5": {
+              "color": "green",
+              "text": "synthetic",
+              "tags": [],
+              "updatedAt": 1
+            }
+          },
+          "dayTodos": {},
+          "todos": {}
+        }
+      },
+      "tags": {},
+      "diary": {
+        "entries": {},
+        "categories": {},
+        "tags": {}
+      },
+      "usage": {},
+      "usageAnchor": null,
+      "calendarMetadata": {
+        "a": {
+          "2026-10-5": {
+            "version": 1,
+            "values": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": "A",
+              "[\"location\",\"latitude\"]": 1,
+              "[\"location\",\"longitude\"]": 2,
+              "[\"weather\",\"condition\"]": "sun",
+              "[\"weather\",\"temperature\"]": "25",
+              "[\"location\"]": null
+            },
+            "details": {
+              "location": null,
+              "modifiedAt": 20,
+              "weather": {
+                "condition": "sun",
+                "temperature": "25"
+              }
+            },
+            "clocks": {
+              "[\"modifiedAt\"]": 20,
+              "[\"location\",\"address\"]": 10,
+              "[\"location\",\"latitude\"]": 10,
+              "[\"location\",\"longitude\"]": 10,
+              "[\"weather\",\"condition\"]": 10,
+              "[\"weather\",\"temperature\"]": 20,
+              "[\"location\"]": 20
+            },
+            "sources": [
+              {
+                "id": "same-source",
+                "entryId": "one",
+                "snapshot": {
+                  "content": "版本一",
+                  "unknown": {
+                    "nested": [
+                      1,
+                      true,
+                      null
+                    ]
+                  }
+                },
+                "details": {
+                  "occurredAt": 1
+                },
+                "importedAt": 30
+              }
+            ],
+            "updatedAt": 30
+          }
+        }
+      }
+    },
+    {
+      "version": 2,
+      "tables": {
+        "a": {
+          "name": "A",
+          "order": 0,
+          "updatedAt": 1,
+          "days": {
+            "2026-10-5": {
+              "color": "green",
+              "text": "synthetic",
+              "tags": [],
+              "updatedAt": 1
+            }
+          },
+          "dayTodos": {},
+          "todos": {}
+        }
+      },
+      "tags": {},
+      "diary": {
+        "entries": {},
+        "categories": {},
+        "tags": {}
+      },
+      "usage": {},
+      "usageAnchor": null,
+      "calendarMetadata": {
+        "a": {
+          "2026-10-5": {
+            "version": 1,
+            "values": {
+              "[\"modifiedAt\"]": 21,
+              "[\"location\",\"address\"]": "B",
+              "[\"location\",\"latitude\"]": 1,
+              "[\"location\",\"longitude\"]": 2,
+              "[\"weather\",\"condition\"]": "rain",
+              "[\"weather\",\"temperature\"]": "20"
+            },
+            "details": {
+              "modifiedAt": 21,
+              "location": {
+                "address": "B",
+                "latitude": 1,
+                "longitude": 2
+              },
+              "weather": {
+                "condition": "rain",
+                "temperature": "20"
+              }
+            },
+            "clocks": {
+              "[\"modifiedAt\"]": 21,
+              "[\"location\",\"address\"]": 21,
+              "[\"location\",\"latitude\"]": 10,
+              "[\"location\",\"longitude\"]": 10,
+              "[\"weather\",\"condition\"]": 21,
+              "[\"weather\",\"temperature\"]": 10
+            },
+            "sources": [
+              {
+                "id": "same-source",
+                "entryId": "one",
+                "snapshot": {
+                  "content": "版本一",
+                  "unknown": {
+                    "nested": [
+                      1,
+                      true,
+                      null
+                    ]
+                  }
+                },
+                "details": {
+                  "occurredAt": 1
+                },
+                "importedAt": 31
+              }
+            ],
+            "updatedAt": 31
+          }
+        }
+      }
+    },
+    {
+      "version": 2,
+      "tables": {
+        "a": {
+          "name": "A",
+          "order": 0,
+          "updatedAt": 1,
+          "days": {
+            "2026-10-5": {
+              "color": "green",
+              "text": "synthetic",
+              "tags": [],
+              "updatedAt": 1
+            }
+          },
+          "dayTodos": {},
+          "todos": {}
+        }
+      },
+      "tags": {},
+      "diary": {
+        "entries": {},
+        "categories": {},
+        "tags": {}
+      },
+      "usage": {},
+      "usageAnchor": null,
+      "calendarMetadata": {
+        "a": {
+          "2026-10-5": {
+            "version": 1,
+            "values": {
+              "[\"modifiedAt\"]": 22,
+              "[\"location\",\"address\"]": "A",
+              "[\"location\",\"latitude\"]": 1,
+              "[\"location\",\"longitude\"]": 2,
+              "[\"weather\",\"condition\"]": "sun",
+              "[\"weather\",\"temperature\"]": "20",
+              "[\"device\",\"name\"]": "Synthetic fold",
+              "[\"device\",\"platform\"]": "android"
+            },
+            "details": {
+              "modifiedAt": 22,
+              "device": {
+                "name": "Synthetic fold",
+                "platform": "android"
+              },
+              "location": {
+                "address": "A",
+                "latitude": 1,
+                "longitude": 2
+              },
+              "weather": {
+                "condition": "sun",
+                "temperature": "20"
+              }
+            },
+            "clocks": {
+              "[\"modifiedAt\"]": 22,
+              "[\"location\",\"address\"]": 10,
+              "[\"location\",\"latitude\"]": 10,
+              "[\"location\",\"longitude\"]": 10,
+              "[\"weather\",\"condition\"]": 10,
+              "[\"weather\",\"temperature\"]": 10,
+              "[\"device\",\"name\"]": 22,
+              "[\"device\",\"platform\"]": 22
+            },
+            "sources": [
+              {
+                "id": "same-source",
+                "entryId": "one",
+                "snapshot": {
+                  "content": "版本二\r\n原文",
+                  "unknown": {
+                    "nested": [
+                      1,
+                      true,
+                      null
+                    ]
+                  }
+                },
+                "details": {
+                  "occurredAt": 1
+                },
+                "importedAt": 32
+              }
+            ],
+            "updatedAt": 32
+          }
+        }
+      }
+    }
+  ],
+  "expected": {
+    "a": {
+      "2026-10-5": {
+        "version": 1,
+        "values": {
+          "[\"modifiedAt\"]": 22,
+          "[\"location\",\"address\"]": "B",
+          "[\"location\",\"latitude\"]": 1,
+          "[\"location\",\"longitude\"]": 2,
+          "[\"weather\",\"condition\"]": "rain",
+          "[\"weather\",\"temperature\"]": "25",
+          "[\"location\"]": null,
+          "[\"device\",\"name\"]": "Synthetic fold",
+          "[\"device\",\"platform\"]": "android"
+        },
+        "details": {
+          "location": {
+            "address": "B"
+          },
+          "modifiedAt": 22,
+          "device": {
+            "name": "Synthetic fold",
+            "platform": "android"
+          },
+          "weather": {
+            "condition": "rain",
+            "temperature": "25"
+          }
+        },
+        "clocks": {
+          "[\"modifiedAt\"]": 22,
+          "[\"location\",\"address\"]": 21,
+          "[\"location\",\"latitude\"]": 10,
+          "[\"location\",\"longitude\"]": 10,
+          "[\"weather\",\"condition\"]": 21,
+          "[\"weather\",\"temperature\"]": 20,
+          "[\"location\"]": 20,
+          "[\"device\",\"name\"]": 22,
+          "[\"device\",\"platform\"]": 22
+        },
+        "sources": [
+          {
+            "id": "same-source",
+            "entryId": "one",
+            "snapshot": {
+              "content": "版本一",
+              "unknown": {
+                "nested": [
+                  1,
+                  true,
+                  null
+                ]
+              }
+            },
+            "details": {
+              "occurredAt": 1
+            },
+            "importedAt": 30
+          },
+          {
+            "id": "same-source",
+            "entryId": "one",
+            "snapshot": {
+              "content": "版本二\r\n原文",
+              "unknown": {
+                "nested": [
+                  1,
+                  true,
+                  null
+                ]
+              }
+            },
+            "details": {
+              "occurredAt": 1
+            },
+            "importedAt": 32
+          }
+        ],
+        "updatedAt": 32
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "synthetic": true,
+  "rawDay": "{\"date\":\"2026-10-05\",\"timeZone\":\"UTC\",\"version\":1,\"deviceId\":\"android-test\",\"deviceName\":\"android-test\",\"platform\":\"android\",\"segments\":[{\"appName\":\"Synthetic Notes\",\"start\":1791162000000,\"bundleId\":\"test.notes\",\"timeZone\":\"UTC\",\"end\":1791162060000,\"id\":\"a\",\"state\":\"active\",\"deviceId\":\"android-test\"}]}",
+  "rawManifest": "{\"days\":{\"2026-10-05\":{\"count\":1,\"timeZone\":\"UTC\",\"hash\":\"6e00c602c1bc438497222d69fbc4e63fb2c21e2e3cb4639f737a08cc7f06e20a\",\"updatedAt\":1791139865027}},\"timeZone\":\"UTC\",\"version\":1,\"deviceId\":\"android-test\",\"deviceName\":\"Synthetic Android\",\"platform\":\"android\"}"
+}

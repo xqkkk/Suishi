@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>岁时</title>
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/refined.css">
+    <link rel="stylesheet" href="css/diary-browsing.css">
+    <link rel="stylesheet" href="css/journal-native.css">
+    <link rel="stylesheet" href="css/settings-menu.css">
+    <link rel="stylesheet" href="css/diary-explorer.css">
+    <link rel="stylesheet" href="css/diary-date-navigation.css">
+    <link rel="stylesheet" href="css/diary-markdown.css">
+    <link rel="stylesheet" href="css/diary-reader.css">
+    <link rel="stylesheet" href="css/calendar-search.css">
+    <link rel="stylesheet" href="css/calendar-reader.css">
+    <link rel="stylesheet" href="css/image-editor.css">
+    <link rel="stylesheet" href="css/markdown-editor.css">
+    <link rel="stylesheet" href="css/diary-event-ui.css">
+    <link rel="stylesheet" href="css/journal-events.css">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="css/journal-writing.css">
+    <link rel="stylesheet" href="css/calendar-journal.css">
+    <link rel="stylesheet" href="css/emoji-picker.css">
+    <link rel="stylesheet" href="css/writing-tools.css">
+    <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/usage-view.css">
+    <link rel="stylesheet" href="css/memo-view.css">
+    <link rel="stylesheet" href="css/theme-picker.css">
+    <link rel="stylesheet" href="css/app-theme.css">
+    <link rel="stylesheet" href="css/calendar-metadata-ui.css">
+    <link rel="stylesheet" href="css/task-editor.css">
+    <link rel="stylesheet" href="css/font-settings.css">
+    <link rel="stylesheet" href="css/sync-traffic.css">
+    <link rel="stylesheet" href="css/sync-overview.css">
+    <link rel="stylesheet" href="css/review-timeline.css">
+    <link rel="stylesheet" href="css/mobile-workspaces.css">
+    <link rel="stylesheet" href="css/mobile-density.css">
+    <link rel="stylesheet" href="css/context-menu.css">
+    <!-- 全应用共用的小部件样式：放在所有模块和主题样式之后。 -->
+    <link rel="stylesheet" href="css/common-ui.css">
+    <script src="js/shared/i18n.js"></script>
+    <script src="js/shared/i18n-en.js"></script>
+    <script src="js/i18n-mobile.js"></script>
+    <script src="js/shared/app-theme.js"></script>
+    <script src="js/theme-mobile.js"></script>
+</head>
+<body>
+    <!-- 顶栏：品牌、月份导航与同步状态 -->
+    <header class="app-bar">
+        <div class="app-brand">岁时</div>
+        <button class="sync-chip" id="syncChip" title="点击立即同步">● 未同步</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="设置">⚙</button>
+        <div class="month-navigation" aria-label="月份导航">
+            <button class="icon-btn" id="prevMonthBtn" aria-label="上个月">‹</button>
+            <button class="month-title" id="monthTitle">2026年8月</button>
+            <button class="icon-btn" id="nextMonthBtn" aria-label="下个月">›</button>
+        </div>
+    </header>
+
+    <!-- 当前表格的页面（表格本身在 设置 → 通用 → 表格 中管理） -->
+    <nav class="table-tabs" id="tableTabs" aria-label="页面"></nav>
+
+    <!-- 主体：所有尺寸均只显示当前工作区 -->
+    <main class="app-body" id="appBody">
+        <section class="pane pane-calendar" id="paneCalendar">
+            <div class="weekdays" data-i18n-context="weekday">
+                <span>日</span><span>一</span><span>二</span><span>三</span>
+                <span>四</span><span>五</span><span>六</span>
+            </div>
+            <div class="days" id="daysGrid"></div>
+        </section>
+
+        <section class="pane pane-todo" id="paneTodo">
+            <div class="todo-header">
+                <div class="todo-tabs">
+                    <button class="todo-tab active" data-tab="active">待办</button>
+                    <button class="todo-tab" data-tab="done">已完成</button>
+                </div>
+                <details class="mobile-tools" id="todoFilters">
+                    <summary id="todoFilterSummary">筛选</summary>
+                    <div class="mobile-tools-panel" id="todoFilterPanel"></div>
+                </details>
+            </div>
+            <div class="mobile-task-scope"><select id="todoTableFilter" aria-label="待办日历"></select><input id="todoSearch" type="search" placeholder="搜索当前日历待办" aria-label="搜索当前日历待办"></div>
+            <div class="todo-add">
+                <input type="text" id="todoInput" maxlength="500" placeholder="添加待办事项">
+                <button class="primary-btn" id="todoAddBtn">添加</button>
+                <details class="mobile-tools" id="todoDetails">
+                    <summary id="todoDetailsSummary">选项</summary>
+                    <div class="mobile-tools-panel mobile-task-target"><label id="todoTargetLabel" hidden><span>新增到</span><select id="todoTargetTable" aria-label="新增待办所属日历"></select></label><label><span>截止日期（选填）</span><input type="date" id="todoDueDate" aria-label="截止日期（选填）"></label><button type="button" class="task-edit-button" id="todoDetailsBtn">详细添加待办</button></div>
+                </details>
+            </div>
+            <div id="todoScopeStatus" class="todo-scope-status" role="status" hidden></div>
+
+            <!-- 筛选与排序 -->
+            <div class="todo-toolbar">
+                <div class="chip-row">
+                    <button class="chip active" data-filter="all">全部</button>
+                    <button class="chip urgent" data-filter="urgent">紧急</button>
+                    <button class="chip important" data-filter="important">重要</button>
+                    <button class="chip due-filter" data-filter="upcoming" hidden>即将到期</button>
+                    <button class="chip due-filter" data-filter="overdue" hidden>逾期</button>
+                </div>
+                <div class="chip-row">
+                    <span class="chip-label">排序</span>
+                    <button class="chip active" data-sort="default">默认</button>
+                    <button class="chip" data-sort="deadline">截止时间</button>
+                    <button class="chip" data-sort="created">添加时间</button>
+                </div>
+            </div>
+
+            <div class="todo-list" id="todoList"></div>
+        </section>
+        <section class="pane pane-memos" id="paneMemos"><div id="mobileMemoContent"></div></section>
+        <section class="pane pane-review" id="paneReview"><div class="pane-heading"><span>REFLECTIONS</span><h1>回顾</h1></div><div id="mobileReviewContent"></div></section>
+        <section class="pane pane-usage" id="paneUsage"><div class="pane-heading"><span>TIMELINE</span><h1>时间轴</h1></div><div id="mobileUsageContent"></div></section>
+
+        <section class="pane pane-diary" id="paneDiary">
+            <div class="diary-top">
+                <input type="text" id="diarySearch" class="diary-search" placeholder="搜索日记…">
+                <button class="primary-btn" id="diaryNewBtn">写今天</button>
+                <details class="mobile-tools" id="diaryFilters">
+                    <summary id="diaryFilterSummary">筛选</summary>
+                    <div class="mobile-tools-panel diary-filter-panel" role="region" aria-label="日记筛选">
+                        <div class="diary-filter-header">
+                            <strong>筛选日记</strong>
+                            <button id="diaryClearFilters" type="button">清除</button>
+                            <button id="diaryFiltersDone" type="button">完成</button>
+                        </div>
+                        <div class="diary-filter-body">
+                            <section class="diary-filter-group" aria-labelledby="diaryCategoryLabel">
+                                <h2 id="diaryCategoryLabel">类别</h2>
+                                <div class="chip-row" id="diaryCategoryChips"></div>
+                            </section>
+                            <section class="diary-filter-group" aria-labelledby="diaryTagsLabel">
+                                <h2 id="diaryTagsLabel">标签</h2>
+                                <div class="chip-row" id="diaryTagChips"></div>
+                            </section>
+                            <section class="diary-filter-group" aria-labelledby="diaryRecordLabel">
+                                <h2 id="diaryRecordLabel">记录类型</h2>
+                                <div id="diaryRecordFilterHost"></div>
+                            </section>
+                            <div class="diary-filter-options" id="diaryFilterOptions"></div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <div id="diaryDateNavigation"></div>
+            <div class="diary-onthisday" id="diaryOnThisDay"></div>
+            <div class="diary-list" id="diaryList"></div>
+        </section>
+    </main>
+
+    <!-- 底部导航：切换当前工作区 -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="岁时主导航">
+        <button class="nav-item active" data-pane="calendar" aria-current="page"><span aria-hidden="true">📅</span>日历</button>
+        <button class="nav-item" data-pane="diary"><span aria-hidden="true">📔</span>日记</button>
+        <button class="nav-item" data-pane="todo"><span aria-hidden="true">✓</span>待办</button>
+        <button class="nav-item" data-pane="memos"><span aria-hidden="true">✎</span>备忘录</button>
+        <button class="nav-item" data-pane="usage"><span aria-hidden="true">◴</span>时间轴</button>
+        <button class="nav-item" data-pane="review"><span aria-hidden="true">◷</span>回顾</button>
+    </nav>
+
+    <!-- 日记编辑（整屏） -->
+    <div class="full-sheet" id="diaryEditor">
+        <div class="full-sheet-header">
+            <button class="icon-btn" id="diaryCancelBtn">✕</button>
+            <div class="full-sheet-title" id="diaryEditorTitle">写日记</div>
+            <button class="icon-btn danger" id="diaryDeleteBtn" aria-label="移入回收站"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button>
+            <button class="primary-btn" id="diarySaveBtn">保存</button>
+        </div>
+
+        <div class="full-sheet-body">
+            <input type="text" id="diaryTitle" class="diary-field diary-title-input"
+                   maxlength="120" placeholder="标题" aria-label="日记标题">
+
+            <textarea id="diaryContent" class="diary-field diary-content"
+                      placeholder="今天发生了什么…" aria-label="日记正文"></textarea>
+
+            <section class="diary-common-fields" id="diaryCommonFields" aria-label="常用信息">
+                <div class="diary-meta-row" id="diaryMetaRow">
+                    <label>日期<input type="date" id="diaryDate" class="diary-field diary-date"></label>
+                    <div id="journalTimeSlot"></div>
+                    <label class="diary-category-field">类别<select id="diaryCategory" class="diary-field diary-select"></select></label>
+                    <div id="journalFormatSlot"></div>
+                </div>
+                <div class="diary-common-bottom">
+                    <div class="diary-common-tags">
+                        <div class="diary-section-label">标签</div>
+                        <div class="chip-row" id="diaryEditorTags"></div>
+                    </div>
+                    <!-- 新标签与新类别同一种写法：并排两行“输入框 + 添加”，位置、样式一致。 -->
+                    <div class="diary-common-create" aria-label="新建标签或类别">
+                        <div class="diary-add-row">
+                            <input type="text" id="diaryNewTag" class="diary-field" maxlength="20" placeholder="新标签" aria-label="新标签名称">
+                            <button class="ghost-btn" id="diaryAddTagBtn">添加标签</button>
+                        </div>
+                        <div class="diary-add-row">
+                            <input type="text" id="diaryNewCategory" class="diary-field" maxlength="20" placeholder="新类别" aria-label="新类别名称">
+                            <button class="ghost-btn" id="diaryAddCategoryBtn">添加类别</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="journalNativeFields" class="journal-native-fields">
+            <div id="journalDisplaySlot"></div>
+            <details class="journal-fold" id="diaryAttachmentsDetails">
+                <summary>附件与工具<span class="journal-fold-count" id="journalAttachmentCount">0</span></summary>
+                <div class="journal-fold-body">
+                    <!-- 图片直接插在正文里（正文下方的“图片”“拍照”），这里只放其他附件。 -->
+                    <div class="journal-editor-tools journal-action-row" id="journalMediaActions">
+                        <div id="journalNativeMediaActions"></div>
+                    </div>
+                    <span class="diary-image-hint" id="diaryImageHint"></span>
+                    <div id="journalToolsSlot"></div>
+                    <div class="diary-images" id="diaryImages"></div>
+                    <div id="journalOtherAttachments"></div>
+                </div>
+            </details>
+            <div id="journalMoreInfoSlot"></div>
+            <p id="journalContextStatus" class="journal-context-status" role="status"></p>
+            </section>
+        </div>
+    </div>
+
+    <!-- 图片查看 -->
+    <div class="image-viewer" id="imageViewer">
+        <img id="imageViewerImg" alt="">
+    </div>
+
+    <!-- 日期编辑面板 -->
+    <div class="sheet-mask" id="editorMask">
+        <div class="sheet" id="editorSheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-title" id="editorTitle">编辑</div>
+
+            <div class="field">
+                <label>颜色</label>
+                <div class="color-row" id="colorRow">
+                    <button class="color-dot none" data-color="" title="白色" aria-label="白色"></button>
+                    <button class="color-dot green" data-color="green" title="绿色" aria-label="绿色"></button>
+                    <button class="color-dot blue" data-color="blue" title="蓝色" aria-label="蓝色"></button>
+                    <button class="color-dot yellow" data-color="yellow" title="黄色" aria-label="黄色"></button>
+                    <button class="color-dot red" data-color="red" title="红色" aria-label="红色"></button>
+                    <button class="color-dot purple" data-color="purple" title="紫色" aria-label="紫色"></button>
+                    <button class="color-dot orange" data-color="orange" title="橙色" aria-label="橙色"></button>
+                    <button class="color-dot pink" data-color="pink" title="粉色" aria-label="粉色"></button>
+                    <button class="color-dot gray" data-color="gray" title="灰色" aria-label="灰色"></button>
+                </div>
+            </div>
+
+            <div class="field" id="editorTextField">
+                <label>内容</label>
+                <textarea id="editorText" rows="5" placeholder="记录点什么…"></textarea>
+            </div>
+
+            <section class="field editor-todo-section" id="editorTodoSection" aria-labelledby="editorTodoTitle">
+                <div class="editor-todo-head"><label id="editorTodoTitle">当天待办</label></div>
+                <div class="todo-list editor-todo-list" id="editorTodoList"></div>
+                <div class="todo-add day-todo-add editor-todo-add">
+                    <input type="text" id="editorTodoInput" maxlength="500" placeholder="添加当天待办" enterkeyhint="done">
+                    <button class="primary-btn" id="editorTodoAddBtn" type="button">添加</button>
+                    <button type="button" class="task-edit-button" id="editorTodoDetailsBtn">详细</button>
+                </div>
+            </section>
+
+            <section class="calendar-journal-section" aria-label="当天日记">
+                <label class="calendar-journal-toggle"><input type="checkbox" id="editorLinkJournal"><span>同时记入日记（双向关联）</span></label>
+                <p class="calendar-journal-hint">保存后，两处正文会一起更新。取消勾选并保存会将关联日记移入回收站，日历内容保留。</p>
+                <div id="editorJournalEntries"></div>
+                <p id="editorJournalStatus" role="status"></p>
+            </section>
+            <section id="editorMemoEntries" class="calendar-journal-section calendar-day-memos" aria-label="当天备忘录" hidden></section>
+
+            <div class="field">
+                <label>标签</label>
+                <div class="tag-row" id="tagRow"></div>
+                <div class="tag-add">
+                    <input type="text" id="newTagInput" maxlength="20" placeholder="新标签名称">
+                    <button class="ghost-btn" id="addTagBtn">添加标签</button>
+                </div>
+            </div>
+
+            <div id="calendarMetadataHost"></div>
+            <div class="sheet-actions">
+                <button class="ghost-btn danger" id="editorClearBtn" title="清空文字、颜色和标签，保留记录信息">清空</button>
+                <button class="ghost-btn" id="editorCancelBtn">取消</button>
+                <button class="primary-btn" id="editorSaveBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 某一天的待办面板（旧入口保留；日历格现在直接打开编辑面板，里面有“当天待办”） -->
+    <div class="sheet-mask" id="dayTodoMask">
+        <div class="sheet" id="dayTodoSheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-title" id="dayTodoTitle">待办</div>
+            <div class="todo-add day-todo-add">
+                <input type="text" id="dayTodoInput" maxlength="500" placeholder="待办标题，回车快速添加">
+                <button class="primary-btn" id="dayTodoAddBtn">添加</button>
+                <button type="button" class="task-edit-button" id="dayTodoDetailsBtn">详细添加</button>
+            </div>
+            <div class="todo-list" id="dayTodoList"></div>
+            <div class="sheet-actions">
+                <button class="ghost-btn" id="dayTodoCloseBtn">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全部设置统一右上菜单；控件只创建一次，切分区不丢表单状态。 -->
+    <div class="sheet-mask" id="settingsMask">
+        <div class="sheet settings-menu-sheet" id="settingsSheet">
+            <div class="settings-menu-header"><div class="sheet-title">设置</div><button class="icon-btn" id="settingsCloseBtn" aria-label="关闭设置">×</button></div>
+            <nav id="settingsMenuTabs" class="settings-menu-tabs" aria-label="设置分区" role="tablist">
+                <button type="button" role="tab" id="settingsTab-general" data-settings-section="general" aria-controls="settingsPanel-general" aria-selected="true">通用</button>
+                <button type="button" role="tab" id="settingsTab-appearance" data-settings-section="appearance" aria-controls="settingsPanel-appearance" aria-selected="false">外观</button>
+                <button type="button" role="tab" id="settingsTab-record" data-settings-section="record" aria-controls="settingsPanel-record" aria-selected="false">记录</button>
+                <button type="button" role="tab" id="settingsTab-privacy" data-settings-section="privacy" aria-controls="settingsPanel-privacy" aria-selected="false">提醒隐私</button>
+                <button type="button" role="tab" id="settingsTab-data" data-settings-section="data" aria-controls="settingsPanel-data" aria-selected="false">数据</button>
+                <button type="button" role="tab" id="settingsTab-sync" data-settings-section="sync" aria-controls="settingsPanel-sync" aria-selected="false">同步</button>
+            </nav>
+            <div id="settingsHost" class="settings-menu-content">
+                <section class="settings-menu-panel" id="settingsPanel-general" data-settings-panel="general" role="tabpanel" aria-labelledby="settingsTab-general"><div id="settingsGeneralHost" class="settings-fields">
+            <section class="table-archive-settings book-settings" aria-labelledby="archiveTablesTitle">
+                <div class="book-settings-head"><h3 id="archiveTablesTitle">表格</h3><button class="ghost-btn" id="addBookBtn" type="button">＋ 新建表格</button></div>
+                <p class="settings-hint" id="archiveTableHint">每个表格可以有多页：在日历上方切换页面，点“＋”新建一页，点“⋯”或长按页签可改名、移动、删除。</p>
+                <div id="bookSettingsList" class="book-settings-list"></div>
+                <h4>已归档表格</h4>
+                <div id="archivedTablesList"></div>
+            </section>
+            <section class="todo-feature-settings" aria-labelledby="todoFeatureTitle">
+                <h3 id="todoFeatureTitle">待办日期分类</h3>
+                <p class="settings-hint" id="todoFeatureHint">按需开启，即时保存，仅影响本机显示。</p>
+                <label class="feature-toggle" for="upcomingFeatureEnabled">
+                    <span><strong>即将到期</strong><small>显示含今天在内 7 天的未完成待办</small></span>
+                    <input type="checkbox" id="upcomingFeatureEnabled" aria-describedby="todoFeatureHint">
+                </label>
+                <label class="feature-toggle" for="overdueFeatureEnabled">
+                    <span><strong>逾期</strong><small>显示截止日期早于今天的未完成待办</small></span>
+                    <input type="checkbox" id="overdueFeatureEnabled" aria-describedby="todoFeatureHint">
+                </label>
+            </section>
+
+
+                </div></section>
+                <section class="settings-menu-panel" id="settingsPanel-appearance" data-settings-panel="appearance" role="tabpanel" aria-labelledby="settingsTab-appearance" hidden><div id="settingsAppearanceHost" class="settings-fields">
+
+                </div></section>
+                <section class="settings-menu-panel" id="settingsPanel-record" data-settings-panel="record" role="tabpanel" aria-labelledby="settingsTab-record" hidden><div id="settingsRecordHost" class="settings-fields">
+
+                </div></section>
+                <section class="settings-menu-panel" id="settingsPanel-privacy" data-settings-panel="privacy" role="tabpanel" aria-labelledby="settingsTab-privacy" hidden><div id="settingsPrivacyHost" class="settings-fields">
+
+                </div></section>
+                <section class="settings-menu-panel" id="settingsPanel-data" data-settings-panel="data" role="tabpanel" aria-labelledby="settingsTab-data" hidden><div id="settingsDataHost" class="settings-fields">
+
+
+                </div></section>
+                <section class="settings-menu-panel" id="settingsPanel-sync" data-settings-panel="sync" role="tabpanel" aria-labelledby="settingsTab-sync" hidden><div id="settingsSyncHost" class="settings-fields">
+<label class="feature-toggle" for="cfgEnabled"><span id="cfgEnabledLabel">启用坚果云同步</span><input id="cfgEnabled" type="checkbox"></label>
+            <div class="field">
+                <label for="cfgServer">WebDAV 服务器</label>
+                <input type="url" id="cfgServer" placeholder="https://dav.jianguoyun.com/dav" autocomplete="off" spellcheck="false" autocapitalize="off" inputmode="url">
+            </div>
+            <div class="field">
+                <label id="cfgUserLabel" for="cfgUser">坚果云账号</label>
+                <input type="text" id="cfgUser" placeholder="邮箱账号" autocomplete="off">
+            </div>
+            <div class="field">
+                <label id="cfgPassLabel" for="cfgPass">应用密码</label>
+                <input type="password" id="cfgPass" placeholder="坚果云「应用密码」" autocomplete="off">
+            </div>
+            <div class="field">
+                <label>同步目录</label>
+                <input type="text" id="cfgFolder" placeholder="CalendarSync">
+            </div>
+            <div class="field"><label for="cfgSyncPreset">检查频率</label><select id="cfgSyncPreset"></select><p class="settings-hint" id="cfgSyncDescription"></p></div>
+            <div id="cfgSyncCustom" class="sync-custom-fields" hidden>
+                <div class="field"><label for="cfgInterval">前台检查间隔（秒）</label><input type="number" id="cfgInterval" min="0.1" step="any"></div>
+                <div class="field"><label for="cfgIdleInterval">后台检查间隔（秒）</label><input type="number" id="cfgIdleInterval" min="0.1" step="any"></div>
+                <div class="field"><label for="cfgPushDelay">修改后提交延迟（秒）</label><input type="number" id="cfgPushDelay" min="0.1" step="any"></div>
+            </div>
+            <p class="settings-hint">常规检查先比对远端变更标记；有变化或本机修改时才处理数据。</p>
+
+            <section id="syncTrafficPanel" class="sync-traffic-panel" aria-label="流量与额度"><p class="traffic-plan-line"><span class="traffic-plan" data-traffic-plan>免费版</span><span class="traffic-quota" data-traffic-quota></span></p><p class="traffic-alert" role="status" data-traffic-alert hidden></p><p class="traffic-account" data-traffic-account hidden></p><div class="traffic-sources" data-traffic-sources hidden></div><p class="traffic-note" data-traffic-total></p><p class="traffic-note" data-traffic-coverage></p><p class="traffic-warning" role="status" data-traffic-warning></p><div class="traffic-controls"><button type="button" data-traffic-refresh>刷新统计</button><a class="traffic-link" href="https://www.jianguoyun.com/" target="_blank" rel="noopener noreferrer">在坚果云网页查看账号用量</a></div><details class="traffic-record"><summary>记录坚果云网页上的用量（可选）</summary><p class="traffic-note">网页显示的是整个账号的用量，包括手机等其他设备。记录只在本周期显示，清零后自动失效。</p><div class="traffic-fields"><label>已用上传（MB）<input type="number" min="0" step="any" inputmode="decimal" data-traffic-upload-used-input></label><label>已用下载（MB）<input type="number" min="0" step="any" inputmode="decimal" data-traffic-download-used-input></label></div><div class="traffic-controls"><button type="button" data-traffic-save>保存</button><span role="status" class="traffic-note" data-traffic-calibration-status></span></div></details></section>
+            <div class="field">
+                <label>图片专项预算：800 MB</label>
+                <div class="settings-hint" id="usageHint"></div>
+                <p class="settings-hint" id="usageCycleNote">岁时自设的上限，为其他内容的同步留出余量；与流量额度一同清零。</p>
+            </div>
+
+<details class="settings-diagnostics"><summary>连接状态与诊断</summary><div class="settings-info" id="settingsInfo"></div></details>
+                <div class="sheet-actions"><button class="ghost-btn" id="settingsTestBtn">测试连接</button><button class="primary-btn" id="settingsSaveBtn">保存同步设置</button></div>
+                <p class="settings-hint" id="settingsSyncHint">此分区保存后生效。关闭菜单会保留尚未保存的输入。</p>
+                </div></section>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/shared/i18n-static.js"></script>
+    <script src="js/shared/diary-import-source.js"></script>
+    <script src="js/shared/diary-native.js"></script>
+    <script src="js/shared/calendar-journal.js"></script>
+    <script src="js/shared/calendar-native.js"></script>
+    <script src="js/shared/diary-context.js"></script>
+    <script src="js/shared/calendar-metadata-ui.js"></script>
+    <script src="js/shared/calendar-memos.js"></script>
+    <script src="js/shared/diary-explorer.js"></script>
+    <script src="js/shared/return-jump.js"></script>
+    <script src="js/shared/motion.js"></script>
+    <script src="js/shared/diary-date-navigation.js"></script>
+    <script src="js/shared/diary-lock.js"></script>
+    <script src="js/shared/sync-plan.js"></script>
+    <script src="js/shared/sync-model.js"></script>
+    <script src="js/shared/record-store.js"></script>
+    <script src="js/shared/calendar-books.js"></script>
+    <script src="js/shared/context-menu.js"></script>
+    <script src="js/shared/task-editor.js"></script>
+    <script src="js/shared/diary-events.js"></script>
+    <script src="js/shared/diary-event-ui.js"></script>
+    <script src="js/shared/sync-traffic.js"></script>
+    <script src="js/shared/sync-overview.js"></script>
+    <script src="js/shared/sync-traffic-ui.js"></script>
+    <script src="js/shared/sync-request-budget.js"></script>
+    <script src="js/shared/webdav-client.js"></script>
+    <script src="js/shared/sync-policy.js"></script>
+    <script src="js/shared/sync-account.js"></script>
+    <script src="js/shared/sync-delta.js"></script>
+    <script src="js/shared/sync-transfer.js"></script>
+    <script src="js/shared/sync-blob-cache.js"></script>
+    <script src="js/shared/sync-durable-cache.js"></script>
+    <script src="js/shared/sync-engine.js"></script>
+    <script src="js/shared/sync-worker-client.js"></script>
+    <script src="js/shared/diary-attachments.js"></script>
+    <script src="js/shared/media-store.js"></script>
+    <script src="js/shared/diary-backup.js"></script>
+    <script src="vendor/fflate.js"></script>
+    <script src="js/shared/diary-sqlite.js"></script>
+    <script src="js/shared/diary-timestamp-import.js"></script>
+    <script src="js/shared/diary-importers.js"></script>
+    <script src="vendor/marked.min.js"></script>
+    <script src="vendor/dompurify/purify.min.js"></script>
+    <script src="js/shared/diary-markdown.js"></script>
+    <script src="js/shared/diary-reader.js"></script>
+    <script src="js/shared/calendar-search.js"></script>
+    <script src="js/shared/calendar-reader.js"></script>
+    <script src="js/shared/markdown-editor.js"></script>
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="js/version.js"></script>
+    <script src="js/settings-menu.js"></script>
+    <script src="js/journal-lock.js"></script>
+    <script src="js/journal-events.js"></script>
+    <script src="js/shared/font-settings.js"></script>
+    <script src="js/shared/mood-picker.js"></script>
+    <script src="js/journal-features.js"></script>
+    <script src="js/shared/text-indent.js"></script>
+    <script src="js/shared/emoji-picker.js"></script>
+    <script src="js/shared/writing-tools.js"></script>
+    <script src="js/editor-layout.js"></script>
+    <script src="js/diary.js"></script>
+    <script src="js/shared/review-timeline.js"></script>
+    <script src="js/journal-review.js"></script>
+    <script src="js/shared/memo-model.js"></script>
+    <script src="js/shared/memo-sync.js"></script>
+    <script src="js/shared/memo-store.js"></script>
+    <script src="js/shared/memo-service.js"></script>
+    <script src="js/memo-adapter.js"></script>
+    <script src="js/shared/image-editor.js"></script>
+    <script src="js/shared/memo-images.js"></script>
+    <script src="js/shared/diary-images.js"></script>
+    <script src="js/shared/memo-view.js"></script>
+    <script src="js/memo-workspace.js"></script>
+    <script src="js/shared/memo-backup-menu.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/shared/pane-swipe.js"></script>
+    <script src="js/pane-swipe.js"></script>
+    <script src="js/layout-fit.js"></script>
+    <script src="js/shared/usage-buckets.js"></script>
+    <script src="js/shared/usage-view.js"></script>
+    <script src="js/shared/usage-model.js"></script>
+    <script src="js/shared/usage-sync.js"></script>
+    <script src="js/usage-storage.js"></script>
+    <script src="js/usage-workspace.js"></script>
+    <script src="js/shared/app-info-view.js"></script>
+</body>
+</html>

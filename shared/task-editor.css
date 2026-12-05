@@ -1,0 +1,87 @@
+.task-editor-dialog{box-sizing:border-box;width:min(780px,calc(100vw - 48px));max-width:none;max-height:calc(var(--task-editor-height,100dvh) - 48px);padding:0;border:1px solid var(--line-strong,#c8d4cc);border-radius:18px;background:var(--surface,#f5f7f4);color:var(--ink,#293d34);box-shadow:0 24px 80px #142c2b38;overflow:hidden}
+.task-editor-dialog::backdrop{background:#16282755;backdrop-filter:blur(5px)}
+.task-editor-form{display:flex;flex-direction:column;max-height:calc(var(--task-editor-height,100dvh) - 50px);margin:0;min-width:0}
+.task-editor-header{display:flex;align-items:start;justify-content:space-between;gap:16px;padding:24px 28px 18px;border-bottom:1px solid var(--line,#d8e1da)}
+.task-editor-header h2{margin:0;font-size:23px;font-weight:650;line-height:1.4}
+.task-editor-context{margin:6px 0 0;color:var(--ink-soft,#697a70);font-size:13px;overflow-wrap:anywhere}
+.task-editor-close{flex-shrink:0;min-width:38px;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--ink-soft,#697a70);font:inherit;font-size:26px;cursor:pointer}
+.task-editor-close:hover{background:var(--accent-soft,#e4ece7)}
+.task-editor-content{display:flex;flex-direction:column;gap:20px;padding:22px 28px;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-gutter:stable}
+.task-editor-field{display:flex;flex-direction:column;gap:8px;min-width:0;color:var(--ink,#293d34);margin:0}
+.task-editor-label{font-size:13px;font-weight:600;line-height:1.5;color:var(--ink-soft,#697a70)}
+.task-editor-dialog textarea,.task-editor-dialog input[type=date]{box-sizing:border-box;width:100%;min-width:0;margin:0;border:1px solid var(--line-strong,#c8d4cc);border-radius:10px;padding:12px 14px;background:var(--input-bg,var(--surface,#f8faf7));color:var(--ink,#293d34);font-family:inherit;outline-offset:2px}
+.task-editor-dialog textarea{font-size:var(--chronicle-editor-font-size,18px);line-height:1.8;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+.task-editor-dialog #taskEditorTitle{min-height:78px;max-height:180px;font-weight:600}
+.task-editor-dialog #taskEditorNotes{min-height:230px;max-height:55dvh}
+.task-editor-dialog textarea:focus,.task-editor-dialog input:focus-visible{outline:2px solid var(--accent,#447268);border-color:transparent}
+.task-editor-dialog textarea::placeholder{color:var(--ink-soft,#697a70);opacity:.7;font-weight:400}
+.task-editor-meta{display:grid;grid-template-columns:minmax(170px,1fr) auto;gap:24px;align-items:end}
+.task-editor-dialog input[type=date]{min-height:44px;font-size:15px}
+.task-editor-flags{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:0 0 8px;min-height:44px;box-sizing:border-box}
+.task-editor-flags label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;white-space:nowrap}
+.task-editor-flags input{appearance:auto;width:17px;height:17px;min-height:0;padding:0;margin:0;accent-color:var(--accent,#447268)}
+.task-editor-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 28px 20px;border-top:1px solid var(--line,#d8e1da);background:var(--surface,#f5f7f4);flex-shrink:0}
+.task-editor-info{display:flex;flex-direction:column;gap:3px;min-width:0;color:var(--ink-soft,#697a70);font-size:12px;line-height:1.6}
+.task-editor-status{color:var(--danger,#a04e43)}
+.task-editor-buttons{display:flex;gap:10px;flex-shrink:0}
+.task-editor-primary,.task-editor-secondary{min-height:42px;padding:9px 20px;border-radius:9px;font:inherit;font-size:14px;line-height:1.5;cursor:pointer}
+.task-editor-primary{border:1px solid var(--accent,#447268);background:var(--accent,#447268);color:var(--accent-ink,#fff)}
+.task-editor-secondary{border:1px solid var(--line-strong,#c8d4cc);background:transparent;color:var(--ink,#293d34)}
+.task-editor-dialog button:disabled{opacity:.55;cursor:wait}
+.task-editor-conflict{padding:13px 16px;border:1px solid var(--line-strong,#c8d4cc);border-radius:10px;background:var(--accent-soft,#e9eee5);font-size:14px;line-height:1.6}
+.task-editor-conflict[hidden]{display:none}.task-editor-conflict pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:180px;overflow:auto}.task-editor-conflict button{margin-top:10px}
+.task-edit-button{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 10px;border:1px solid var(--line,#d8e1da);border-radius:7px;color:var(--accent,#447268);background:transparent;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.task-edit-button:hover{background:var(--accent-soft,#e4ece7)}
+.task-title-button{display:block;width:100%;padding:0!important;border:0!important;border-radius:3px;background:transparent!important;text-align:left;box-shadow:none!important;cursor:pointer;font:inherit;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;color:var(--ink,#293d34);transform:none!important}
+.task-title-button:hover{color:var(--accent,#447268)}
+.task-notes{min-width:0;margin-top:7px;font-size:var(--chronicle-tasks-font-size,15px);line-height:1.7;color:var(--ink-soft,#697a70)}
+.task-notes summary{display:flex;gap:12px;align-items:start;cursor:pointer;list-style:none;min-width:0;outline-offset:3px}
+.task-notes summary::-webkit-details-marker{display:none}
+.task-notes-preview{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.task-notes-toggle{flex-shrink:0;font-size:12px;color:var(--accent,#447268);line-height:2.1;white-space:nowrap}
+.task-notes[open] .task-notes-preview{display:none}.task-notes[open] summary{justify-content:flex-end}.task-notes-body{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink,#293d34)}
+.day-todo-box{width:min(680px,calc(100vw - 48px))!important;max-height:calc(var(--task-editor-height,100dvh) - 64px);overflow:auto;padding:26px!important}
+.day-todo-box .todo-item{display:flex;align-items:flex-start;gap:12px;padding:15px 2px}.day-todo-box .todo-check{margin-top:5px}.task-day-content{flex:1;min-width:0}.day-todo-box .todo-text{font-weight:600;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}.day-todo-box .todo-flag-btn{display:none}.day-todo-box .todo-delete-btn{opacity:.8;align-self:start}
+.day-todo-box .day-todo-list{max-height:55dvh}.day-todo-add{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;gap:8px!important}.day-todo-add input{min-width:0!important}.day-todo-add .task-edit-button{padding-inline:12px}.task-workspace-add .task-add-details{grid-column:auto;justify-self:start}
+@media(max-width:600px){.task-editor-dialog{width:calc(100vw - 16px);max-height:calc(var(--task-editor-height,100dvh) - 16px);border-radius:14px}.task-editor-form{max-height:calc(var(--task-editor-height,100dvh) - 18px)}.task-editor-header{padding:18px 18px 14px}.task-editor-header h2{font-size:21px}.task-editor-content{padding:16px 18px;gap:16px;scrollbar-gutter:auto}.task-editor-dialog #taskEditorNotes{min-height:190px;max-height:50dvh}.task-editor-dialog #taskEditorTitle{min-height:68px}.task-editor-meta{grid-template-columns:1fr;gap:12px}.task-editor-flags{padding:0;gap:20px;min-height:34px}.task-editor-footer{padding:12px 18px 16px;gap:12px}.task-editor-info{font-size:11px}.task-editor-buttons{gap:8px}.task-editor-primary,.task-editor-secondary{min-height:44px;padding:10px 16px}.task-notes summary{gap:8px}.day-todo-box{width:calc(100vw - 24px)!important;padding:18px!important}.day-todo-add{grid-template-columns:minmax(0,1fr) auto}.day-todo-add .task-edit-button{grid-column:1/-1;justify-self:start}.task-edit-button{min-height:40px}.task-workspace-actions{flex-wrap:wrap;justify-content:flex-end}}
+
+.task-editor-dialog{position:fixed;left:0;right:0;bottom:auto;margin:0 auto;transform:translateY(-50%)}
+#dayTodoSheet .todo-list{max-height:50dvh;overflow:auto}#dayTodoSheet .todo-flags .flag-btn{display:none}#dayTodoSheet .task-edit-button{min-height:36px}.task-mobile-add-details{align-self:flex-start;flex-shrink:0;margin:0 0 12px}
+
+/* 日期待办弹窗：说明行跨到“编辑”那一列，“展开说明”与“编辑”右端对齐。 */
+.day-todo-box .todo-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:12px;row-gap:2px;align-items:start}
+.day-todo-box .task-day-content{display:contents}
+.day-todo-box .todo-item>.todo-check{grid-column:1;grid-row:1}
+.day-todo-box .todo-item .todo-text{grid-column:2;grid-row:1}
+.day-todo-box .todo-item .task-notes{grid-column:2/4;grid-row:2;margin-top:2px}
+.day-todo-box .todo-item>.task-edit-button{grid-column:3;grid-row:1}
+.day-todo-box .todo-item>.todo-delete-btn{grid-column:4;grid-row:1}
+/* 日历格里的紧急 / 重要待办 */
+.cell-todo-item.is-important .cell-todo-check{border-color:var(--warn,#84601d)}
+.cell-todo-item.is-important .cell-todo-text{color:var(--warn,#84601d);font-weight:600}
+.cell-todo-item.is-urgent .cell-todo-check{border-color:var(--danger,#a23d3d)}
+.cell-todo-item.is-urgent .cell-todo-text{color:var(--danger,#a23d3d);font-weight:600}
+.cell-todo.is-important .cell-todo-dot{background:var(--warn,#84601d)}
+:is(html,html[data-app-theme]) .cell-todo.is-important{color:var(--warn,#84601d);font-weight:600}
+.cell-todo.is-urgent .cell-todo-dot{background:var(--danger,#a23d3d)}
+:is(html,html[data-app-theme]) .cell-todo.is-urgent{color:var(--danger,#a23d3d);font-weight:600}
+.cell-todo-item.done .cell-todo-text,:is(html,html[data-app-theme]) .cell-todo.done{font-weight:inherit}
+/* 待办图片：编辑器里的缩略图、添加按钮、查看大图；列表里的“图片 N”标记。 */
+.task-editor-images{display:flex;flex-direction:column;gap:8px}
+.task-editor-images-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.task-editor-image-count{font-size:12px;color:var(--ink-soft,#697a70);font-variant-numeric:tabular-nums}
+.task-editor-image-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.task-editor-image-grid:empty{display:none}
+.task-editor-image{position:relative;aspect-ratio:1;border:1px solid var(--line,#d8e1da);border-radius:10px;overflow:hidden;background:var(--surface-alt,#f4f1ea)}
+.task-editor-image-open{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.task-editor-image-open img{display:block;width:100%;height:100%;object-fit:cover}
+.task-editor-image.is-missing .task-editor-image-open::after{content:"未下载";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--ink-soft,#697a70)}
+.task-editor-image-remove{position:absolute;top:4px;right:4px;width:26px;height:26px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:16px;line-height:26px;cursor:pointer}
+.task-editor-add-image{align-self:flex-start}
+.task-editor-add-image[hidden]{display:none!important}
+.task-image-viewer{max-width:min(94vw,1200px);max-height:94vh;padding:0;border:0;border-radius:12px;background:#111;overflow:hidden}
+.task-image-viewer::backdrop{background:rgba(0,0,0,.6)}
+.task-image-viewer[open]{display:grid;place-items:center;min-width:min(320px,90vw);min-height:min(240px,60vh)}
+.task-image-viewer img{display:block;max-width:min(94vw,1200px);max-height:90vh;object-fit:contain;margin:auto}
+.task-image-viewer-close{position:absolute;top:8px;right:8px;width:34px;height:34px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
+.task-image-count{display:inline-flex;align-items:center;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--surface-alt,#f1ede4);color:var(--ink-soft,#697a70);font-size:11px;font-weight:500;line-height:18px;vertical-align:1px;white-space:nowrap}

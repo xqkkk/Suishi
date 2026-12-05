@@ -1,0 +1,39 @@
+/* 回顾页“近期回顾”：范围切换、统计卡、按日期分组的时间线。桌面端和手机端共用。 */
+.review-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; flex-shrink: 0; }
+.review-range { display: flex; align-items: center; flex-wrap: wrap; flex-shrink: 0; gap: 2px; padding: 3px; border-radius: 12px; background: var(--theme-alt, #f1f4ed); }
+.review-range-option {
+    min-height: 30px; padding: 4px 14px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--theme-mid, #526558); font: inherit; font-size: 13px; font-weight: 550; white-space: nowrap; cursor: pointer;
+}
+.review-range-option[aria-pressed="true"] { background: var(--theme-surface, #fffefa); color: var(--theme-ink, #294f3e); font-weight: 650; box-shadow: 0 1px 2px rgba(40, 36, 28, .12); }
+.review-range-option:hover { color: var(--theme-ink, #294f3e); }
+.review-empty { padding: 44px 20px; color: var(--theme-muted, #607155); text-align: center; font-size: 14px; line-height: 1.8; }
+.review-write { min-height: 34px; }
+.review-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; flex-shrink: 0; }
+.review-card { min-width: 0; padding: 14px 16px; border: 1px solid var(--theme-line, #dce5d5); border-radius: 14px; background: var(--theme-alt, #f3f6ee); }
+.review-card-value { display: block; margin: 2px 0; color: var(--theme-ink, #2a4a34); font-size: 28px; font-weight: 650; line-height: 1.25; }
+.review-card-label { display: block; color: var(--theme-mid, #53664b); font-size: 13px; font-weight: 600; line-height: 1.5; }
+.review-card-note { display: block; margin-top: 2px; color: var(--theme-muted, #66775b); font-size: 12px; line-height: 1.5; }
+.review-timeline { flex: 1; min-height: 100px; overflow-y: auto; margin: 0 -6px; padding: 0 6px; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.review-day { padding: 4px 0 8px; }
+.review-day + .review-day { border-top: 1px solid var(--theme-line, #e0e7da); }
+.review-day-heading { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 10px 6px 6px; background: var(--theme-panel, var(--theme-surface, #fffefa)); color: var(--theme-ink, #2c4231); font-size: 14px; font-weight: 650; }
+.review-day-relative { color: var(--theme-accent, #59704f); font-size: 12px; font-weight: 650; }
+.review-entry { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.review-timeline button.review-entry:hover { background: var(--theme-alt, #f4f7ef); transform: none; }
+.review-entry-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin: 0; color: var(--theme-ink, #2c4231); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.review-entry-text { min-width: 0; overflow-wrap: anywhere; }
+.review-entry-summary { margin: 2px 0 0; color: var(--theme-mid, #51614b); font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.review-entry-type { flex: none; padding: 0 8px; border-radius: 999px; background: var(--theme-alt, #edf2e7); color: var(--theme-mid, #506b47); font-size: 12px; font-weight: 550; line-height: 1.8; }
+
+/* 手机端：整页滚动，不在时间线里再套一层滚动；统计卡两列，范围切换占满一行。 */
+#paneReview .review-header { margin-bottom: 12px; }
+#paneReview .review-range { flex: 1 1 auto; flex-wrap: nowrap; }
+#paneReview .review-range-option { flex: 1 1 0; min-width: 0; min-height: 38px; padding: 4px 4px; }
+#paneReview .review-write { min-height: 44px; }
+#paneReview .review-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+#paneReview .review-card { padding: 12px 12px; }
+#paneReview .review-timeline { flex: none; min-height: 0; overflow: visible; margin: 0; padding: 0; scrollbar-gutter: auto; }
+#paneReview .review-day-heading { position: static; padding: 10px 2px 6px; background: transparent; }
+#paneReview .review-entry { min-height: 44px; padding: 8px 4px; }
+@media (min-width: 700px) { #paneReview .review-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

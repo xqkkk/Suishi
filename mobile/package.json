@@ -1,0 +1,22 @@
+{
+  "name": "my-calendar-mobile",
+  "version": "0.1.0",
+  "description": "岁时 Suishi · 生活记录、日记、跨表待办与回顾",
+  "private": true,
+  "scripts": {
+    "prepare-www": "node scripts/copy-shared.js",
+    "sync": "npm run prepare-www && cap sync android",
+    "build-apk": "python3 ../tools/build-android.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.4",
+    "@capacitor/preferences": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

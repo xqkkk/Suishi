@@ -1,0 +1,21 @@
+.calendar-journal-section{margin:4px 0 18px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt)}
+.calendar-journal-toggle{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink)}
+.calendar-journal-toggle input#editorLinkJournal{flex:0 0 18px;width:18px;height:18px;min-width:18px;min-height:18px;max-width:18px;padding:0;margin:0;box-sizing:border-box;accent-color:var(--accent)}
+.calendar-journal-toggle>span{flex:1;min-width:0}
+.calendar-journal-hint,#editorJournalStatus{margin:6px 0;font-size:12px;line-height:1.6;color:var(--ink-soft)}
+#editorJournalStatus:empty{display:none}
+#editorJournalEntries{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#editorJournalEntries h3{margin:0;font-size:13px;font-weight:600;color:var(--ink-mid)}
+#editorJournalEntries p{margin:0;font-size:12px;color:var(--ink-soft);line-height:1.6}
+.calendar-journal-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;width:100%;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}
+.calendar-journal-entry span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calendar-journal-entry small{flex:none;font-size:11px;color:var(--accent-strong)}
+.calendar-journal-notice{margin:0;padding:6px 0;line-height:1.65;color:var(--ink-soft);font-size:12px}
+/* 当天备忘录：标题与“当天日记”一致；每条两行（标题、摘要各一行并截断），“打开”固定在右侧，不会被长文字挤出屏幕。 */
+#editorMemoEntries{display:flex;flex-direction:column;gap:8px}
+#editorMemoEntries h3{margin:0;font-size:13px;font-weight:600;line-height:1.5;color:var(--ink-mid)}
+.calendar-memo-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:2px}
+.calendar-memo-entry>span{grid-column:1;font-weight:600}
+.calendar-memo-entry>.calendar-memo-preview{grid-column:1;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-soft);font-size:12px}
+.calendar-memo-entry>small:last-child{grid-column:2;grid-row:1 / span 2}
+

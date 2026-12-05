@@ -1,0 +1,54 @@
+.diary-date-navigation{font-size:13px;line-height:1.4;color:var(--ink,#293d31);min-width:0;margin:10px 0 16px;flex:0 0 auto;-webkit-app-region:no-drag}
+.diary-date-navigation *{box-sizing:border-box}
+.diary-date-navigation button,.diary-date-navigation input{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,#d9ded4);border-radius:6px;min-width:0;box-shadow:none;margin:0}
+.diary-date-navigation button{cursor:pointer;min-height:38px;padding:4px}
+.diary-date-navigation button:hover{background:var(--theme-sidebar,#eef2e8);transform:none}
+.diary-date-navigation :is(button,input,summary):focus-visible{outline:2px solid var(--accent,#417166);outline-offset:1px}
+.diary-date-fold>summary{min-height:40px;cursor:pointer;font-weight:600;padding:8px 0;overflow-wrap:anywhere}
+.diary-date-panel{padding-top:4px}
+.diary-date-toolbar{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;gap:4px;margin-bottom:6px}
+.diary-date-toolbar input{width:100%;padding:3px;font-size:12px}
+.diary-date-month{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;border:1px solid var(--line,#d9ded4);border-radius:6px;white-space:nowrap;font-size:12px}
+.diary-date-month input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.diary-date-month:focus-within{outline:2px solid var(--accent,#417166);outline-offset:1px}
+.diary-date-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.diary-date-weekday{font-size:11px;color:var(--ink-soft,#667461);padding:4px 0}
+.diary-date-navigation .diary-date-day{position:relative;border-color:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 4px;min-height:32px;line-height:1.2}
+.diary-date-number{font-size:13px}.diary-date-count{font-size:10px;color:var(--ink-soft,#68766b);font-variant-numeric:tabular-nums}
+/* 篇数和小圆点叠在格子底部，不再额外占一行高度，日历不显得瘦长。 */
+.diary-date-count{position:absolute;left:0;right:0;bottom:1px;min-height:0;font-size:9px;line-height:1}.diary-date-day.has-entries .diary-date-count:empty::before{content:"";display:block;width:5px;height:5px;margin:1px auto 0;border-radius:50%;background:var(--accent,#417166)}.diary-date-day.has-entries .diary-date-number{font-weight:650}
+.diary-date-navigation .diary-date-day[aria-current=date]{border-color:var(--accent,#417166)}
+.diary-date-navigation .diary-date-day[aria-pressed=true]{color:var(--theme-surface,#fff);background:var(--accent,#417166);border-color:var(--accent,#417166)}
+.diary-date-day[aria-pressed=true] .diary-date-count{color:inherit;opacity:1}
+.diary-date-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-top:6px;color:var(--ink-soft,#667461);font-size:10px}
+.diary-date-foot button{font-size:12px;padding:4px 8px}
+.diary-date-steps{display:flex;gap:4px;margin-top:6px;flex-wrap:nowrap}.diary-date-steps button{flex:1 1 0;min-width:0;padding:4px 2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* “今天”之后的“返回刚才的日期”（只画箭头）：电脑端是“今天”右边单独的一小格，出现时其余四格改按文字长短分配宽度，不会被挤成省略号；
+   手机上“今天”这一格自己变成它。 */
+.diary-date-steps .diary-date-return{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:28px;padding-inline:6px;overflow:visible;color:var(--accent,#417166)}
+.diary-date-steps .diary-date-return[hidden]{display:none!important}
+.diary-date-steps:has(.diary-date-return:not([hidden])) button:not(.diary-date-return){flex:1 1 auto;padding-inline:1px}
+.diary-date-steps .diary-date-today.is-return{display:inline-flex;align-items:center;justify-content:center;color:var(--accent,#417166)}
+.diary-date-steps .return-jump-icon{width:14px;height:14px}
+.diary-date-navigation.is-mobile .diary-date-steps .return-jump-icon{width:17px;height:17px}
+.diary-date-foot[hidden]{display:none!important}
+.diary-date-steps[hidden]{display:none!important}
+.diary-date-position{position:sticky;top:0;z-index:1;background:var(--theme-surface,#fffefa);font-size:13px;line-height:1.6;color:var(--ink-soft,#657361);padding:9px 4px;border-bottom:1px solid var(--line,#d9ded4);flex-shrink:0}
+#diaryList .diary-card.is-date-target{box-shadow:inset 3px 0 var(--accent,#417166);padding-left:12px!important}
+.diary-calendar-origin{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line,#d9ded4);border-radius:5px;padding:2px 6px;font-size:12px;color:var(--accent,#417166);line-height:1.5}
+/* 手机：收起时只占一行（40px）；选中日期后“‹ 今天 › 全部”跟在同一行右侧，放不下才换行；展开小日历时独占整行。 */
+.diary-date-navigation.is-mobile{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
+.diary-date-navigation.is-mobile .diary-date-fold{flex:1 1 auto;min-width:0}
+.diary-date-navigation.is-mobile .diary-date-fold[open]{flex-basis:100%}
+.diary-date-navigation.is-mobile .diary-date-fold>summary{min-height:40px;padding:9px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diary-date-navigation.is-mobile .diary-date-panel{max-height:min(420px,52vh);overflow-y:auto;padding:0 4px 8px}
+.diary-date-navigation.is-mobile button{min-height:40px}
+.diary-date-navigation.is-mobile .diary-date-toolbar{grid-template-columns:44px minmax(0,1fr) 44px}
+.diary-date-navigation.is-mobile .diary-date-toolbar input{font-size:14px}
+.diary-date-navigation.is-mobile .diary-date-number{font-size:14px}
+.diary-date-navigation.is-mobile .diary-date-steps{flex:0 0 auto;margin:0;gap:4px}
+.diary-date-navigation.is-mobile .diary-date-steps button{flex:0 0 auto;min-width:40px;padding:4px 10px;font-size:13px;overflow:visible}
+@media(max-width:760px){#diaryOverlay .diary-date-navigation{margin-top:6px}#diaryOverlay .diary-date-panel{max-width:360px}}
+@media(prefers-reduced-motion:reduce){.diary-date-navigation *{transition:none!important;animation:none!important}}
+
+@media(max-width:580px){#diaryOverlay .diary-sidebar:has(.diary-date-fold[open]){max-height:55%;flex-shrink:0}}

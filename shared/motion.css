@@ -1,0 +1,304 @@
+/* 岁时的动效，电脑与安卓共用。
+   · 进场与过渡全部写在这里，纯样式：页面切换、弹层、菜单、折叠区、按压反馈。显示与否、焦点、保存仍由各自的界面代码决定。
+   · 退场：弹层、菜单关闭时状态照常立即生效（没有延迟关闭），shared/motion.js 只给已经关掉的元素临时加上 is-leaving，
+     等这里对应的退场动画画完再去掉。系统开了“减少动态效果”时不加这个类，也没有任何进退场动画。
+   · 只动 transform 和 opacity，不动布局；不常驻合成层；页面和面板的文字不缩放。
+   动效语言：整屏页从右侧轻推进来、向右退出；底部弹层从下面升起、落回；浮层菜单和居中弹窗原地淡入淡出，只带很小的位移；
+   同一层的切换（底部导航、顶部工作区、月历翻月）淡入加一点按方向的位移。进场减速，退场加速，退场比进场短。
+   加载顺序：手机端有几份组件样式排在本文件之后，所以和它们重叠的规则都把选择器写得更具体，不靠先后顺序。 */
+:root {
+    --chronicle-motion-page: 300ms;         /* 同层切换：页面、工作区、设置分区 */
+    --chronicle-motion-panel: 300ms;        /* 居中弹窗、偏好面板进场 */
+    --chronicle-motion-panel-out: 160ms;
+    --chronicle-motion-sheet: 280ms;        /* 底部弹层升起 */
+    --chronicle-motion-sheet-out: 200ms;
+    --chronicle-motion-full: 300ms;         /* 整屏页推入 */
+    --chronicle-motion-full-out: 220ms;
+    --chronicle-motion-menu: 160ms;         /* 浮层菜单、表情面板 */
+    --chronicle-motion-menu-out: 120ms;
+    --chronicle-motion-press: 140ms;        /* 按压、勾选 */
+    --chronicle-motion-detail: 300ms;
+    --chronicle-motion-tool: 280ms;
+    --chronicle-motion-ease: cubic-bezier(.22,.68,.28,1);
+    --chronicle-motion-enter: cubic-bezier(.2,.8,.2,1);     /* 进场：减速 */
+    --chronicle-motion-leave: cubic-bezier(.4,0,1,1);       /* 退场：加速 */
+    --chronicle-press-scale: .985;                          /* 卡片、行按下时 */
+    --chronicle-press-scale-small: .96;                     /* 导航项、小标签按下时 */
+}
+
+/* 按住鼠标左右拖动换页 / 翻月的途中（shared/pane-swipe.js 给 <html> 加 pane-dragging）：不选中文字，指针是“抓住”的样子。
+   不放在下面的“可以播放动效”里：系统减弱动态效果时照样可以拖动切换，只是不跟手。 */
+html.pane-dragging, html.pane-dragging * { user-select: none !important; -webkit-user-select: none !important; cursor: grabbing !important; }
+
+/* 正在退场的元素已经关掉了，只是还画着：点不到；里面原有的动画和过渡全部停下，只播下面写明的退场动画。 */
+.is-leaving, .is-leaving * { pointer-events: none !important; animation: none !important; transition: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* ---------- 同层切换：淡入，加一点按方向的位移 ---------- */
+    .workspace-page:not([hidden]), .pane.visible {
+        animation: chroniclePageEnter var(--chronicle-motion-page) var(--chronicle-motion-ease);
+    }
+    /* 切换前脚本把方向写在 body 上：往导航里靠后的页面去是 forward，新页面从右边一点淡入；往回是 back，从左边。
+       没有方向（刚启动）时按上面的上移淡入。 */
+    body[data-motion-direction="forward"] :is(.workspace-page:not([hidden]), .pane.visible) { animation-name: chroniclePageForward; }
+    body[data-motion-direction="back"] :is(.workspace-page:not([hidden]), .pane.visible) { animation-name: chroniclePageBack; }
+    /* 左右拖动切换过来的（shared/pane-swipe.js）不走上面的淡入：两页已经跟着手一起滑到位了，脚本会把这一次的进场动画取消。 */
+    .menu-panel:not([hidden]), .settings-menu-panel:not([hidden]) {
+        animation: chronicleContentEnter var(--chronicle-motion-page) var(--chronicle-motion-ease);
+    }
+    /* 月历翻月：只有用户翻月时脚本才加这个类，同步、保存引起的重画不加。上一月从左、下一月从右，“今天”“返回”只淡入。 */
+    :is(#daysContainer, #daysGrid).calendar-month-enter { animation: chronicleMonthEnter 240ms var(--chronicle-motion-enter); }
+    :is(#daysContainer, #daysGrid).calendar-month-enter[data-direction="next"] { --chronicle-month-from: 12px; }
+    :is(#daysContainer, #daysGrid).calendar-month-enter[data-direction="prev"] { --chronicle-month-from: -12px; }
+
+    /* ---------- 浮层菜单、居中弹窗：原地淡入，只带很小的位移 ---------- */
+    .menu-dropdown.show {
+        animation: chronicleMenuEnter var(--chronicle-motion-panel) var(--chronicle-motion-ease);
+    }
+    .overlay[style*="block"], #editOverlay[style*="grid"], .diary-overlay[style*="flex"],
+    .diary-reader-overlay.show, .memo-history-overlay {
+        animation: chronicleBackdropEnter var(--chronicle-motion-panel) ease-out;
+    }
+    .modal-box, .diary-editor-window, .diary-reader-overlay.show .diary-reader-panel {
+        animation: chroniclePanelEnter var(--chronicle-motion-panel) var(--chronicle-motion-ease);
+    }
+    /* 表情面板、手机上“筛选”这类从按钮旁边弹出的小面板。只位移不缩放：弹出后要按它的宽高摆位置。 */
+    .chronicle-emoji-picker, details.mobile-tools[open] > .mobile-tools-panel {
+        animation: chroniclePopEnter var(--chronicle-motion-menu) var(--chronicle-motion-enter);
+    }
+    /* 系统对话框（待办详情、图片编辑等）。用 translate 而不是 transform：有的对话框靠 transform 居中。 */
+    dialog[open] { animation: chronicleDialogEnter 220ms var(--chronicle-motion-enter); }
+    dialog[open]::backdrop { animation: chronicleBackdropEnter 220ms ease-out; }
+
+    /* ---------- 底部弹层：从下面升起；整屏页：从右侧轻推进来 ---------- */
+    .sheet-mask.show { animation: chronicleBackdropEnter var(--chronicle-motion-sheet) ease-out; }
+    .sheet-mask.show > .sheet { animation: chronicleSheetEnter var(--chronicle-motion-sheet) var(--chronicle-motion-enter); }
+    /* 展开屏上弹层是居中的对话框，位移小一些。 */
+    body.expanded .sheet-mask > .sheet { --chronicle-sheet-shift: 14px; }
+    .full-sheet.show { animation: chronicleFullEnter var(--chronicle-motion-full) var(--chronicle-motion-enter); }
+
+    /* ---------- 图片查看器：遮罩淡入，图片从略小处放大到位 ---------- */
+    .image-viewer.show, .image-viewer[style*="flex"] { animation: chronicleBackdropEnter 240ms ease-out; }
+    :is(.image-viewer.show, .image-viewer[style*="flex"]) > img { animation: chronicleImageEnter 240ms var(--chronicle-motion-enter); }
+
+    /* ---------- 退场（元素带 is-leaving 的那一小会儿） ---------- */
+    /* 先让它继续画着：靠类名显示的按原来的 display；靠内联 display 开关的由脚本把原来的值写在 data-leaving-display 上。 */
+    :is(.sheet-mask, .full-sheet, .image-viewer, .diary-reader-overlay).is-leaving { display: flex; }
+    .menu-dropdown.is-leaving { display: block; }
+    .is-leaving[data-leaving-display] { display: block !important; }
+    .is-leaving[data-leaving-display="flex"] { display: flex !important; }
+    .is-leaving[data-leaving-display="grid"] { display: grid !important; }
+    /* 约定：退场动画写在元素自己身上，里面面板的动画不比它长（脚本以元素自己的动画结束为准）。 */
+    .sheet-mask.is-leaving { animation: chronicleBackdropLeave var(--chronicle-motion-sheet-out) var(--chronicle-motion-leave) both !important; }
+    .sheet-mask.is-leaving > .sheet { animation: chronicleSheetLeave var(--chronicle-motion-sheet-out) var(--chronicle-motion-leave) both !important; }
+    .full-sheet.is-leaving { animation: chronicleFullLeave var(--chronicle-motion-full-out) var(--chronicle-motion-leave) both !important; }
+    :is(.overlay, .diary-overlay, .diary-reader-overlay, .memo-history-overlay, .image-viewer).is-leaving {
+        animation: chronicleBackdropLeave var(--chronicle-motion-panel-out) var(--chronicle-motion-leave) both !important;
+    }
+    :is(.overlay, .diary-overlay).is-leaving > :is(.modal-box, .diary-window),
+    .diary-reader-overlay.is-leaving .diary-reader-panel, .memo-history-overlay.is-leaving .memo-history {
+        animation: chroniclePanelLeave var(--chronicle-motion-panel-out) var(--chronicle-motion-leave) both !important;
+    }
+    .image-viewer.is-leaving > img { animation: chronicleImageLeave var(--chronicle-motion-panel-out) var(--chronicle-motion-leave) both !important; }
+    .menu-dropdown.is-leaving, .chronicle-emoji-picker.is-leaving {
+        animation: chroniclePopLeave var(--chronicle-motion-menu-out) var(--chronicle-motion-leave) both !important;
+    }
+
+    /* ---------- 轻提示：升起得从容，收起得快 ---------- */
+    .toast {
+        transition: opacity var(--chronicle-motion-panel-out) var(--chronicle-motion-leave),
+                    transform var(--chronicle-motion-panel-out) var(--chronicle-motion-leave);
+    }
+    .toast.show {
+        transition: opacity 220ms var(--chronicle-motion-enter), transform 220ms var(--chronicle-motion-enter);
+    }
+
+    /* ---------- 待办勾选 ----------
+       按下时勾选框缩一点，松开回弹（.todo-check、.cell-todo-check 原本就带过渡，原生复选框在这里补上）。 */
+    .task-check { transition: transform var(--chronicle-motion-press) var(--chronicle-motion-enter); }
+    :is(.todo-check, .cell-todo-check, .task-check):active { transform: scale(.88); }
+    /* 勾选后还留在列表里的那一行（当天待办、日历格）：勾选框弹一下，文字换成新样子时淡入一下。
+       只有刚被点的那一行播一次（脚本在那一轮重画里给它加 is-just-toggled），列表整体刷新时不播。 */
+    .is-just-toggled :is(.todo-check, .cell-todo-check, .task-check) {
+        animation: chronicleCheckPop 160ms var(--chronicle-motion-enter);
+    }
+    .is-just-toggled :is(.todo-text, .cell-todo-text, .task-title), .cell-todo.is-just-toggled > span {
+        animation: chronicleContentEnter var(--chronicle-motion-press) ease-out;
+    }
+
+    /* Formatting controls enter beside the text; typing does not restart them. */
+    .chronicle-md-editor.is-markdown > .cmd-toolbar:not([hidden]),
+    .chronicle-md-editor.is-markdown > .cmd-footer:not([hidden]), .cmd-link-form {
+        animation: chronicleContentEnter var(--chronicle-motion-tool) var(--chronicle-motion-ease);
+    }
+    .chronicle-md-editor.is-markdown[data-mode="edit"] > .cmd-panes {
+        animation: chronicleWritingEnter var(--chronicle-motion-page) ease-out;
+    }
+    .chronicle-md-editor.is-markdown[data-mode="preview"] > .cmd-panes {
+        animation: chroniclePreviewEnter var(--chronicle-motion-page) ease-out;
+    }
+    .chronicle-md-editor.is-markdown[data-mode="split"] > .cmd-panes {
+        animation: chronicleSplitEnter var(--chronicle-motion-page) ease-out;
+    }
+    :is(.primary-navigation,.menu-tabs,.settings-menu-tabs,.cmd-modes) button {
+        transition-duration: var(--chronicle-motion-tool);
+    }
+
+    /* ---------- 折叠区（原生 details，不用脚本也能开合，键盘照常）：高度平滑展开、收起 ----------
+       较旧的 WebView 不支持时：收起立即生效，展开只有一下淡入。
+       手机上的“筛选”（details.mobile-tools）不在这里：它的面板是浮在列表上面的小面板，按上面的浮层进场处理。 */
+    :is(details.journal-secondary,details.journal-fold,details.settings-diagnostics,details.task-notes)[open] > :not(summary) {
+        animation: chronicleContentEnter var(--chronicle-motion-detail) ease-out;
+    }
+    :is(details.journal-secondary,details.journal-fold,details.settings-diagnostics,details.task-notes) > summary {
+        transition: background-color var(--chronicle-motion-tool) ease,
+                    margin-block-end var(--chronicle-motion-detail) var(--chronicle-motion-ease);
+    }
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+        :is(details.journal-secondary,details.journal-fold,details.settings-diagnostics,details.task-notes) {
+            interpolate-size: allow-keywords;
+        }
+        :is(details.journal-secondary,details.journal-fold,details.settings-diagnostics,details.task-notes)[open] > :not(summary) {
+            animation: none;
+        }
+        :is(details.journal-secondary,details.journal-fold,details.settings-diagnostics,details.task-notes)::details-content {
+            block-size: 0;
+            opacity: 0;
+            content-visibility: hidden;
+            overflow: clip;
+            pointer-events: none;
+            transition: block-size var(--chronicle-motion-detail) var(--chronicle-motion-ease),
+                        opacity var(--chronicle-motion-detail) ease,
+                        content-visibility var(--chronicle-motion-detail) allow-discrete;
+        }
+        :is(details.journal-secondary,details.journal-fold,details.settings-diagnostics,details.task-notes)[open]::details-content {
+            block-size: auto;
+            opacity: 1;
+            content-visibility: visible;
+            pointer-events: auto;
+        }
+    }
+
+    @keyframes chroniclePageEnter {
+        from { opacity: .55; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes chroniclePageForward {
+        from { opacity: .55; transform: translateX(14px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes chroniclePageBack {
+        from { opacity: .55; transform: translateX(-14px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes chronicleMonthEnter {
+        from { opacity: .45; transform: translateX(var(--chronicle-month-from, 0px)); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes chronicleContentEnter {
+        from { opacity: .35; }
+        to { opacity: 1; }
+    }
+    @keyframes chronicleMenuEnter {
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes chroniclePopEnter {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes chroniclePopLeave {
+        from { opacity: 1; transform: none; }
+        to { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes chronicleBackdropEnter {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes chronicleBackdropLeave {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+    @keyframes chroniclePanelEnter {
+        from { opacity: .45; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+    }
+    /* 面板跟着外面的遮罩一起淡出，自己只往下让一点。 */
+    @keyframes chroniclePanelLeave {
+        from { transform: none; }
+        to { transform: translateY(6px); }
+    }
+    @keyframes chronicleDialogEnter {
+        from { opacity: 0; translate: 0 8px; }
+        to { opacity: 1; translate: 0 0; }
+    }
+    /* --chronicle-sheet-from：手指把弹层往下拖着关掉时，从松手的位置接着落下（见手机端 bindSheetSwipe）。 */
+    @keyframes chronicleSheetEnter {
+        from { opacity: .4; transform: translateY(var(--chronicle-sheet-shift, 36px)); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes chronicleSheetLeave {
+        from { transform: translateY(var(--chronicle-sheet-from, 0px)); }
+        to { transform: translateY(calc(var(--chronicle-sheet-from, 0px) + var(--chronicle-sheet-shift, 36px))); }
+    }
+    @keyframes chronicleFullEnter {
+        from { opacity: 0; transform: translateX(40px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes chronicleFullLeave {
+        from { opacity: 1; transform: none; }
+        to { opacity: 0; transform: translateX(40px); }
+    }
+    @keyframes chronicleImageEnter {
+        from { opacity: 0; transform: scale(.96); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes chronicleImageLeave {
+        from { transform: none; }
+        to { transform: scale(.97); }
+    }
+    @keyframes chronicleCheckPop {
+        0% { transform: scale(.78); }
+        60% { transform: scale(1.1); }
+        100% { transform: none; }
+    }
+    @keyframes chronicleWritingEnter { from { opacity: .45; } to { opacity: 1; } }
+    @keyframes chroniclePreviewEnter { from { opacity: .45; } to { opacity: 1; } }
+    @keyframes chronicleSplitEnter { from { opacity: .45; } to { opacity: 1; } }
+}
+
+/* ---------- 触屏按压反馈：按下轻微缩小，松开回弹 ----------
+   只给没有鼠标悬停的设备。各元素原有的颜色过渡照旧，这里只补上 transform 的过渡（日记卡片、待办行、各种小标签原本就有）。
+   备忘录卡片长按浮起（is-lifted）和拖动排序（is-dragging）时由它自己的样式接管，这里不插手。 */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .nav-item, .todo-tab {
+        transition: color .16s var(--ease, ease), transform var(--chronicle-motion-press) var(--chronicle-motion-enter);
+    }
+    .memo-note-card:not(.is-lifted):not(.is-dragging) {
+        transition: background-color 240ms, border-color 240ms, transform var(--chronicle-motion-press) var(--chronicle-motion-enter);
+    }
+    #diaryList .diary-card:active, body .todo-item:active, .memo-note-card:not(.is-lifted):not(.is-dragging):active {
+        transform: scale(var(--chronicle-press-scale));
+    }
+    :is(.nav-item, .chip, .tag-chip, .todo-tab, .table-tab, .sync-chip, .flag-btn):active {
+        transform: scale(var(--chronicle-press-scale-small));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.workspace-page,.pane,.menu-panel,.settings-menu-panel,.menu-dropdown,.overlay,
+        .diary-overlay,.modal-box,.diary-editor-window,.sheet-mask,.sheet,.full-sheet,
+        .chronicle-md-editor,.cmd-toolbar,.cmd-footer,.cmd-link-form,.cmd-panes,
+        .image-viewer,.image-viewer > img,.diary-reader-overlay,.diary-reader-panel,.memo-history-overlay,.memo-history,
+        .chronicle-emoji-picker,.mobile-tools-panel,dialog,.toast,#daysContainer,#daysGrid,
+        .todo-check,.cell-todo-check,.task-check,.todo-text,.cell-todo-text,.cell-todo > span,.task-title,
+        .nav-item,.todo-tab,.memo-note-card,.diary-card,.todo-item,.chip,.tag-chip,.table-tab,.sync-chip,.flag-btn),
+    :is(details.journal-secondary,details.journal-fold,details.settings-diagnostics,details.task-notes) > * {
+        animation: none !important;
+        transition: none !important;
+    }
+    dialog::backdrop { animation: none !important; }
+    :is(details.journal-secondary,details.journal-fold,details.settings-diagnostics,details.task-notes)::details-content {
+        transition: none !important;
+    }
+}

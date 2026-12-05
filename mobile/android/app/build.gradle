@@ -1,0 +1,91 @@
+apply plugin: 'com.android.application'
+
+// The root package is the single release-version source for all platforms.
+def chronicleVersion = new groovy.json.JsonSlurper().parse(rootProject.file('../../package.json')).version.toString()
+def chronicleParts = chronicleVersion.tokenize('.')
+if (!(chronicleVersion ==~ /\d+\.\d+\.\d+/) || chronicleParts.size() != 3) throw new GradleException('Chronicle requires a numeric major.minor.patch release version')
+def chronicleNumbers = chronicleParts.collect { it.toLong() }
+// 版本号两次重新从 0.1.0 开始（2026-11-25 从 2.50.5；2026-12-02 从 0.2.0，作为开源的第一个版本）。安卓 versionCode 不能变小
+// （否则已装的旧版无法覆盖升级）：第一次在原换算上加了 3000000（0.2.0 = 3002000），这一次加到 6000000：0.1.0 → 6001000。
+def chronicleCode = 6000000L + chronicleNumbers[0] * 1000000L + chronicleNumbers[1] * 1000L + chronicleNumbers[2]
+if (chronicleNumbers[1] >= 1000 || chronicleNumbers[2] >= 1000 || chronicleCode < 1 || chronicleCode > 2100000000L) throw new GradleException('Chronicle version cannot map safely to Android versionCode')
+
+// 签名信息不写在源码里：读 mobile/android/keystore.properties（不进仓库）。没有这个文件时正式包无法签名，发布工具会拒绝发布。
+def chronicleSigningFile = rootProject.file('keystore.properties')
+def chronicleSigning = null
+if (chronicleSigningFile.exists()) { chronicleSigning = new Properties(); chronicleSigningFile.withInputStream { chronicleSigning.load(it) } }
+
+android {
+    testBuildType project.findProperty("chronicleTestBuildType") ?: "debug"
+    namespace "com.mycalendar.sync"
+    buildFeatures { buildConfig true }
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.mycalendar.sync"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode chronicleCode.toInteger()
+        versionName chronicleVersion
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            // 自用签名。这个 keystore 必须长期保留，否则以后的新版本无法覆盖安装。
+            // 位置和密码放在 mobile/android/keystore.properties（不进仓库，模板见 docs/keystore.properties.example）。
+            if (chronicleSigning != null) {
+                storeFile file(chronicleSigning.getProperty('storeFile'))
+                storePassword chronicleSigning.getProperty('storePassword')
+                keyAlias chronicleSigning.getProperty('keyAlias')
+                keyPassword chronicleSigning.getProperty('keyPassword')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    // 后台定时刷新桌面小组件
+    implementation "androidx.work:work-runtime:$androidxWorkVersion"
+    // Public API accepts WebDAV verbs; Android HttpURLConnection does not.
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    testImplementation 'org.json:json:20240303'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

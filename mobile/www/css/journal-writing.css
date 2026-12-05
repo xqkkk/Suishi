@@ -1,0 +1,162 @@
+/* Content-first writing on cover screens, unfolded screens, and landscape. */
+#diaryEditor {
+    inset: var(--journal-visible-top,0px) 0 auto;
+    height: var(--journal-visible-height,100dvh);
+    max-height: 100dvh;
+    box-sizing: border-box;
+    background: var(--surface);
+}
+#diaryEditor .full-sheet-header { flex:0 0 auto; min-height:60px; padding:8px max(12px,env(safe-area-inset-left)) 8px max(12px,env(safe-area-inset-right)); }
+#diaryEditor .full-sheet-title { min-width:0; }
+#diaryEditor .full-sheet-body {
+    flex:1 1 auto; min-height:0; width:100%; max-width:920px; margin:0 auto;
+    padding:16px clamp(18px,4vw,42px) calc(28px + var(--safe-bottom));
+    gap:18px; box-sizing:border-box; overscroll-behavior:contain;
+    scroll-padding-block:16px;
+}
+#diaryEditor .full-sheet-body > * { flex-shrink:0; min-width:0; }
+#diaryTitle {
+    display:block; width:100%; min-height:62px; padding:10px 0 14px;
+    font-size:28px; font-weight:750; line-height:1.3; letter-spacing:-.025em;
+    color:var(--ink); border:0; border-bottom:1px solid var(--line);
+    border-radius:0; background:transparent; box-shadow:none;
+}
+#diaryTitle::placeholder { color:var(--ink-faint); font-weight:650; }
+#diaryContent {
+    display:block; flex-shrink:0; width:100%; min-height:156px;
+    height:clamp(156px,calc((var(--journal-visible-height,100dvh) - 170px) * .66),560px);
+    padding:0 0 12px; margin:0; border:0; border-radius:0; box-shadow:none;
+    background:transparent; color:var(--ink); line-height:1.85; resize:vertical;
+    tab-size:4; scroll-margin-block:12px;
+}
+#diaryContent::placeholder { color:var(--ink-faint); }
+#diaryEditor.editing-event #diaryContent { height:160px; min-height:120px; }
+#journalReadingView { min-height:156px; border:0; padding:0 0 16px; margin:0; }
+#diaryMetaRow { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; padding-top:16px; border-top:1px solid var(--line); }
+#diaryMetaRow > label { display:flex; flex-direction:column; gap:7px; min-width:0; font-size:12px; color:var(--ink-soft); }
+#diaryMetaRow input,#diaryMetaRow select { box-sizing:border-box; min-width:0; min-height:44px; font-size:14px; color:var(--ink); }
+#journalNativeFields { border:0; border-radius:0; padding:0; background:transparent; }
+#journalEditorTools { border-top:1px solid var(--line); padding-top:16px; }
+#journalContextStatus:empty { display:none; }
+#diaryList { gap:14px; padding:2px 2px 16px; }
+/* 按日期浏览的提示条吸顶时盖住列表的 2px 内边距，并用页面底色，避免上方和两侧漏出滚动中的卡片边角。 */
+#diaryList .diary-date-position { top:-2px; margin:-2px -2px 0; padding-inline:6px; background:var(--theme-bg,#eeebe5); }
+#diaryList .diary-card { padding:17px 16px; border:1px solid var(--line-strong); border-radius:14px; background:var(--surface); box-shadow:0 2px 5px rgba(35,46,38,.035); }
+#diaryList .diary-card:active { background:var(--surface-alt); transform:none; }
+#diaryList .diary-card-head { flex-wrap:wrap; row-gap:5px; }
+#diaryList .diary-card-title { font-size:19px; line-height:1.45; font-weight:700; overflow-wrap:anywhere; }
+#diaryList .diary-card-preview { line-height:1.8; }
+@media(min-width:700px){
+    #diaryTitle { font-size:32px; min-height:70px; }
+    #diaryEditor .full-sheet-body { gap:20px; }
+    #diaryList .diary-card { padding:20px; }
+}
+@media(max-height:500px){
+    #diaryEditor .full-sheet-header { min-height:52px; padding-block:4px; }
+    #diaryEditor .full-sheet-body { padding-top:10px; gap:12px; }
+    #diaryTitle { min-height:48px; padding:3px 0 10px; font-size:25px; }
+    #diaryContent { height:max(120px,calc(var(--journal-visible-height,100dvh) - 170px)); min-height:120px; }
+    .app-brand span,.pane-heading { display:none; }
+    .pane { padding-top:10px; }
+    .diary-top { gap:6px; }
+    .mobile-record-toolbar { margin:6px 0; }
+}
+@media(prefers-reduced-motion:reduce){#diaryEditor.show { animation:none; }}
+
+/* Pinned records retain their card surface and user appearance. */
+:root{--journal-pin-bg:#e0eee7;--journal-pin-ink:#315f4f;--journal-pin-border:#a9c7ba;--journal-pin-edge:#5b8a77}
+#diaryList .diary-card.is-pinned{border-left-width:3px;border-left-color:var(--journal-pin-edge)}
+.diary-pin-badge{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:3px 8px;box-sizing:border-box;border-radius:999px;border:1px solid var(--journal-pin-border);background:var(--journal-pin-bg);color:var(--journal-pin-ink);font-size:11px;font-weight:650;line-height:1.3;white-space:nowrap}
+.diary-pin-badge svg{width:13px;height:13px;flex:none}
+#mobileRecordToolbar{padding-top:10px;border-top:1px solid var(--line);margin:12px 0}
+
+@media(prefers-color-scheme:dark){:root{--journal-pin-bg:#314a41;--journal-pin-ink:#def0e7;--journal-pin-border:#567d6e;--journal-pin-edge:#93bda9}}
+body[data-journal-theme=night]{--journal-pin-bg:#314a41;--journal-pin-ink:#def0e7;--journal-pin-border:#567d6e;--journal-pin-edge:#93bda9}
+
+/* Common metadata stays visible; secondary controls never rebuild on expand. */
+.diary-common-fields{display:flex;flex-direction:column;gap:16px;padding-top:16px;border-top:1px solid var(--line)}
+.diary-common-fields #diaryMetaRow{padding-top:0;border-top:0}
+#journalTimeSlot,#journalMoodSlot,#journalFormatSlot{display:contents}
+/* 类别与正文格式同排；心情收进下方折叠菜单。 */
+@media(min-width:700px){
+    #diaryMetaRow{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.diary-common-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.diary-common-tags,.diary-common-category{display:flex;flex-direction:column;gap:8px;min-width:0}
+.diary-common-category>label{display:flex;flex-direction:column;gap:7px;color:var(--ink-soft);font-size:12px}
+.diary-common-fields .diary-section-label{margin:0;font-size:12px;font-weight:500;letter-spacing:0}
+.diary-common-fields input,.diary-common-fields select{min-height:44px;min-width:0;font-size:14px}
+/* 新标签、新类别：两行同样的“输入框 + 按钮”，按钮等宽，左右对齐。 */
+.diary-common-create{display:flex;flex-direction:column;gap:8px}
+.diary-common-create .diary-add-row{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:8px}
+.diary-common-create .diary-add-row .ghost-btn{min-height:44px;width:100%;padding-inline:6px;white-space:nowrap}
+@media(min-width:700px){.diary-common-create{flex-direction:row}.diary-common-create .diary-add-row{flex:1}}
+#journalNativeFields{gap:10px}
+.journal-fold{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.journal-fold>summary{display:list-item;min-height:46px;box-sizing:border-box;padding:13px 15px;cursor:pointer;color:var(--ink-mid);font-size:14px;font-weight:600;line-height:1.45}
+.journal-fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+.journal-fold-body,.journal-fold>.journal-details-grid,.journal-fold>.journal-meta-quick,.journal-fold>.journal-location-search,.journal-fold>.journal-system-info{margin:0 14px 14px}
+.journal-fold>.mobile-linked-events{margin:14px}
+.journal-fold-count{display:inline-block;margin-left:8px;font-size:12px;font-weight:500;color:var(--ink-soft)}
+#journalEditorTools{padding:0;border:1px solid var(--line)}
+.journal-meta-quick{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.journal-meta-quick .journal-editor-flags{gap:8px}
+.journal-meta-quick .journal-editor-flags .journal-field{padding:3px 0;gap:8px}
+#journalDisplayFields input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;min-height:18px;padding:0;margin:0}
+#diaryAttachmentsDetails .journal-fold-body{display:flex;flex-direction:column;gap:12px}
+#diaryAttachmentsDetails .diary-add-row{flex-wrap:wrap}
+#journalEditorTools .journal-format-tools{margin-bottom:12px}
+.diary-common-category{align-self:flex-start}
+#journalDisplayFields .journal-fold-body{display:flex;flex-direction:column;gap:14px}
+#journalDisplayFields .journal-editor-flags{display:flex;flex-wrap:wrap;gap:16px}
+#journalDisplayFields .journal-editor-flags .journal-field{display:flex;align-items:center;gap:8px}
+#journalDisplayFields .journal-details-grid{grid-template-columns:minmax(0,1fr);max-width:220px}
+#journalDisplayFields input[type=color]{width:100%;min-height:40px}
+
+.day.orange,.day.pink,.day.gray{padding-left:6px}
+.day.orange::before,.day.pink::before,.day.gray::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px}
+.day.orange{background:#f5dec2}.day.orange::before{background:#bc8147}
+.day.pink{background:#f3d6e4}.day.pink::before{background:#b76d90}
+.day.gray{background:#e0e4e5}.day.gray::before{background:#7e8a8e}
+.color-dot.orange{background:#f5dec2;border-color:#bc8147}.color-dot.pink{background:#f3d6e4;border-color:#b76d90}.color-dot.gray{background:#e0e4e5;border-color:#7e8a8e}
+@media(prefers-color-scheme:dark){.day.orange{background:#443525}.day.pink{background:#432c38}.day.gray{background:#343b3d}}
+.journal-fold>.journal-tool{margin:0 14px 14px}
+#diaryMetaRow .journal-field{gap:7px;font-size:12px}
+
+/* One compact attachment/tool group; media and editing actions share sizing. */
+#journalNativeMediaActions{display:contents}
+#journalMediaActions,#journalEditorTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px}
+#journalEditorTools{padding:12px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+#journalEditorTools .journal-format-tools,#journalEditorTools .journal-editor-tools{display:contents;margin:0;padding:0;border:0}
+#journalMediaActions button,#journalEditorTools button{box-sizing:border-box;flex:0 0 auto;min-height:40px;margin:0;padding:8px 11px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--accent-strong);font:inherit;font-size:13px;line-height:1.4}
+#diaryImageHint:empty,#diaryImages:empty,#journalOtherAttachments:empty{display:none}
+
+/* The Markdown workspace follows the visible keyboard viewport on both displays. */
+#diaryEditor .chronicle-md-editor {
+    --journal-paper:var(--surface);--journal-sidebar:var(--surface-alt);--journal-ink:var(--ink);--journal-line:var(--line);--journal-muted:var(--ink-soft);
+}
+#diaryEditor .chronicle-md-editor.is-markdown #diaryContent,
+#diaryEditor .chronicle-md-editor .cmd-preview {
+    height:clamp(156px,calc((var(--journal-visible-height,100dvh) - 250px) * .62),560px);
+    min-height:156px;padding:14px;line-height:1.85;font-size:var(--journal-font-size,16px);
+}
+#diaryEditor .chronicle-md-editor .cmd-toolbar { touch-action:pan-x; }
+#diaryEditor .chronicle-md-editor .cmd-button { min-height:42px;height:42px; }
+#diaryEditor .chronicle-md-editor .cmd-heading { min-height:42px;height:42px; }
+#diaryEditor .chronicle-md-editor .cmd-footer { flex-wrap:wrap;row-gap:4px; }
+#diaryEditor .chronicle-md-editor .cmd-modes { margin-left:auto; }
+@media(max-height:500px) {
+    #diaryEditor .chronicle-md-editor.is-markdown #diaryContent,
+    #diaryEditor .chronicle-md-editor .cmd-preview { height:160px;min-height:120px; }
+}
+
+#journalEditorTools button[hidden]{display:none}
+
+/* 加标签框不跟“所有编辑框”字号走，与标签大小协调。 */
+#diaryNewTag,#diaryNewCategory{font-size:14px;min-height:38px;padding:6px 10px}
+.journal-color-row{display:flex;align-items:center;gap:8px;min-width:0}.journal-color-row input[type=color]{flex:1 1 auto;min-width:0}.journal-color-reset{flex:none;white-space:nowrap}.journal-color-reset:disabled{opacity:.45}
+/* 正文下方的工具条（缩进、减少缩进、表情、图片、拍照）与备忘录共用，样式在 shared/writing-tools.css。 */
+/* 心情：下拉选择，选“自定义…”时下方出现输入框。 */
+.journal-mood-field select{width:100%}
+.chronicle-mood-custom{display:block;width:100%;margin-top:6px}
+.chronicle-mood-custom[hidden]{display:none}

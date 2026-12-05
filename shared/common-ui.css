@@ -1,0 +1,55 @@
+/* 全应用共用的小部件样式（电脑与手机共用，两端都放在所有模块样式和主题样式之后加载）。
+   日历、日记、待办、备忘录、时间轴、回顾是分几次做出来的，同一种东西各写了一套：分类小块有方有圆，
+   标签有的带底色有的不带，“展开 / 收起”有三角、有箭头，弹层后面的遮罩有绿有褐、模糊程度也不一样。
+   这里把它们各定成一种样子。只统一外观，不改布局和交互。 */
+
+:root {
+  /* 弹层后面的遮罩：一种颜色；电脑上带一点模糊，触屏上不模糊（升起、落下的动画更顺）。 */
+  --ui-scrim: rgba(26, 23, 18, .38);
+  --ui-scrim-blur: blur(4px);
+}
+html:is([data-app-theme="ink"], [data-app-theme="dusk"]) { --ui-scrim: rgba(0, 0, 0, .56); }
+@media (hover: none) { :root { --ui-scrim-blur: none; } }
+
+/* ---------- 遮罩 ---------- */
+/* 图片查看器（.image-viewer）是近乎全黑的底，不在此列。 */
+body :is(.overlay, .diary-overlay:not(.image-viewer), .sheet-mask, .jls-overlay, .eui-modal, .memo-history-overlay, .diary-reader-overlay, .chronicle-context-backdrop) {
+  background: var(--ui-scrim); -webkit-backdrop-filter: var(--ui-scrim-blur); backdrop-filter: var(--ui-scrim-blur);
+}
+:is(.task-editor-dialog, dialog.image-editor)::backdrop { background: var(--ui-scrim); -webkit-backdrop-filter: var(--ui-scrim-blur); backdrop-filter: var(--ui-scrim-blur); }
+
+/* ---------- 分类：浅底小圆块 ---------- */
+body :is(#diaryOverlay, #diaryList, #diaryPane) .diary-card-category,
+body .chronicle-memos .memo-note-card-meta .memo-card-category,
+body .diary-reader-chips > .diary-reader-category {
+  padding: 0 8px; border: 0; border-radius: 999px; background: var(--accent-soft, #f1ebe1); color: var(--accent-strong, #5f4a31);
+  font-weight: 600; line-height: 1.7; letter-spacing: 0;
+}
+
+/* ---------- 标签：强调色的“#标签”，不带底色（可点选的标签按钮不在此列） ---------- */
+body :is(#diaryOverlay, #diaryList, #diaryPane) .diary-card .diary-tag-chip,
+body .chronicle-memos .memo-note-card-meta .memo-card-tag,
+body .diary-reader-chips > .diary-reader-tag {
+  padding: 0; border: 0; border-radius: 0; background: none; color: var(--accent-strong, #5f4a31); font-weight: 500; letter-spacing: 0;
+}
+
+/* ---------- 置顶：细边小圆块 ---------- */
+body :is(.diary-pin-badge, .journal-pin-badge, .diary-reader-pin),
+body .chronicle-memos .memo-note-card .memo-pin {
+  display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; min-height: 20px; padding: 0 8px; box-sizing: border-box;
+  border: 1px solid var(--accent-line, var(--line, #ddd6ca)); border-radius: 999px; background: var(--accent-soft, #f1ebe1); color: var(--accent-strong, #5f4a31);
+  font-size: 11px; font-weight: 650; line-height: 1.5; letter-spacing: 0; white-space: nowrap;
+}
+
+/* ---------- “展开 / 收起”的记号：一个小箭头，收起时朝右，展开时朝下 ---------- */
+/* 用 :where 写成最低优先级：个别自己画了记号的地方（待办说明、手机的“筛选”按钮）不受影响。 */
+:where(details) > :where(summary) { list-style: none; cursor: pointer; }
+:where(details) > :where(summary)::-webkit-details-marker { display: none; }
+:where(details:not(.mobile-tools, .task-notes)) > :where(summary)::before {
+  content: ''; display: inline-block; flex: 0 0 auto; width: .42em; height: .42em; margin: 0 .62em .16em .22em;
+  border: solid currentColor; border-width: 0 1.6px 1.6px 0; opacity: .7; vertical-align: middle; transform: rotate(-45deg);
+}
+:where(details[open]:not(.mobile-tools, .task-notes)) > :where(summary)::before { margin-bottom: .3em; transform: rotate(45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(details:not(.mobile-tools, .task-notes)) > :where(summary)::before { transition: transform 160ms ease, margin 160ms ease; }
+}

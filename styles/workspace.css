@@ -1,0 +1,495 @@
+/* Chronicle 工作区。透明度统一交给原生窗口，不再叠加纸面透明度。 */
+:root {
+    --paper-alpha: 1;
+    --workspace-panel-height: 620px;
+    --workspace-border: #dce2db;
+    --workspace-muted: #5e6c62;
+}
+
+[hidden] { display: none !important; }
+.day.review-highlight { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+.app-layout, body.widget-mode .app-layout { max-width: 1450px; }
+.app-shell, body.widget-mode .app-shell {
+    min-width: 0;
+    padding: 22px;
+    background: #faf9f5;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.app-topbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 58px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--workspace-border);
+}
+.app-shell .app-brand {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    margin: 0;
+    color: #31564a;
+    font-size: 19px;
+    font-weight: 680;
+    letter-spacing: -.025em;
+}
+.app-topbar .titlebar-spacer {
+    flex: 1 1 auto;
+    min-width: 24px;
+    min-height: 40px;
+    margin: 0 -12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+.app-topbar .titlebar-spacer:hover { background: transparent; }
+.app-topbar .calendar-actions { flex: 0 0 auto; width: auto; gap: 14px; }
+/* 普通窗口模式下顶栏右端的“最小化”“关闭窗口”；桌面模式不显示（scripts/window-mode.js 按模式开关）。 */
+.window-controls { display: flex; align-items: center; gap: 2px; margin-left: -6px; }
+.window-controls[hidden] { display: none; }
+.window-control-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.window-control-btn .ui-icon { width: 15px; height: 15px; }
+.window-control-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.app-shell .workspace-contextbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 48px;
+    margin: 0 0 18px;
+    padding: 0;
+}
+/* 月份旁边还有日历搜索框（shared/calendar-search.css）：页签按自己的宽度靠右，搜索框用剩下的位置。 */
+.calendar-table-controls { display: flex; justify-content: flex-end; min-width: 0; flex: 0 1 auto; margin-left: auto; }
+/* 顶部导航已标明当前页面：页头行只留给日历的月份与表格切换，其他页面直接从各自的工具栏开始。 */
+body[data-workspace]:not([data-workspace="calendar"]) .app-shell .workspace-contextbar { display: none; }
+.diary-sidebar-head { display: flex; margin: 0 0 12px; }
+.diary-write-btn { flex: 1; min-height: 38px; border-radius: 10px; font-weight: 650; }
+.calendar-table-controls .table-manager { flex: 0 1 auto; max-width: 100%; gap: 8px; }
+.calendar-table-controls .table-tabs { justify-content: flex-end; }
+.calendar-table-controls .table-tab { min-height: 36px; padding: 7px 12px; border-radius: 7px; font-size: 13px; }
+.calendar-table-controls .add-table-btn { min-height: 36px; font-size: 13px; }
+#workspaceHeading { cursor: default; }
+#workspaceHeading:hover { color: var(--ink); }
+.calendar-title-group { flex-shrink: 0; }
+.calendar-period { width: fit-content; padding: 0; border: 0; background: transparent; gap: 4px; }
+.calendar-period #monthYear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 164px;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 8px;
+    font-size: 25px;
+    letter-spacing: -.03em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+.calendar-period #monthYear:hover { background: #eef2eb; }
+.calendar-period #monthYear:focus-visible { outline: 2px solid #698f7d; outline-offset: 1px; }
+.calendar-period .today-btn { margin-left: 8px; width: 64px; min-width: 64px; border: 1px solid #d2dbd0; border-radius: 7px; }
+/* “返回刚才的月份”：按过“今天”后出现在它右边，宽度随文字（↩ 3月 / ↩ 2025年3月）。 */
+.calendar-period .today-btn.return-btn { margin-left: 4px; width: auto; min-width: 0; padding-inline: 10px; gap: 5px; white-space: nowrap; color: var(--accent-strong, #3e6b61); }
+.calendar-period .today-btn.return-btn .return-jump-icon { width: 14px; height: 14px; }
+.workspace-primary-action, .task-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.workspace-primary-action:hover, .task-primary:hover {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    transform: none;
+}
+
+.primary-navigation {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    width: fit-content;
+    max-width: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    flex: 0 0 auto;
+}
+.primary-navigation button[data-workspace] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 74px;
+    min-height: 40px;
+    padding: 8px 17px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #53645a;
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 1.3;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: none;
+}
+.primary-navigation button[data-workspace]:hover { color: var(--ink); background: #e6ebe3; transform: none; }
+.primary-navigation button[aria-selected="true"],
+.primary-navigation button.active {
+    border-color: transparent;
+    background: #e3ebe3;
+    color: #244f42;
+    box-shadow: none;
+    font-weight: 650;
+}
+.primary-navigation button:focus-visible,
+.workspace-page button:focus-visible,
+.workspace-primary-action:focus-visible {
+    outline: 2px solid #698f7d;
+    outline-offset: 3px;
+}
+.workspace-subtitle {
+    margin: 12px 0 20px;
+    color: var(--workspace-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+.workspace-page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    font-size: 14px;
+    color: var(--ink);
+}
+.workspace-page:not(#calendarWorkspace) { height: var(--workspace-panel-height); }
+/* 切换工作区的进场动画（按方向淡入）统一写在 shared/motion.css。 */
+#calendarWorkspace { display: block; }
+#calendarWorkspace .days, #calendarWorkspace .weekdays { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+#calendarWorkspace .day { width: 100%; max-width: 100%; }
+#calendarWorkspace .calendar-footer {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    margin: 13px 0 0;
+}
+body[data-workspace="calendar"] .workspace-primary-action, .pane-swipe-peer .workspace-primary-action { display: none; }
+
+/* 可选功能各占一行，说明文字属于对应开关，不混入相邻操作。 */
+.feature-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px 7px;
+    border-radius: 7px;
+    color: #334b3b;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+.feature-option:hover { background: #eef3e9; }
+.feature-option > input {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: 0 0 31px;
+    width: 31px;
+    height: 19px;
+    margin: 2px 0 0;
+    border: 1px solid #bccab4;
+    border-radius: 12px;
+    background: #e1e8db;
+    cursor: pointer;
+}
+.feature-option > input::before { content: ""; position: absolute; width: 13px; height: 13px; left: 2px; top: 2px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #314b3326; transition: transform 150ms ease; }
+.feature-option > input:checked { background: var(--accent); border-color: var(--accent); }
+.feature-option > input:checked::before { transform: translateX(12px); }
+.feature-option > input:focus-visible { outline: 2px solid #6b916a; outline-offset: 3px; }
+.feature-option > span { display: block; min-width: 0; }
+.feature-option small { display: block; margin-top: 3px; color: #637359; font-size: 12px; line-height: 1.5; }
+
+/* 日记与其它页面共用外壳；这里只恢复索引面板，不改变正文编辑弹窗。 */
+#diaryOverlay.journal-workspace {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0;
+    width: 100%;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: none;
+}
+#diaryOverlay .diary-window {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 100%;
+    max-height: none;
+    border: 1px solid var(--workspace-border);
+    border-radius: 11px;
+    background: #fffefa;
+    box-shadow: none;
+    transform: none;
+}
+#diaryOverlay .diary-header { min-height: 64px; padding: 14px 20px; background: #f7f8f2; }
+#diaryOverlay .diary-title { color: #2a3e32; font-size: 17px; font-weight: 650; }
+#diaryOverlay .diary-body { min-height: 0; overflow: hidden; }
+#diaryOverlay .diary-sidebar {
+    width: 248px;
+    padding: 20px 17px;
+    background: #f1f4ee;
+    border-color: var(--workspace-border);
+    overscroll-behavior: contain;
+}
+#diaryOverlay .diary-search,
+#diaryOverlay .diary-add-row input { min-height: 39px; font-size: 14px; background: #fffefa; color: var(--ink); }
+#diaryOverlay .diary-filter-title { color: #4e6355; font-size: 13px; font-weight: 650; margin-bottom: 10px; }
+#diaryOverlay .diary-chip { min-height: 32px; padding: 5px 10px; font-size: 13px; color: #4c6152; }
+#diaryOverlay .diary-chip.active { color: #244d3c; background: #dfeade; border-color: #b6cbb6; }
+#diaryOverlay .diary-hint, #diaryOverlay .diary-count { color: var(--workspace-muted); font-size: 13px; line-height: 1.6; }
+#diaryOverlay .diary-main { min-height: 0; padding: 8px 24px 16px; }
+#diaryOverlay .diary-list { min-height: 0; padding-right: 5px; overscroll-behavior: contain; scrollbar-gutter: stable; }
+#diaryOverlay .diary-card { padding: 20px 5px; border-bottom-color: var(--workspace-border); }
+#diaryOverlay .diary-card-head { gap: 4px 10px; flex-wrap: wrap; margin: 0 0 8px; color: var(--theme-muted, #66706a); }
+#diaryOverlay .diary-card-date { color: var(--theme-mid, #4e6456); font-size: 13px; font-weight: 600; }
+#diaryOverlay .journal-card-context { flex: 0 1 auto; min-width: 0; margin: 0; color: var(--theme-muted, #66706a); font-size: 13px; }
+#diaryOverlay .diary-card-title { margin: 0 0 4px; color: var(--theme-ink, #263c2f); font-size: 18px; font-weight: 650; line-height: 1.45; }
+/* 行数由 --diary-card-lines 决定（shared/diary-markdown.css，电脑 6 行），不再用固定高度截到 3 行。 */
+#diaryOverlay .diary-card-preview { color: var(--theme-mid, #4c5c50); font-size: 14px; line-height: 1.8; max-height: none; }
+#diaryOverlay .diary-card-preview :is(p, div) + :is(p, div) { margin-top: .35em; }
+#diaryOverlay .diary-card-category, #diaryOverlay .diary-tag-chip { padding: 1px 9px; border-radius: 999px; font-size: 12px; color: var(--theme-mid, #49634f); }
+#diaryOverlay .diary-card-images { gap: 8px; margin-top: 12px; }
+#diaryOverlay .diary-card-images img { width: 72px; height: 72px; border-radius: 6px; }
+#diaryOverlay .diary-onthisday { margin-top: 10px; background: #edf3e8; border-color: #dce7d2; }
+#diaryOverlay .diary-onthisday-title { font-size: 13px; color: #38583e; }
+#diaryOverlay .diary-onthisday-item { padding: 6px 0; font-size: 14px; }
+#diaryOverlay .diary-empty { margin: auto 0; padding: 50px 15px; font-size: 14px; line-height: 1.8; }
+#diaryOverlay .ghost-btn, #diaryOverlay .primary-btn { min-height: 34px; font-size: 13px; }
+.diary-editor-body .diary-content-input { font-size: max(14px, var(--global-font-size, 14px)); line-height: 1.8; }
+
+/* 导入来源在阅读正文之外折叠保留，原始记录始终只读。 */
+.diary-source-details { flex-shrink: 0; margin: 0; padding: 0 14px; border: 1px solid var(--workspace-border); border-radius: 8px; background: #f5f7f1; color: #425648; font-size: 13px; }
+.diary-source-details > summary { padding: 11px 0; cursor: pointer; font-weight: 600; }
+.diary-source-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.diary-source-fields { display: grid; grid-template-columns: minmax(72px, 105px) minmax(0, 1fr); gap: 7px 12px; margin: 2px 0 14px; line-height: 1.65; }
+.diary-source-fields dt { margin: 0; color: #61705f; }
+.diary-source-fields dd { margin: 0; color: #344b3b; white-space: pre-wrap; overflow-wrap: anywhere; }
+.diary-source-raw { margin: 0 0 12px; border-top: 1px solid var(--workspace-border); }
+.diary-source-raw > summary { padding-top: 10px; cursor: pointer; color: #61705f; font-size: 12px; }
+.diary-source-raw pre { max-height: 260px; margin: 10px 0 0; padding: 12px; overflow: auto; border-radius: 6px; background: #fff; color: #405144; font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+
+/* 待办与回顾：颜色全部取自主题；长清单只在列表内滚动。 */
+#tasksWorkspace, #reviewWorkspace {
+    gap: 16px;
+    padding: 20px 22px;
+    border: 1px solid var(--theme-line, var(--workspace-border));
+    border-radius: 16px;
+    background: var(--theme-panel, var(--theme-surface, #fffefa));
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.task-workspace-header, .review-workspace-header, .review-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; flex-shrink: 0; }
+.task-workspace-header h2, .review-workspace-header h2, .review-header h2 { margin: 0 0 4px; color: var(--theme-ink, #293d30); font-size: 18px; font-weight: 650; line-height: 1.35; }
+.task-workspace-header p, .review-workspace-header p, .review-header p { margin: 0; color: var(--theme-muted, #66706a); font-size: 13px; line-height: 1.6; }
+.task-workspace-heading-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.task-workspace-heading-line .workspace-subtitle { margin: 0; color: var(--theme-muted, #66706a); font-size: 13px; }
+.task-workspace-table { width: auto; max-width: 240px; min-height: 38px; padding: 6px 32px 6px 12px; border: 1px solid var(--theme-line, #d7e1da); border-radius: 10px; background-color: var(--theme-alt, #f3f1ea); color: var(--theme-ink, #293d30); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; text-overflow: ellipsis; }
+.task-workspace-table:focus-visible { outline: 2px solid var(--theme-accent, #729578); outline-offset: 2px; }
+.task-workspace-tabs, .task-workspace-filters, .review-range { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.task-workspace-tabs, .review-range { flex-shrink: 0; gap: 2px; padding: 3px; border-radius: 12px; background: var(--theme-alt, #f1f4ed); }
+.task-workspace-tabs button, .review-range-option {
+    min-height: 30px; padding: 4px 14px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--theme-mid, #526558); font: inherit; font-size: 13px; font-weight: 550; cursor: pointer;
+}
+.task-workspace-tabs button.active, .task-workspace-tabs button[aria-selected="true"], .task-workspace-tabs button[aria-pressed="true"], .review-range-option[aria-pressed="true"] {
+    background: var(--theme-surface, #fffefa); color: var(--theme-ink, #294f3e); font-weight: 650; box-shadow: 0 1px 2px rgba(40, 36, 28, .12);
+}
+.task-workspace-tabs button:hover, .review-range-option:hover { color: var(--theme-ink, #294f3e); }
+.task-filter { min-height: 30px; padding: 4px 12px; border: 1px solid var(--theme-line, #e0e6dc); border-radius: 999px; background: transparent; color: var(--theme-mid, #526558); font: inherit; font-size: 13px; font-weight: 550; cursor: pointer; }
+.task-filter:hover { border-color: var(--theme-line-strong, #c1d0bd); color: var(--theme-ink, #294f3e); }
+.task-filter.active, .task-filter[aria-pressed="true"] { border-color: var(--theme-accent, #729578); background: var(--theme-alt, #e3eddd); color: var(--theme-ink, #244b39); }
+.task-workspace-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; flex-shrink: 0; }
+.workspace-toolbar { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.workspace-toolbar input { flex: 1; min-width: 140px; }
+.workspace-toolbar select { width: 210px; max-width: 40%; }
+.task-workspace-search-box { flex: 0 1 280px; min-width: 180px; }
+.workspace-toolbar input, .workspace-toolbar select,
+.task-workspace-add input, .task-workspace-add select {
+    min-width: 0; min-height: 38px; padding: 7px 12px;
+    border: 1px solid var(--theme-line, #ccd7c9); border-radius: 10px;
+    background: var(--theme-surface, #fff); color: var(--theme-ink, #2d4032);
+    font-family: inherit; font-size: 14px; line-height: 1.4;
+}
+.workspace-toolbar :is(input, select):focus,
+.task-workspace-add :is(input, select):focus { outline: 3px solid rgba(118, 96, 67, .16); outline-offset: 0; border-color: var(--theme-accent, #729578); }
+.task-workspace-add { display: grid; grid-template-columns: minmax(160px, 1fr) 156px auto auto; align-items: center; gap: 8px; margin: 0; padding: 10px; border: 1px solid var(--theme-line, #dbe4d4); border-radius: 14px; background: var(--theme-alt, #f2f6ee); flex-shrink: 0; }
+.task-workspace-add.is-all-calendars { grid-template-columns: minmax(160px, 1fr) 190px 156px auto auto; }
+.task-workspace-add .task-draft-text { font-size: 15px; }
+.task-workspace-add .task-primary { min-height: 38px; padding: 0 18px; border-radius: 10px; }
+.task-workspace-add .task-add-details { min-height: 38px; border-color: transparent; background: transparent; color: var(--theme-accent, #59704f); font-weight: 600; }
+.task-workspace-add .task-add-details:hover { background: var(--theme-surface, #fff); }
+.task-calendar-notice { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; grid-column: 1 / -1; color: var(--theme-warn, #725c3c); font-size: 12px; }
+.task-confirm-calendar { border: 1px solid var(--theme-line-strong, #cabfa8); border-radius: 8px; padding: 5px 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.task-workspace-list { flex: 1; min-height: 100px; overflow-y: auto; margin: 0 -6px; padding: 0 6px; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.task-workspace-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 12px 8px; border-bottom: 1px solid var(--theme-line, #e0e7da); border-radius: 10px 10px 0 0; transition: background-color .15s ease; }
+.task-workspace-row:hover { background: var(--theme-alt, #f6f7f1); }
+.task-workspace-row:last-child { border-bottom: 0; }
+.task-workspace-row .task-check { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--theme-accent, var(--accent)); cursor: pointer; }
+.task-workspace-content { min-width: 0; }
+.task-title { color: var(--theme-ink, #293e2f); font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
+.task-workspace-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 4px; color: var(--theme-muted, #66706a); font-size: 12px; line-height: 1.5; }
+.task-badge { padding: 0 8px; border-radius: 999px; font-weight: 650; line-height: 1.7; }
+.task-badge.urgent { background: rgba(162, 61, 61, .1); color: var(--theme-danger, #a23d3d); }
+.task-badge.important { background: rgba(132, 96, 29, .12); color: var(--theme-warn, #84601d); }
+.task-source { padding: 0 8px; border-radius: 999px; background: var(--theme-alt, #edf2e8); color: var(--theme-mid, #52644b); line-height: 1.7; }
+.task-due { color: var(--theme-mid, #586956); font-variant-numeric: tabular-nums; }
+.task-due.overdue, .task-due.is-overdue, .task-workspace-row.is-overdue .task-due { color: var(--theme-danger, #a33e35); font-weight: 600; }
+.task-due.upcoming, .task-due.is-upcoming, .task-due.today, .task-workspace-row.is-upcoming .task-due { color: var(--theme-warn, #90632b); font-weight: 600; }
+.task-workspace-actions { display: flex; align-items: center; gap: 2px; padding-top: 1px; transition: opacity .15s ease; }
+/* 有鼠标时，操作按钮在悬停或键盘聚焦到这一行时出现；已标记的紧急/重要以标签常显。 */
+@media (hover: hover) {
+    .task-workspace-row:not(:hover):not(:focus-within) .task-workspace-actions { opacity: 0; }
+}
+.task-flag, .task-delete, .task-workspace-actions .task-edit-button { min-height: 30px; padding: 4px 9px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--theme-mid, #60715b); font-size: 12px; cursor: pointer; white-space: nowrap; }
+.task-flag:hover, .task-workspace-actions .task-edit-button:hover { background: var(--theme-surface, #eef3e8); border-color: var(--theme-line, #dce4d7); color: var(--theme-ink, #35543b); }
+.task-flag.active, .task-flag.on, .task-flag[aria-pressed="true"] { color: var(--theme-warn, #6f592a); font-weight: 650; }
+.task-flag.urgent.active, .task-flag.urgent.on, .task-flag.urgent[aria-pressed="true"] { color: var(--theme-danger, #984d3f); }
+.task-delete { color: var(--theme-muted, #946659); }
+.task-delete:hover { background: rgba(162, 61, 61, .08); color: var(--theme-danger, #a34336); }
+.task-workspace-row.is-done .task-title, .task-workspace-row.done .task-title { color: var(--theme-muted, #73816b); text-decoration: line-through; text-decoration-color: var(--theme-line-strong, #9da98f); }
+.task-workspace-row.is-done .task-workspace-meta, .task-workspace-row.done .task-workspace-meta { color: var(--theme-muted, #718068); }
+.task-workspace-empty, .workspace-empty, .review-empty { padding: 44px 20px; color: var(--theme-muted, #607155); text-align: center; font-size: 14px; line-height: 1.8; }
+.task-workspace-add :disabled { cursor: not-allowed; opacity: .55; }
+
+/* 回顾时间线的样式在 shared/review-timeline.css，桌面端和手机端共用。 */
+
+@media (max-width: 1000px) {
+    :root { --workspace-panel-height: 570px; }
+    .task-workspace-add { grid-template-columns: minmax(140px, 1fr) 140px auto auto; }
+    .task-workspace-add.is-all-calendars { grid-template-columns: minmax(140px, 1fr) 165px 140px auto auto; }
+    .task-workspace-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 190px; }
+    #diaryOverlay .diary-sidebar { width: 220px; }
+}
+@media (max-width: 760px) {
+    :root { --workspace-panel-height: 540px; }
+    .app-shell, body.widget-mode .app-shell { padding: 16px; }
+    .app-shell .calendar-header { gap: 10px; }
+    .app-topbar { gap: 16px; }
+    .app-shell .app-brand { font-size: 17px; }
+    .calendar-period #monthYear { min-width: 145px; font-size: 22px; }
+    .primary-navigation { gap: 3px; }
+    .primary-navigation button[data-workspace] { min-width: 56px; padding: 8px 11px; font-size: 14px; gap: 5px; }
+    .workspace-subtitle { margin-bottom: 16px; }
+    #tasksWorkspace, #reviewWorkspace { padding: 17px; gap: 14px; }
+    .review-cards { gap: 8px; }
+    .review-card { padding: 13px 11px; }
+    .review-card-value { font-size: 25px; }
+    #diaryOverlay .diary-sidebar { width: 195px; padding: 15px 12px; }
+    #diaryOverlay .diary-main { padding: 5px 15px 12px; }
+}
+/* 窗口不够宽时，月份和搜索框一行，页签换到下一行。 */
+@media (max-width: 900px) {
+    body[data-workspace="calendar"] .workspace-contextbar, .workspace-contextbar.pane-swipe-peer { flex-wrap: wrap; row-gap: 12px; }
+    .calendar-table-controls { flex-basis: 100%; margin-left: 0; justify-content: flex-start; }
+    .calendar-table-controls .table-tabs { justify-content: flex-start; }
+    .calendar-search-box { max-width: none; }
+}
+@media (max-width: 680px) {
+    .app-topbar { flex-wrap: wrap; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; }
+    .app-topbar .app-brand { order: 0; }
+    .app-topbar .titlebar-spacer { order: 1; margin: 0; }
+    .app-topbar .calendar-actions { order: 2; margin-left: auto; gap: 10px; }
+    .app-topbar .primary-navigation { order: 3; flex-basis: 100%; width: 100%; }
+    .primary-navigation button[data-workspace] { flex: 1; }
+    body[data-workspace="calendar"] .workspace-contextbar, .workspace-contextbar.pane-swipe-peer { flex-wrap: wrap; row-gap: 12px; }
+    .calendar-table-controls { flex-basis: 100%; justify-content: flex-start; }
+    .calendar-table-controls .table-tabs { justify-content: flex-start; }
+    .app-shell .workspace-contextbar .calendar-title-group { flex-basis: auto; }
+}
+@media (max-width: 580px) {
+    .app-shell, body.widget-mode .app-shell { padding: 12px; }
+    .primary-navigation button[data-workspace] { padding: 8px 5px; font-size: 13px; }
+    .primary-navigation .ui-icon { width: 15px; height: 15px; }
+    .workspace-primary-action { min-height: 34px; padding: 7px 10px; font-size: 13px; }
+    #diaryOverlay .diary-body { flex-direction: column; }
+    #diaryOverlay .diary-sidebar { width: 100%; max-height: 185px; padding: 13px; border-right: 0; border-bottom: 1px solid var(--workspace-border); }
+    #diaryOverlay .diary-sidebar .diary-filter-block { margin-bottom: 12px; }
+    #diaryOverlay .diary-header { min-height: 58px; padding: 12px 14px; }
+    #diaryOverlay .diary-card-title { font-size: 16px; }
+    .workspace-toolbar { flex-wrap: wrap; }
+    .workspace-toolbar input { width: 100%; flex-basis: 100%; }
+    .workspace-toolbar select { width: 100%; max-width: none; }
+    .task-workspace-header, .review-workspace-header, .review-header { align-items: flex-start; gap: 10px; }
+    .task-workspace-add, .task-workspace-add.is-all-calendars { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .task-workspace-add:not(.is-all-calendars) .task-primary { grid-column: auto; }
+    .task-workspace-add > input[type="text"], .task-workspace-add > input:not([type]) { grid-column: 1 / -1; }
+    .task-workspace-add .task-primary { grid-column: auto; }
+    .task-workspace-row { grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
+    .task-workspace-actions { grid-column: 2; justify-content: flex-start; max-width: none; }
+    .review-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .review-entry { padding: 8px 6px; }
+}
+@media (max-height: 760px) {
+    :root { --workspace-panel-height: 480px; }
+    #tasksWorkspace, #reviewWorkspace { padding: 16px; gap: 12px; }
+}
+@media (max-height: 620px) {
+    :root { --workspace-panel-height: 380px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .workspace-page:not([hidden]) { animation: none; }
+    .feature-option > input::before { transition: none; }
+}
+
+/* 按日筛选的返回入口只在筛选期间占空间，不保留空标题栏。 */
+.diary-date-filter-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 13px; }
+.diary-date-filter-row:not(:has(> :not([hidden]))) { display: none; }
+
+/* Six primary modules fit compact desktop windows without hiding navigation. */
+@media(max-width:1080px){.app-topbar{gap:12px;flex-wrap:wrap}.primary-navigation{gap:2px;flex-shrink:1}.primary-navigation button[data-workspace]{min-width:58px;padding-inline:11px;font-size:14px}.app-topbar .titlebar-spacer{min-width:12px}.app-topbar .calendar-actions{margin-left:auto}}
+@media(max-width:740px){.app-topbar .primary-navigation{order:4;flex:1 0 100%;justify-content:space-between}.primary-navigation button[data-workspace]{flex:1;min-width:0;padding-inline:5px;font-size:13px}}
+
+/* 日期编辑弹窗：内容在框内滚动，保存/取消固定在底部，随时可见。 */
+#editOverlay > .modal-box { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 0; }
+#editOverlay .modal-title { margin-bottom: 18px; font-size: 20px; font-weight: 650; }
+#editOverlay .font-size-control { margin-bottom: 4px; }
+#editOverlay .editor-label { margin-bottom: 8px; color: var(--theme-mid, #4e6456); font-size: 13px; font-weight: 600; }
+#editOverlay .modal-buttons { position: sticky; bottom: 0; z-index: 2; flex-shrink: 0; margin: 12px -26px 0; padding: 12px 26px 16px; border-top: 1px solid var(--theme-line, #e0e7da); background: inherit; }
+#editOverlay .modal-buttons button { min-height: 36px; padding: 0 18px; border-radius: 10px; font-size: 14px; }
+
+/* 2026-11 信息密度（电脑端只做保守收紧）：待办每行上下内边距 12 → 9px。 */
+.task-workspace-row { padding-block: 9px; }
+
+/* ---------- 左右拖动换页 / 翻月（scripts/pane-swipe.js、shared/pane-swipe.js） ---------- */
+/* 拖动途中，当前这一页和旁边那一页一起跟着手移动。旁边那一页先显示出来（它还带着 hidden），
+   由脚本摆在它切换之后会在的位置（left / top / width）；整个外壳把滑出去的部分裁掉。 */
+.app-shell.pane-swipe-host { position: relative; overflow: clip; }
+.app-shell > .workspace-page.pane-swipe-peer { display: flex !important; position: absolute !important; z-index: 1; margin: 0; box-sizing: border-box; }
+.app-shell > #calendarWorkspace.pane-swipe-peer { display: block !important; }
+.app-shell > .workspace-contextbar.pane-swipe-peer { display: flex !important; position: absolute !important; z-index: 1; margin: 0; box-sizing: border-box; }
+/* 拖动翻月：旁边那个月画在一份临时的月历里（scripts/calendar.js 的 calendarMonthSlide），盖在原来的月历上。 */
+#calendarWorkspace.is-month-sliding { overflow: clip; }
+#calendarWorkspace > .calendar-month-peer { position: absolute; z-index: 1; margin: 0; }

@@ -1,0 +1,96 @@
+/* Manual native height owns the viewport; only each workspace's body scrolls. */
+body.window-height-manual {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+body.window-height-manual .app-layout {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+body.window-height-manual .app-shell {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+body.window-height-manual .app-topbar,
+body.window-height-manual .workspace-contextbar {
+    flex: 0 0 auto;
+}
+body.window-height-manual .app-shell > .workspace-page:not([hidden]) {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+}
+body.window-height-manual #diaryOverlay .diary-window {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+}
+body.window-height-manual #diaryOverlay .diary-body,
+body.window-height-manual #diaryOverlay .diary-main,
+body.window-height-manual #diaryOverlay .diary-list {
+    min-height: 0;
+}
+body.window-height-manual #tasksWorkspace,
+body.window-height-manual #reviewWorkspace {
+    min-height: 0;
+    overflow-y: auto;
+}
+body.window-height-manual .task-workspace-list,
+body.window-height-manual .review-timeline {
+    flex: 1 1 0;
+    min-height: 80px;
+    overflow-y: auto;
+}
+/* 手动高度：日期格随窗口高度自动伸缩，星期栏和底部“待办页”按钮始终可见。
+   窗口很高时格子拉高、不在下面留白；很矮时只在日期区内滚动，按钮不会被挤出窗口。 */
+body.window-height-manual #calendarWorkspace:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+/* 拖动换页时先显示出来的日历（还带着 hidden，见 styles/workspace.css 的 pane-swipe-peer）同样排成一列。 */
+body.window-height-manual .app-shell > #calendarWorkspace.pane-swipe-peer {
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden;
+}
+body.window-height-manual #calendarWorkspace > .weekdays,
+body.window-height-manual #calendarWorkspace > .calendar-footer { flex: 0 0 auto; }
+body.window-height-manual #calendarWorkspace > #daysContainer {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    grid-auto-rows: minmax(var(--calendar-min-row, 72px), 1fr);
+}
+/* 拖动翻月时临时画出来的那个月（盖在原来的月历上、一样高）：格子同样随高度伸缩。 */
+body.window-height-manual #calendarWorkspace > .calendar-month-peer {
+    overflow: hidden;
+    grid-auto-rows: minmax(var(--calendar-min-row, 72px), 1fr);
+}
+body.window-height-manual #calendarWorkspace > .calendar-month-peer > .day,
+body.window-height-manual #calendarWorkspace > #daysContainer > .day {
+    aspect-ratio: auto;
+    min-height: 0;
+    overflow: hidden;
+}
+#windowHeightValue { font-variant-numeric: tabular-nums; }
+
+/* A chosen native width should provide usable workspace, not empty side margins. */
+body.window-width-manual .app-layout,
+body.widget-mode.window-width-manual .app-layout { max-width: none; }
+#windowWidthValue, #windowWidthInput { font-variant-numeric: tabular-nums; }
+.window-size-inputs { display: flex; align-items: center; gap: 12px; width: 100%; }
+.window-size-inputs input[type="range"] { flex: 1 1 0; min-width: 0; }
+.window-size-inputs input[type="number"] {
+    flex: 0 0 78px; width: 78px; min-height: 34px; padding: 5px 7px;
+    border: 1px solid #cbd6ce; border-radius: 6px; background: #fff;
+    color: var(--ink, #293b33); font: inherit; font-size: 13px;
+}
+.window-size-inputs > span { color: var(--muted, #69796f); font-size: 12px; }

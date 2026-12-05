@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_bg"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#1F2733"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="@string/widget_calendar_title" />
+
+        <TextView
+            android:id="@+id/widget_refresh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp"
+            android:textColor="#6B7684"
+            android:textSize="14sp"
+            android:text="↻" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="2dp">
+
+        <!-- 周日开头；代码按应用里选的界面语言改写文字 -->
+        <TextView android:id="@+id/widget_weekday_sun" style="@style/WidgetWeekday" android:text="@string/widget_weekday_sun" />
+        <TextView android:id="@+id/widget_weekday_mon" style="@style/WidgetWeekday" android:text="@string/widget_weekday_mon" />
+        <TextView android:id="@+id/widget_weekday_tue" style="@style/WidgetWeekday" android:text="@string/widget_weekday_tue" />
+        <TextView android:id="@+id/widget_weekday_wed" style="@style/WidgetWeekday" android:text="@string/widget_weekday_wed" />
+        <TextView android:id="@+id/widget_weekday_thu" style="@style/WidgetWeekday" android:text="@string/widget_weekday_thu" />
+        <TextView android:id="@+id/widget_weekday_fri" style="@style/WidgetWeekday" android:text="@string/widget_weekday_fri" />
+        <TextView android:id="@+id/widget_weekday_sat" style="@style/WidgetWeekday" android:text="@string/widget_weekday_sat" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_weeks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical" />
+</LinearLayout>

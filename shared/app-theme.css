@@ -1,0 +1,300 @@
+/* Chronicle application palettes. Loaded after platform styles.
+   Window opacity remains a native setting. Images decorate the shell only;
+   editors, menus and text cards retain quiet reading surfaces. */
+html[data-app-theme] {
+  color-scheme: light;
+  --theme-bg: #eeebe5;
+  --theme-surface: #fffdf8;
+  --theme-alt: #f5f1e9;
+  --theme-sunken: #ebe6dc;
+  --theme-ink: #302f2b;
+  --theme-mid: #56564f;
+  --theme-muted: #6a6960;
+  --theme-line: #ded8ce;
+  --theme-line-strong: #bab3a7;
+  --theme-accent: #766043;
+  --theme-accent-strong: #5d482e;
+  --theme-on-accent: #fffdf8;
+  --theme-danger: #a23d3d;
+  --theme-warn: #84601d;
+  --theme-ok: #3f7054;
+  --theme-image-wash: transparent;
+  --theme-panel: var(--theme-surface);
+  --theme-sidebar: var(--theme-alt);
+  --theme-shadow: 0 12px 42px #29281f1c;
+  --theme-background-image: none;
+}
+html[data-app-theme="sage"] {
+  --theme-bg:#e8eeea; --theme-surface:#f8fbf7; --theme-alt:#edf3eb; --theme-sunken:#e3eade;
+  --theme-ink:#253a2f; --theme-mid:#4e6153; --theme-muted:#617062;
+  --theme-line:#d2ded1; --theme-line-strong:#a8bba7;
+  --theme-accent:#416b53; --theme-accent-strong:#2d523d; --theme-on-accent:#ffffff;
+}
+html[data-app-theme="porcelain"] {
+  --theme-bg:#e9eef3; --theme-surface:#fafcff; --theme-alt:#eef3f8; --theme-sunken:#e2eaf2;
+  --theme-ink:#243446; --theme-mid:#4d6074; --theme-muted:#5d6f82;
+  --theme-line:#d3deea; --theme-line-strong:#a6b9cc;
+  --theme-accent:#456b93; --theme-accent-strong:#2d5176; --theme-on-accent:#ffffff;
+}
+html[data-app-theme="rose"] {
+  --theme-bg:#f0e8ea; --theme-surface:#fffafa; --theme-alt:#f8eef1; --theme-sunken:#efe1e7;
+  --theme-ink:#452e38; --theme-mid:#6c525e; --theme-muted:#7a606d;
+  --theme-line:#e6d4dc; --theme-line-strong:#c4a8b7;
+  --theme-accent:#96586f; --theme-accent-strong:#793e54; --theme-on-accent:#ffffff;
+}
+html[data-app-theme="sand"] {
+  --theme-bg:#eee7dc; --theme-surface:#fffaf0; --theme-alt:#f5ecd9; --theme-sunken:#ebdfc5;
+  --theme-ink:#403526; --theme-mid:#635843; --theme-muted:#77674b;
+  --theme-line:#e1d4bc; --theme-line-strong:#c0ae8d;
+  --theme-accent:#916a30; --theme-accent-strong:#725020; --theme-on-accent:#ffffff;
+}
+html[data-app-theme="ink"] {
+  color-scheme:dark;
+  --theme-bg:#171d23; --theme-surface:#20272f; --theme-alt:#29323b; --theme-sunken:#192127;
+  --theme-ink:#e9edf0; --theme-mid:#c0cbd3; --theme-muted:#a5b1bc;
+  --theme-line:#414c57; --theme-line-strong:#61707d;
+  --theme-accent:#a1c7c0; --theme-accent-strong:#c0ddd6; --theme-on-accent:#18312c;
+  --theme-danger:#f0a3a0; --theme-warn:#e4c284; --theme-ok:#a4cdb6;
+  --theme-shadow:0 14px 46px #00000055;
+}
+html[data-app-theme="mist"] {
+  --theme-bg:#e4ece9; --theme-surface:#fbfdfa; --theme-alt:#eef3ed; --theme-sunken:#e2eae1;
+  --theme-ink:#293d35; --theme-mid:#4d6258; --theme-muted:#60736a;
+  --theme-line:#ccdad2; --theme-line-strong:#a3b9ac;
+  --theme-accent:#426d5e; --theme-accent-strong:#2a5143; --theme-on-accent:#ffffff;
+  --theme-image-wash:#f8fcf547; --theme-panel:#fbfdfaeb; --theme-sidebar:#eef3edeb;
+}
+html[data-app-theme="dusk"] {
+  color-scheme:dark;
+  --theme-bg:#171d2b; --theme-surface:#222a3b; --theme-alt:#2b3448; --theme-sunken:#1a2131;
+  --theme-ink:#edf0f7; --theme-mid:#c4cadd; --theme-muted:#aab4cf;
+  --theme-line:#454f68; --theme-line-strong:#687390;
+  --theme-accent:#bcb6dd; --theme-accent-strong:#d6d0f3; --theme-on-accent:#2c2942;
+  --theme-danger:#f0aaa8; --theme-warn:#dfc291; --theme-ok:#aed1c5;
+  --theme-image-wash:#17203338; --theme-panel:#222a3bed; --theme-sidebar:#2b3448ed;
+  --theme-shadow:0 14px 46px #080c195c;
+}
+
+/* Rebind on body as well: older diary preferences defined their own body
+   variables. One palette now governs every module and native form control. */
+html[data-app-theme], html[data-app-theme] body {
+  --bg:var(--theme-bg); --surface:var(--theme-surface); --paper:var(--theme-surface);
+  --surface-alt:var(--theme-alt); --surface-sunken:var(--theme-sunken);
+  --ink:var(--theme-ink); --ink-mid:var(--theme-mid); --ink-soft:var(--theme-muted); --ink-faint:var(--theme-muted);
+  --text:var(--theme-ink); --text-primary:var(--theme-ink); --text-secondary:var(--theme-mid); --text-muted:var(--theme-muted);
+  --line:var(--theme-line); --line-strong:var(--theme-line-strong);
+  --accent:var(--theme-accent); --accent-strong:var(--theme-accent-strong); --on-accent:var(--theme-on-accent);
+  --accent-soft:color-mix(in srgb,var(--theme-accent) 12%,var(--theme-surface));
+  --accent-line:color-mix(in srgb,var(--theme-accent) 42%,var(--theme-surface));
+  --danger:var(--theme-danger); --warn:var(--theme-warn); --ok:var(--theme-ok);
+  --danger-soft:color-mix(in srgb,var(--theme-danger) 12%,var(--theme-surface));
+  --warn-soft:color-mix(in srgb,var(--theme-warn) 12%,var(--theme-surface));
+  --workspace-border:var(--line); --workspace-muted:var(--ink-soft);
+  --journal-paper:var(--surface); --journal-sidebar:var(--surface-alt);
+  --journal-ink:var(--ink); --journal-muted:var(--ink-soft); --journal-line:var(--line);
+  --journal-pin-edge:var(--accent); --journal-pin-border:var(--accent-line);
+  --journal-pin-bg:var(--accent-soft); --journal-pin-ink:var(--accent-strong);
+  --shadow-pop:var(--theme-shadow); --shadow-3:var(--theme-shadow);
+  accent-color:var(--accent); color:var(--ink);
+  scrollbar-color:var(--line-strong) transparent;
+}
+html[data-app-theme] body {
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--theme-image-wash),var(--theme-image-wash)),var(--theme-background-image);
+  background-position:center; background-size:cover; background-repeat:no-repeat;
+}
+html[data-app-theme] body.widget-mode { background:transparent; }
+html[data-app-theme] .calendar-container.app-shell {
+  background-color:var(--surface);
+  background-image:linear-gradient(var(--theme-image-wash),var(--theme-image-wash)),var(--theme-background-image);
+  background-position:center; background-size:cover; background-repeat:no-repeat;
+  border-color:var(--line); box-shadow:var(--shadow-pop);
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+/* Background images remain outside writing cards. No image blur or animated
+   background: one static image per shell has a small rendering cost. */
+html[data-app-theme] :is(.app-bar,.bottom-nav,.table-tabs) { background-color:var(--theme-panel); }
+html[data-app-theme] .pane { background-color:transparent; }
+html[data-app-theme] :is(#tasksWorkspace,#reviewWorkspace,.chronicle-memos,.ut-card) {
+  background-color:var(--theme-panel); border-color:var(--line);
+}
+/* Charts and numbers need one quiet reading plane, including the space
+   between cards. Native window opacity still follows the user's setting. */
+html[data-app-theme] :is(#usageWorkspace,#mobileUsageContent) {
+  background:var(--theme-surface);
+}
+html[data-app-theme] :is(#usageWorkspace,#mobileUsageContent) .ut-card {
+  background:var(--theme-surface); border-color:var(--line);
+}
+html[data-app-theme] #diaryOverlay .diary-window { background:var(--theme-panel); border-color:var(--line); }
+html[data-app-theme] #diaryOverlay .diary-sidebar { background:var(--theme-sidebar); border-color:var(--line); }
+html[data-app-theme="mist"] #diaryOverlay .diary-window,
+html[data-app-theme="dusk"] #diaryOverlay .diary-window { background:transparent; }
+html[data-app-theme] .memo-sidebar { background:var(--theme-sidebar); }
+html[data-app-theme] :is(.app-topbar,.diary-header,.full-sheet-header,.review-entry,.task-workspace-row,.journal-explorer-row) { border-color:var(--line); }
+
+/* Quiet global navigation. */
+html[data-app-theme] :is(.app-shell .app-brand,.calendar-header h2,.month-title,.modal-title,.diary-title,.workspace-title) { color:var(--ink); }
+html[data-app-theme] :is(.primary-navigation button[data-workspace],.month-navigation .nav-btn,.month-navigation .today-btn,.menu-btn,.window-drag-handle,.window-control-btn) { color:var(--ink-mid); }
+html[data-app-theme] :is(.primary-navigation button[data-workspace]:hover,.calendar-period #monthYear:hover,.month-navigation .nav-btn:hover,.month-navigation .today-btn:hover,.menu-btn:hover,.window-drag-handle:hover,.window-control-btn:hover) { background:var(--surface-alt); color:var(--ink); }
+html[data-app-theme] .primary-navigation button:is(.active,[aria-selected="true"]) { background:var(--accent-soft); color:var(--accent-strong); }
+html[data-app-theme] :is(.month-navigation,.menu-btn) { background-color:var(--surface); border-color:var(--line); }
+html[data-app-theme] .calendar-period { background:transparent; }
+html[data-app-theme] :is(.table-tab,.table-tab .rename-btn,.calendar-view-hint,.calendar-kicker) { color:var(--ink-soft); }
+html[data-app-theme] .table-tab.active { color:var(--accent-strong); background:var(--accent-soft); }
+/* Existing desktop add-table styles use !important; scope this one override. */
+html[data-app-theme] .add-table-btn { color:var(--ink-mid)!important; }
+html[data-app-theme] .add-table-btn:hover { color:var(--accent-strong)!important; }
+html[data-app-theme] :is(.sync-status.ok,.sync-chip.ok) { color:var(--ok); }
+html[data-app-theme] :is(.sync-status.error,.sync-chip.error) { color:var(--danger); background:var(--danger-soft); }
+
+/* Popovers and editors are intentionally opaque for legibility. */
+html[data-app-theme] :is(.menu-dropdown,.modal-box,.diary-window,.sheet,.full-sheet,.full-sheet-body,.full-sheet-header,.jls-dialog,.eui-dialog,.journal-attachment-viewer-box,.chronicle-emoji-picker,.mobile-event-picker,.menu-settings-footer,.sheet-actions) {
+  background-color:var(--surface); color:var(--ink); border-color:var(--line);
+}
+html[data-app-theme] :is(.menu-tabs,.task-workspace-tabs,.tag-row,.journal-native-editor,.diary-source-details,.journal-stat-card,.review-card,.task-workspace-add,.journal-file-icon,.journal-map-consent,.journal-photo-day,.mobile-linked-events,.cmd-toolbar) {
+  background:var(--surface-alt); color:var(--ink); border-color:var(--line);
+}
+html[data-app-theme] :is(.menu-tab,.menu-close,.menu-action-icon,.menu-action-trailing,.menu-action-label small,.menu-group-title,.menu-section-title,.menu-note,.menu-help,.menu-footer,.menu-eyebrow,.menu-subtitle,.menu-header p,.control-row label,.control-row output,.control-row span[id],.control-row .height-value,.menu-panel .usage-line,.menu-panel .usage-row label,.menu-panel .usage-note,.archived-table-name,.archive-empty) { color:var(--ink-soft); }
+html[data-app-theme] .menu-tab:is(.active,[aria-selected="true"]) { color:var(--accent-strong); background:var(--surface); }
+html[data-app-theme] :is(.menu-dropdown .menu-action,.menu-panel .data-btn,.feature-option) { color:var(--ink); }
+html[data-app-theme] :is(.menu-dropdown .menu-action:hover,.menu-panel .data-btn:hover,.feature-option:hover) { background:var(--accent-soft); color:var(--accent-strong); }
+html[data-app-theme] :is(.menu-group,.menu-settings-footer,.menu-footer,.journal-secondary,.journal-attachment-row,.journal-media-tile,.journal-map,.task-workspace-add,.diary-source-details,.journal-consent,.journal-draft-banner) { border-color:var(--line); }
+html[data-app-theme] :is(.feature-option small,.editor-label,.font-size-control label,.font-size-control span,.tag-help,.date-picker-group label,.journal-native-field,.journal-native-more summary,.journal-native-check,.journal-record-info,.journal-context-hint,.journal-card-context,.journal-record-kind,.diary-card-time,.diary-card-mood) { color:var(--ink-soft); }
+html[data-app-theme] .feature-option>input:not(:checked) { background:var(--surface-sunken); border-color:var(--line-strong); }
+html[data-app-theme] .feature-option>input:checked::before { background:var(--on-accent); }
+html[data-app-theme] .control-row input[type="range"],html[data-app-theme] .font-size-control input[type="range"] { background:var(--line); }
+html[data-app-theme] .control-row input[type="range"]::-webkit-slider-thumb,html[data-app-theme] .font-size-control input[type="range"]::-webkit-slider-thumb { border-color:var(--surface); background:var(--accent); }
+
+html[data-app-theme] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),textarea,select) {
+  color:var(--ink); background-color:var(--surface); border-color:var(--line-strong);
+}
+html[data-app-theme] :is(input,textarea)::placeholder { color:var(--ink-soft); opacity:1; }
+html[data-app-theme] #diaryEditorOverlay #diaryTitle::placeholder { color:var(--ink-soft); opacity:1; }
+html[data-app-theme] select option { background:var(--surface); color:var(--ink); }
+html[data-app-theme] :is(button,input,select,textarea,.day,.table-tab):focus-visible { outline-color:var(--accent); }
+html[data-app-theme] :is(.memo-title,#diaryTitle,.memo-body) { background:transparent; }
+html[data-app-theme] #diaryOverlay :is(.diary-search,.diary-add-row input) { color:var(--ink); background:var(--surface); border-color:var(--line-strong); }
+html[data-app-theme] #diaryOverlay .diary-chip { color:var(--ink-mid); background:var(--surface); border-color:var(--line); }
+html[data-app-theme] #diaryOverlay .diary-chip:is(.active,:hover) { color:var(--accent-strong); background:var(--accent-soft); border-color:var(--accent-line); }
+html[data-app-theme] :is(#diaryCategoryChips,#diaryTagChips) button { color:var(--ink-mid); background:var(--surface); border-color:var(--line); }
+html[data-app-theme] :is(#diaryCategoryChips,#diaryTagChips) button:is(.active,.selected,[aria-pressed="true"]) { color:var(--accent-strong); background:var(--accent-soft); border-color:var(--accent-line); }
+html[data-app-theme] .chronicle-md-editor.is-markdown:focus-within { box-shadow:0 0 0 2px var(--accent-soft); }
+
+/* Secondary controls, including the older desktop journal components. */
+html[data-app-theme] :is(.ghost-btn,.format-btn,.date-select,.tag-option,.diary-chip,.journal-tool-button,.journal-editor-more,.journal-year-picker,.jls-button,.eui-button,.diary-emoji-button,.diary-history-button,.archive-restore-btn,.task-filter,.task-flag,.journal-tool,.diary-image-insert,.diary-linked-events button) {
+  color:var(--ink-mid); background-color:var(--surface); border-color:var(--line);
+}
+html[data-app-theme] :is(.ghost-btn:hover,.format-btn:hover,.tag-option:hover,.diary-chip:hover,.journal-tool-button:hover,.jls-button:hover,.eui-button:hover,.diary-history-button:hover,.archive-restore-btn:hover,.task-filter:hover,.task-flag:hover) { color:var(--accent-strong); background:var(--accent-soft); border-color:var(--accent-line); }
+html[data-app-theme] :is(.diary-chip.active,.tag-option.selected,.task-filter.active,.task-filter[aria-pressed="true"],.tag-chip.selected,.mobile-record-filters button.active,.journal-review-tabs .active) { color:var(--accent-strong); background:var(--accent-soft); border-color:var(--accent-line); }
+html[data-app-theme] :is(.task-workspace-tabs button,.task-workspace-tabs button:hover) { color:var(--ink-mid); }
+html[data-app-theme] .task-workspace-tabs button:is(.active,[aria-selected="true"]) { color:var(--accent-strong); background:var(--surface); border-color:var(--line); }
+html[data-app-theme] :is(.modal-buttons .cancel,.modal-buttons .cancel:hover) { background:var(--surface-alt); color:var(--ink-mid); }
+html[data-app-theme] :is(.primary-btn,.workspace-primary-action,.task-primary,.jls-button.primary,.eui-button.primary,.memo-button.memo-primary,.cmd-modes .cmd-button[aria-pressed="true"],.modal-buttons .confirm,.page-toggle-btn.on-todo-page,.page-switch-btn.on-todo,.jls-pattern-point.selected,.journal-pattern-dot.selected) {
+  background:var(--accent); color:var(--on-accent); border-color:var(--accent);
+}
+html[data-app-theme] :is(.primary-btn:hover,.workspace-primary-action:hover,.task-primary:hover,.jls-button.primary:hover,.modal-buttons .confirm:hover) { background:var(--accent-strong); color:var(--on-accent); border-color:var(--accent-strong); }
+html[data-app-theme] .journal-record-kind button[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); }
+html[data-app-theme] .page-toggle-btn { color:var(--accent-strong); background:var(--accent-soft); border-color:var(--accent-line); }
+
+/* Reading surfaces: preserve per-entry background data when explicitly set. */
+html[data-app-theme] :is(#diaryOverlay .diary-card,#diaryList .diary-card):not([style*="background"]) { background:var(--surface); border-color:var(--line); }
+html[data-app-theme] :is(#diaryOverlay .diary-card.is-pinned,#diaryList .diary-card.is-pinned) { border-left-color:var(--accent); }
+html[data-app-theme] :is(.journal-pin-badge,.diary-pin-badge) { color:var(--accent-strong); background:var(--accent-soft); border-color:var(--accent-line); }
+html[data-app-theme] :is(#diaryOverlay .diary-card-title,#diaryOverlay .diary-card-preview,#diaryOverlay .diary-card-date,#diaryOverlay .diary-title,.diary-card-title,.diary-card-preview,.diary-title,.task-title,.task-workspace-header h2,.review-header h2,.review-workspace-header h2,.review-card-value,.review-entry-title,.journal-entry-link,.journal-photo-day) { color:var(--ink); }
+html[data-app-theme] :is(#diaryOverlay .diary-filter-title,#diaryOverlay .diary-hint,#diaryOverlay .diary-count,#diaryOverlay .diary-empty,.diary-card-date,.diary-filter-title,.diary-empty,.diary-hint,.diary-count,.task-due,.task-workspace-empty,.workspace-empty,.review-empty,.review-card-label,.review-card-note,.review-state-note,.review-entry-date,.review-entry-summary,.journal-stat-card span,.journal-explorer-entry p,.journal-explorer-entry small,.journal-place-row small,.journal-explorer-empty,.journal-photo-weekday,.journal-mood-summary,.diary-source-fields dt,.diary-source-raw>summary,.diary-memory-action,.diary-memory-close) { color:var(--ink-soft); }
+html[data-app-theme] :is(#diaryOverlay .diary-card-category,#diaryOverlay .diary-tag-chip,.diary-card-category,.diary-tag-chip,.task-source,.review-entry-type,.diary-record-kind) { color:var(--accent-strong); background:var(--accent-soft); border-color:var(--accent-line); }
+html[data-app-theme] :is(#diaryOverlay .diary-onthisday,.diary-onthisday) { background:var(--surface-alt); border-color:var(--line); }
+html[data-app-theme] :is(#diaryOverlay .diary-onthisday-title,.diary-onthisday-title,.diary-memory-toggle) { color:var(--ink-mid); }
+html[data-app-theme] .diary-years-badge { background:var(--accent); color:var(--on-accent); }
+html[data-app-theme] :is(.journal-read-preview,.journal-reading-view,.diary-source-raw pre) { background:var(--surface); color:var(--ink); border-color:var(--line); }
+html[data-app-theme] .diary-source-fields dd { color:var(--ink); }
+html[data-app-theme] :is(.journal-read-preview,.journal-reading-view,.chronicle-markdown) :is(code,pre) { background:var(--surface-sunken); color:inherit; }
+html[data-app-theme] :is(.journal-read-preview,.chronicle-markdown) pre code { background:transparent; }
+html[data-app-theme] .journal-read-preview blockquote { color:var(--ink-mid); border-color:var(--accent-line); }
+html[data-app-theme] :is(.journal-month-bar,.eui-distribution-track i) { background:var(--accent); }
+html[data-app-theme] .review-timeline button.review-entry:hover { background:var(--surface-alt); }
+html[data-app-theme] .chronicle-emoji-grid button:is(:hover,:focus-visible) { background:var(--accent-soft); outline-color:var(--accent-line); }
+html[data-app-theme] :is(.journal-lock-screen,.jls-lock-overlay) { background:var(--surface); color:var(--ink); }
+html[data-app-theme] .journal-pattern-dot { color:var(--ink); background:var(--surface-alt); border-color:var(--line-strong); }
+html[data-app-theme] .journal-pattern polyline { stroke:var(--accent); }
+html[data-app-theme] .eui-check input { accent-color:var(--accent); }
+/* Typography preferences remain independent of the former diary-only theme. */
+html[data-app-theme] #diaryOverlay .diary-card-preview,
+html[data-app-theme] #diaryEditorOverlay :is(.diary-content-input,.journal-read-preview) {
+  font-family:var(--diary-font-family); font-size:var(--diary-font-size); line-height:1.85;
+}
+html[data-app-theme] .journal-read-preview,
+html[data-app-theme] .journal-read-preview p { text-indent:var(--diary-first-line-indent); }
+html[data-app-theme] :is(#diaryOverlay .diary-history-button,.diary-history-button) { color:var(--ink-mid); background:var(--surface); border-color:var(--line); }
+html[data-app-theme] :is(#diaryOverlay .diary-history-button:hover,.diary-history-button:active,.diary-memory-close:hover,.diary-memory-close:active) { color:var(--accent-strong); background:var(--accent-soft); }
+html[data-app-theme] .window-size-inputs>span { color:var(--ink-soft); }
+
+/* Semantic states stay meaningful in every palette. */
+html[data-app-theme] :is(.ghost-btn.danger,.journal-tool-button.danger,.menu-dropdown .menu-action.danger,.menu-dropdown .menu-action.danger .menu-action-icon,.task-delete,.task-due.overdue,.task-due.is-overdue,.task-workspace-row.is-overdue .task-due,.eui-error,.cmd-link-error,.jls-message.is-error,.memo-save-state[data-state="error"],.memo-sync-status[data-state="error"],.memo-error,.memo-list-notice) { color:var(--danger); }
+html[data-app-theme] :is(.task-delete:hover,.menu-dropdown .menu-action.danger:hover,.chip.urgent.active,.flag-btn.urgent.on,.task-flag.urgent:is(.active,.on,[aria-pressed="true"])) { color:var(--danger); background:var(--danger-soft); border-color:color-mix(in srgb,var(--danger) 35%,var(--surface)); }
+html[data-app-theme] :is(.chip.important.active,.flag-btn.important.on,.task-flag:is(.active,.on,[aria-pressed="true"]):not(.urgent)) { color:var(--warn); background:var(--warn-soft); border-color:color-mix(in srgb,var(--warn) 35%,var(--surface)); }
+html[data-app-theme] :is(.task-due.upcoming,.task-due.is-upcoming,.task-due.today,.task-workspace-row.is-upcoming .task-due,.task-calendar-notice) { color:var(--warn); }
+html[data-app-theme] .jls-message:not(.is-error) { color:var(--ok); }
+html[data-app-theme] :is(.task-workspace-row.is-done .task-title,.task-workspace-row.done .task-title,.task-workspace-row.is-done .task-workspace-meta,.task-workspace-row.done .task-workspace-meta) { color:var(--ink-soft); text-decoration-color:var(--line-strong); }
+
+/* Calendar user colours are data, independent of the application accent.
+   Dark palettes use the same eight hues with darker tints and light text. */
+/* .calendar-color：“这一天”展示页里的颜色小块（shared/calendar-reader.css），和格子用同一组颜色。 */
+html[data-app-theme] .days { border-color:var(--line); }
+html[data-app-theme] .day { background-color:var(--surface); border-color:var(--line); color:var(--ink); }
+html[data-app-theme] .day.empty { background-color:var(--surface-alt); }
+/* 周六、周日没标颜色时带一点冷色浅底，和平日、空白格都分得开；标了颜色的格子仍按所标颜色。 */
+html[data-app-theme] { --weekend-surface:color-mix(in srgb,#6d88a8 8%,var(--surface)); }
+html[data-theme-mode="dark"] { --weekend-surface:color-mix(in srgb,#8fb4e8 10%,var(--surface)); }
+/* 深色主题：没有日期的空白格压暗（凹陷色），不和周末的浅底混在一起。 */
+html[data-theme-mode="dark"] .day.empty { background-color:var(--surface-sunken); }
+html[data-app-theme] .day.weekend:not(.green,.blue,.yellow,.red,.purple,.orange,.pink,.gray,.empty) { background-color:var(--weekend-surface); }
+html[data-app-theme] .day:not(.green,.blue,.yellow,.red,.purple,.orange,.pink,.gray,.empty):hover { background:var(--surface-alt); }
+html[data-app-theme] :is(.day,.calendar-color).green { --day-tint:218,237,215; --day-mark:#53815c; }
+html[data-app-theme] :is(.day,.calendar-color).blue { --day-tint:216,233,247; --day-mark:#5386ae; }
+html[data-app-theme] :is(.day,.calendar-color).yellow { --day-tint:246,237,198; --day-mark:#a48a35; }
+html[data-app-theme] :is(.day,.calendar-color).red { --day-tint:246,220,216; --day-mark:#b26661; }
+html[data-app-theme] :is(.day,.calendar-color).purple { --day-tint:232,219,245; --day-mark:#9772b5; }
+html[data-app-theme] :is(.day,.calendar-color).orange { --day-tint:246,228,205; --day-mark:#ad7c43; }
+html[data-app-theme] :is(.day,.calendar-color).pink { --day-tint:245,220,232; --day-mark:#b87494; }
+html[data-app-theme] :is(.day,.calendar-color).gray { --day-tint:225,231,233; --day-mark:#7d8b90; }
+html[data-theme-mode="dark"] :is(.day,.calendar-color).green { --day-tint:39,63,47; --day-mark:#85ae8b; }
+html[data-theme-mode="dark"] :is(.day,.calendar-color).blue { --day-tint:39,58,77; --day-mark:#86aed0; }
+html[data-theme-mode="dark"] :is(.day,.calendar-color).yellow { --day-tint:68,61,36; --day-mark:#c6b264; }
+html[data-theme-mode="dark"] :is(.day,.calendar-color).red { --day-tint:73,44,46; --day-mark:#d69791; }
+html[data-theme-mode="dark"] :is(.day,.calendar-color).purple { --day-tint:55,44,74; --day-mark:#b59bd0; }
+html[data-theme-mode="dark"] :is(.day,.calendar-color).orange { --day-tint:70,53,35; --day-mark:#caa170; }
+html[data-theme-mode="dark"] :is(.day,.calendar-color).pink { --day-tint:69,43,60; --day-mark:#d29fb7; }
+html[data-theme-mode="dark"] :is(.day,.calendar-color).gray { --day-tint:49,58,63; --day-mark:#acb8be; }
+html[data-app-theme] .day:is(.green,.blue,.yellow,.red,.purple,.orange,.pink,.gray),
+html[data-app-theme] .day:is(.green,.blue,.yellow,.red,.purple,.orange,.pink,.gray):hover { background-color:rgb(var(--day-tint)); }
+html[data-app-theme] .day:is(.green,.blue,.yellow,.red,.purple,.orange,.pink,.gray)::before { background:var(--day-mark); }
+html[data-app-theme] :is(.day-number,.day-num,.day-text,.day-text strong,.cell-todo-item,.cell-todo) { color:var(--ink); }
+html[data-app-theme] .day.weekend .day-num { color:var(--ink-mid); }
+html[data-app-theme] :is(.weekday,.weekdays span) { color:var(--ink-mid); opacity:1; }
+html[data-app-theme] :is(.weekday:nth-child(1),.weekday:nth-child(7)) { color:var(--ink-mid); }
+html[data-app-theme] .day.today :is(.day-number,.day-num) { color:var(--on-accent); background:var(--accent); }
+html[data-app-theme] .day-tag { background:color-mix(in srgb,var(--surface) 80%,transparent); color:var(--ink); border-color:var(--line); }
+html[data-app-theme] .diary-dot { background:var(--accent); }
+html[data-app-theme] .cell-todo-check { border-color:var(--line-strong); }
+html[data-app-theme] .cell-todo-item.done .cell-todo-check { border-color:var(--accent); background:var(--accent); }
+html[data-app-theme] :is(.todo-item.done .todo-check::after,.cell-todo-item.done .cell-todo-check::after) { border-color:var(--on-accent); }
+
+html[data-app-theme] ::selection { color:var(--ink); background:color-mix(in srgb,var(--accent) 25%,var(--surface)); }
+html[data-app-theme] ::-webkit-scrollbar-thumb { background-color:var(--line-strong); }
+
+/* 品牌字标“岁时”：霞鹜文楷粗体（LXGW WenKai，SIL OFL 1.1，只随软件带了含“岁”“时”和拉丁字母的三个分片，见 vendor/fonts/lxgw-wenkai），
+   字距放开；英文界面同样样式显示 Suishi。字体读不到时退回各平台的宋体。
+   原来右上角有一枚强调色的小方块（想做成落款印），含义不清，0.2.0 去掉了：印章现在在应用图标里（墨笔“岁”＋朱砂印“时”）。 */
+@font-face { font-family: "Suishi Brand"; font-style: normal; font-weight: 700; font-display: block; src: url("../vendor/fonts/lxgw-wenkai/lxgwwenkai-bold-subset-114.woff2") format("woff2"); unicode-range: U+7e, U+2026, U+4e03, U+4e25, U+4e30, U+4e34, U+4e45, U+4e5d, U+4e89, U+4eae, U+4ed8, U+4f11, U+4f19, U+4f24, U+4f34, U+4f59, U+4f73, U+4f9d, U+4fb5, U+5047, U+505c, U+5170, U+519c, U+51cf, U+5267, U+5356, U+5374, U+5382, U+538b, U+53e6, U+5426, U+542b, U+542f, U+5462, U+5473, U+554a, U+5566, U+5708, U+571f, U+5757, U+57df, U+57f9, U+5802, U+590f, U+591c, U+591f, U+592b, U+5965, U+5979, U+5a01, U+5a5a, U+5b69, U+5b81, U+5ba1, U+5ba3, U+5c3c, U+5c42, U+5c81, U+5de7, U+5dee, U+5e0c, U+5e10, U+5e55, U+5e86, U+5e8f, U+5ea7, U+5f02, U+5f52, U+5f81, U+5ff5, U+60ca, U+60e0, U+6279, U+62c5, U+62ff, U+63cf, U+6444, U+64cd, U+653b, U+65bd, U+65e9, U+665a, U+66b4, U+66fe, U+6728, U+6740, U+6742, U+677e, U+67b6, U+680f, U+68a6, U+68c0, U+699c, U+6b4c, U+6b66, U+6b7b, U+6bcd, U+6bdb, U+6c38, U+6c47, U+6c49, U+6cb3, U+6cb9, U+6ce2, U+6d32, U+6d3e, U+6d4f, U+6e56, U+6fc0, U+7075, U+7206, U+725b, U+72c2, U+73ed, U+7565, U+7591, U+7597, U+75c5, U+76ae, U+76d1, U+76df, U+7834, U+7968, U+7981, U+79c0, U+7a7f, U+7a81, U+7ae5, U+7b14, U+7c89, U+7d27, U+7eaf, U+7eb3, U+7eb8, U+7ec7, U+7ee7, U+7eff, U+7f57, U+7ffb, U+805a, U+80a1, U+822c, U+82cf, U+82e5, U+8363, U+836f, U+84dd, U+878d, U+8840, U+8857, U+8863, U+8865, U+8b66, U+8bb2, U+8bda, U+8c01, U+8c08, U+8c46, U+8d1f, U+8d35, U+8d5b, U+8d5e, U+8da3, U+8ddf, U+8f93, U+8fdd, U+8ff0, U+8ff7, U+8ffd, U+9000, U+9047, U+9152, U+949f, U+94c1, U+94f6, U+9646, U+9648, U+9669, U+969c, U+96ea, U+97e9, U+987b, U+987e, U+989d, U+9970, U+9986, U+9c7c, U+9c9c; }
+@font-face { font-family: "Suishi Brand"; font-style: normal; font-weight: 700; font-display: block; src: url("../vendor/fonts/lxgw-wenkai/lxgwwenkai-bold-subset-118.woff2") format("woff2"); unicode-range: U+d, U+3e, U+5f, U+7c, U+a0, U+a9, U+4e09-4e0b, U+4e0d-4e0e, U+4e13, U+4e1a, U+4e2a, U+4e3a-4e3b, U+4e4b, U+4e86, U+4e8e, U+4ea7, U+4eba, U+4ee5, U+4eec, U+4f1a, U+4f4d, U+4f53, U+4f5c, U+4f60, U+4fe1, U+5165, U+5168, U+516c, U+5173, U+5176, U+5185, U+51fa, U+5206, U+5230, U+5236, U+524d, U+529b, U+52a0-52a1, U+52a8, U+5316, U+533a, U+53cb, U+53d1, U+53ef, U+53f7-53f8, U+5408, U+540c-540e, U+544a, U+548c, U+54c1, U+56de, U+56fd-56fe, U+5728, U+5730, U+5907, U+5916, U+591a, U+5927, U+5929, U+597d, U+5982, U+5b50, U+5b66, U+5b89, U+5b9a, U+5b9e, U+5ba2, U+5bb6, U+5bf9, U+5c0f, U+5de5, U+5e02, U+5e38, U+5e73-5e74, U+5e7f, U+5ea6, U+5f00, U+5f0f, U+5f53, U+5f55, U+5fae, U+5fc3, U+6027, U+606f, U+60a8, U+60c5, U+610f, U+6210-6211, U+6237, U+6240, U+624b, U+6280, U+62a5, U+63a5, U+63a8, U+63d0, U+6536, U+6570, U+6587, U+65b9, U+65e0, U+65f6, U+660e, U+662d, U+662f, U+66f4, U+6700, U+670d, U+672c, U+673a, U+6743, U+6765, U+679c, U+682a, U+6b21, U+6b63, U+6cbb, U+6cd5, U+6ce8, U+6d3b, U+70ed, U+7247-7248, U+7269, U+7279, U+73b0, U+7406, U+751f, U+7528, U+7535, U+767b, U+76f8, U+770b, U+77e5, U+793e, U+79d1, U+7ad9, U+7b49, U+7c7b, U+7cfb, U+7ebf, U+7ecf, U+7f8e, U+8005, U+8054, U+80fd, U+81ea, U+85cf, U+884c, U+8868, U+8981, U+89c6, U+8bba, U+8bdd, U+8bf4, U+8bf7, U+8d44, U+8fc7, U+8fd8-8fd9, U+8fdb, U+901a, U+9053, U+90e8, U+91d1, U+957f, U+95e8, U+95ee, U+95f4, U+9762, U+9875, U+9898, U+9996, U+9ad8, U+ff01, U+ff08-ff09; }
+@font-face { font-family: "Suishi Brand"; font-style: normal; font-weight: 700; font-display: block; src: url("../vendor/fonts/lxgw-wenkai/lxgwwenkai-bold-subset-119.woff2") format("woff2"); unicode-range: U+20-22, U+27-2a, U+2c-3b, U+3f, U+41-4d, U+4f-5d, U+61-7b, U+7d, U+ab, U+ae, U+b2, U+b7, U+bb, U+df-e5, U+e7-ea, U+ec-ed, U+f1-f4, U+f6, U+f9-fa, U+fc, U+101, U+103, U+113, U+12b, U+148, U+14d, U+16b, U+1ce, U+1d0, U+300-301, U+1ebf, U+1ec7, U+2013-2014, U+2039-203a, U+2122, U+3001-3002, U+3042, U+3044, U+3046, U+3048, U+304a-3055, U+3057, U+3059-305b, U+305d, U+305f-3061, U+3063-306b, U+306d-3073, U+3075-3076, U+3078-3079, U+307b, U+307e-307f, U+3081-308d, U+308f, U+3092-3093, U+30a1-30a4, U+30a6-30bb, U+30bd, U+30bf-30c1, U+30c3-30c4, U+30c6-30cb, U+30cd-30d7, U+30d9-30e1, U+30e3-30e7, U+30e9-30ed, U+30ef, U+30f3, U+30fb-30fc, U+4e00, U+4e2d, U+65b0, U+65e5, U+6708-6709, U+70b9, U+7684, U+7f51, U+ff0c, U+ff0e, U+ff1a; }
+html[data-app-theme] .app-brand {
+    position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; width: max-content; max-width: max-content; justify-self: start; align-self: center;
+    font-family: "Suishi Brand", "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
+    font-size: 26px; font-weight: 700; letter-spacing: .04em; line-height: 1.05; color: var(--ink); padding-right: .12em;
+}
+/* 电脑顶栏：稍大一些；它同时是 calendar-kicker（拖动窗口的把手），那里的浅色规则不适用于字标。 */
+html[data-app-theme] .app-shell .app-brand.calendar-kicker { font-size: 22px; color: var(--ink); }
+html[data-app-theme][lang="en"] .app-brand { letter-spacing: .01em; }

@@ -1,0 +1,37 @@
+'use strict';
+const assert = require('node:assert/strict');
+const Media = require('../shared/media-store');
+const Attachments = require('../shared/diary-attachments');
+const Backup = require('../shared/diary-backup');
+const Model = require('../shared/sync-model');
+function memory() { const files = new Map(); return { files, has: async n => files.has(n), write: async (n,b) => files.set(n,Buffer.from(b)), readBase64: async n => files.has(n) ? files.get(n).toString('base64') : null, list: async () => [...files.keys()], remove: async n => files.delete(n), url: async n => 'memory://'+n }; }
+(async()=>{
+ const orphanStorage=memory();await orphanStorage.write('img_unreferenced.jpg',Buffer.from('private orphan'));const orphanStore=Media.create({storage:orphanStorage,autoFlush:false});await orphanStore.ready();assert.equal(orphanStore.pendingCount(),0);orphanStore.dispose();
+ const storage=memory(), remote=new Map(), mock={ensureSubFolder:async()=>{},putMedia:async(p,b)=>{remote.set(p,b);return{};},getMedia:async p=>remote.get(p)||null};
+ const store=Media.create({storage,autoFlush:false});
+ const original=Buffer.concat([Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]),Buffer.from('Original PNG including EXIF-like bytes\0GPS\0')]);
+ const a=await store.addAttachment(original,{name:'photo.jpg',mime:'image/jpeg',previewBytes:Buffer.from([255,216,255,1,2,3])});
+ assert.equal(a.mime,'image/png');assert.equal(a.size,original.length);assert.equal(a.sha256,await Media.hashBytes(original));assert.deepEqual(Buffer.from(await store.readFile(a.original.path)),original);
+ const audio=await store.addAttachment(Buffer.from('ID3 untouched audio bytes'),{name:'memo.mp3',mime:'audio/mpeg',duration:12});
+ assert.equal(audio.kind,'audio');assert.equal(audio.duration,12);store.dispose();
+ const resumed=Media.create({storage,webdav:mock,autoFlush:false});await resumed.ready();assert.equal(resumed.pendingCount(),3);await resumed.flushUploads();assert.equal(resumed.pendingCount(),0);assert.equal(remote.size,3);
+ const again=Media.create({storage,webdav:mock,autoFlush:false});await again.ready();assert.equal(again.pendingCount(),0);
+ const other=Media.create({storage:memory(),webdav:mock,autoFlush:false});assert(await other.ensureAttachment(a));assert.deepEqual(Buffer.from(await other.readFile(a.original.path)),original);
+ const corrupt=Media.create({storage:memory(),webdav:{...mock,getMedia:async()=>Buffer.from('wrong').toString('base64')},autoFlush:false});assert.equal(await corrupt.ensureAttachment(a),false);
+ const bad=Media.create({storage:memory(),webdav:{...mock,putMedia:async()=>{throw Error('offline');}},autoFlush:false});await bad.addAttachment(Buffer.from('offline'),{name:'note.txt',mime:'text/plain'});await bad.flushUploads();assert.equal(bad.pendingCount(),1);
+ const small=Media.create({storage:memory(),webdav:mock,autoFlush:false,uploadBudgetBytes:1});await small.addAttachment(original,{name:'p.png'});assert.equal((await small.flushUploads()).因流量暂停,1);
+ const doc=Model.createEmptyDoc();doc.diary.entries.a={date:'2026-1-1',title:'<script>bad</script>',content:'body & details',attachments:[a,audio],images:[a.id],createdAt:1,updatedAt:2,details:{location:{latitude:1.123456,longitude:2.654321},unknown:{keep:true}}};
+ const pack=await Backup.create({doc,mediaStore:resumed,fetchMissing:false});assert.equal(pack.files.length,3);assert.deepEqual(pack.doc,doc);
+ const validation=await Backup.validate(pack);assert.equal(validation.fileCount,3);
+ const restored=Media.create({storage:memory(),autoFlush:false});let restoredDoc=null;await Backup.restore(pack,{mediaStore:restored,writeDoc:async d=>{restoredDoc=d;}});assert.deepEqual(restoredDoc,doc);assert.deepEqual(Buffer.from(await restored.readFile(a.original.path)),original);
+ const draftOnly=Model.createEmptyDoc(),draftData={chronicleDiaryDrafts:JSON.stringify({d1:{id:'draft1',body:'draft',images:[a.id],fields:{attachments:[a,audio],attachmentsBase:[a]}}}),chronicleMobileDiaryDrafts:{'chronicle.draft.new':{body:'mobile draft',editing:{attachments:[audio],images:[a.id]}}}};
+ const draftPack=await Backup.create({doc:draftOnly,storageData:draftData,mediaStore:resumed,fetchMissing:false});assert.equal(draftPack.files.length,3);assert.deepEqual(draftPack.storageData,draftData);assert.equal((await Backup.validate(draftPack)).fileCount,3);
+ const draftStore=Media.create({storage:memory(),autoFlush:false});let draftRestore;await Backup.restore(draftPack,{mediaStore:draftStore,writeDoc:async(d,settings)=>{draftRestore=settings;}});assert.deepEqual(draftRestore,draftData);assert.deepEqual(Buffer.from(await draftStore.readFile(a.original.path)),original);draftStore.dispose();
+ const broken=JSON.parse(JSON.stringify(pack));broken.files[0].data=Buffer.from('bad').toString('base64');let writes=0;await assert.rejects(()=>Backup.restore(broken,{mediaStore:{importFile:async()=>writes++},writeDoc:async()=>writes++}));assert.equal(writes,0);
+ const missing=Media.create({storage:memory(),autoFlush:false});await assert.rejects(()=>Backup.create({doc,mediaStore:missing,fetchMissing:false}),e=>e.code==='MISSING_MEDIA');
+ const html=await Backup.exportHTML(doc,{mediaStore:resumed});assert(!html.includes('<script>'));assert(html.includes('&lt;script&gt;'));assert(html.includes('data:image/png;base64,'));
+ await storage.write('unknown-user-file.bin',Buffer.from('preserve'));await resumed.pruneUnused([]);assert(storage.files.has('unknown-user-file.bin'));assert(storage.files.has(Media.STATE_FILE));assert(storage.files.has(a.original.path));assert(storage.files.has(audio.original.path));
+ await assert.rejects(()=>resumed.ensureLocal('../private'));assert.equal(Attachments.list({images:[a.id],attachments:[a]}).length,1);
+ for(const s of [resumed,again,other,corrupt,bad,small,restored,missing])s.dispose();
+ console.log('通过：原件不转码、MIME检测、音频、持久队列重启/失败/配额、远端完整性、完整备份往返、损坏阻止恢复、缺图阻止假完整备份、HTML转义、安全清理。');
+})().catch(e=>{console.error(e);process.exitCode=1;});

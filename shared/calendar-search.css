@@ -1,0 +1,48 @@
+/* 日历页自己的搜索（电脑与手机共用）：搜索框和结果列表。
+   电脑：搜索框在月份旁边，输入后结果占月历的位置；手机：点月份旁边的放大镜，进一个整屏的搜索页。
+   点一条结果先看那一天的展示页（shared/calendar-reader.css），从那里再决定要不要跳到那一天。 */
+
+/* ---------- 结果列表 ---------- */
+.calendar-search-hit:focus-visible { outline: 2px solid var(--accent, #7a6144); outline-offset: -2px; }
+.calendar-search-results { display: flex; flex-direction: column; border: 1px solid var(--line, #ddd6ca); border-radius: 12px; background: var(--surface, #fffefa); overflow: hidden; }
+.calendar-search-hit { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 0; padding: 9px 12px; border: 0; border-top: 1px solid var(--line, #ddd6ca); border-radius: 0; background: transparent; color: var(--ink, #2d2b27); font: inherit; text-align: left; cursor: pointer; box-shadow: none; transform: none; }
+.calendar-search-hit:first-child { border-top: 0; }
+@media (hover: hover) { .calendar-search-hit:hover { background: var(--surface-alt, #f3efe7); } }
+.calendar-search-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; color: var(--ink-soft, #7a766d); font-size: max(11px, calc(var(--chronicle-diary-font-size, 16px) - 3px)); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.calendar-search-date { color: var(--ink, #2d2b27); font-weight: 600; }
+.calendar-search-page { padding: 0 8px; border-radius: 999px; background: var(--surface-alt, #f3efe7); }
+.calendar-search-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--chronicle-diary-font-size, 16px); line-height: 1.5; overflow-wrap: anywhere; }
+.calendar-search-text mark { padding: 0 1px; border-radius: 3px; background: var(--accent-soft, rgba(190, 150, 80, .3)); color: inherit; font-weight: 650; }
+.calendar-search-more { margin: 10px 4px 0; color: var(--ink-soft, #7a766d); font-size: 12px; line-height: 1.6; }
+.calendar-search-count { margin: 0 4px 8px; color: var(--ink-soft, #7a766d); font-size: 12px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.calendar-search-note { margin: 28px 12px; color: var(--ink-soft, #7a766d); font-size: 13px; line-height: 1.7; text-align: center; }
+
+/* ---------- 电脑：月份旁边的搜索框，结果占月历的位置 ---------- */
+/* 宽度：页签优先，搜索框用剩下的位置（110–230px）；窗口窄到放不下时页签换到下一行（见 styles/workspace.css）。 */
+.calendar-search-box { position: relative; display: flex; align-items: center; flex: 1 1 0; min-width: 110px; max-width: 230px; }
+.calendar-search-box[hidden] { display: none; }
+.calendar-search-box > .ui-icon { position: absolute; left: 10px; width: 15px; height: 15px; color: var(--ink-soft, #7a766d); pointer-events: none; }
+.calendar-search-box > input { width: 100%; min-width: 0; height: 36px; margin: 0; padding: 0 32px; border: 1px solid var(--line-strong, #d2dbd0); border-radius: 9px; background: var(--surface, #fffefa); color: var(--ink, #2d2b27); font: inherit; font-size: 13px; outline: none; -webkit-app-region: no-drag; }
+.calendar-search-box > input::placeholder { color: var(--ink-soft, #7a766d); opacity: .8; }
+.calendar-search-box > input:focus { border-color: var(--accent, #7a6144); }
+.calendar-search-clear { position: absolute; right: 4px; display: grid; place-items: center; width: 28px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--ink-soft, #7a766d); cursor: pointer; box-shadow: none; transform: none; }
+.calendar-search-clear[hidden] { display: none; }
+.calendar-search-clear .ui-icon { width: 13px; height: 13px; }
+.calendar-search-clear:focus-visible { outline: 2px solid var(--accent, #7a6144); outline-offset: -2px; }
+@media (hover: hover) { .calendar-search-clear:hover { background: var(--surface-alt, #f3efe7); color: var(--ink, #2d2b27); } }
+#calendarWorkspace.is-searching > :is(.weekdays, .days) { display: none; }
+#calendarWorkspace > #calendarSearchResults { overflow: auto; overscroll-behavior: contain; padding: 2px 2px 12px; scrollbar-gutter: stable; }
+#calendarSearchResults[hidden] { display: none; }
+
+/* ---------- 手机：月份旁边的放大镜，点开是整屏的搜索页 ---------- */
+/* 页签行最前面：图标和页面左边对齐。 */
+.table-tabs > .calendar-search-button { display: grid; place-items: center; flex: 0 0 auto; min-width: 40px; margin: 0 -6px 0 -10px; padding: 0 10px; color: var(--ink-mid, #5f5b53); }
+.calendar-search-button svg { display: block; width: 19px; height: 19px; }
+/* 层级：搜索页在最下面，上面依次是那一天的展示页、编辑面板。键盘弹出时只占看得见的那一块，结果不会被键盘挡住。 */
+.full-sheet.calendar-search-sheet { z-index: 48; inset: var(--journal-visible-top, 0px) 0 auto; height: var(--journal-visible-height, 100dvh); }
+.calendar-search-sheet .calendar-search-field { flex: 1; min-width: 0; min-height: 40px; margin: 0; padding: 6px 12px; border: 1px solid var(--line, #ddd6ca); border-radius: 10px; background: var(--surface-alt, #f3efe7); color: var(--ink, #2d2b27); font: inherit; font-size: 16px; outline: none; }
+.calendar-search-sheet .calendar-search-field:focus { border-color: var(--accent, #7a6144); }
+.calendar-search-sheet .full-sheet-body { display: block; padding-top: 12px; background: var(--surface, #fffefa); }
+
+/* 从展示页、回顾跳到日历时，把那一格框出来一会儿。 */
+.day.review-highlight { outline: 3px solid var(--accent, #7a6144); outline-offset: -3px; }

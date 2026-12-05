@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": "岁时 — 纸墨朱印",
+  "source": "assets/branding/chronicle.svg",
+  "created": "2026-11-30",
+  "origin": "Original layout, colours and composition created for 岁时 (Suishi); replaces the 2026-10-06 document-and-clock icon.",
+  "thirdPartyAssets": [
+    {
+      "name": "LXGW WenKai Bold (霞鹜文楷)",
+      "use": "Outlines of the two glyphs 岁 and 时, converted to SVG paths from the subset font files already bundled in vendor/fonts/lxgw-wenkai.",
+      "license": "SIL Open Font License 1.1",
+      "homepage": "https://github.com/lxgw/LxgwWenKai"
+    }
+  ],
+  "license": "MIT for the layout and generator (same as the repository); the glyph outlines remain under the SIL Open Font License 1.1.",
+  "design": "宣纸底、墨笔写的“岁”、右下一方朱砂印“时”，合起来是“岁时”。",
+  "generator": "tools/generate-icons.cjs",
+  "generatedManifest": "assets/branding/generated.json",
+  "platforms": {
+    "macOS": "PNG-backed ICNS with the standard 824/1024 body and a drop shadow, copied into calendar.icns before the existing signing step.",
+    "Windows": "16/32/48/256 PNG-backed ICO, near full-bleed and without shadow; replaces existing RT_ICON and RT_GROUP_ICON resources in the verified official Electron runtime only, within the existing slot sizes.",
+    "Android": "Five densities of legacy, round and adaptive foreground PNGs with a flat paper adaptive background; the artwork stays inside the 66dp safe circle. Eleven splash images share the same paper colour."
+  }
+}

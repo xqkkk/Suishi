@@ -1,0 +1,34 @@
+/* 日历里“这一天”的展示页（电脑与手机共用）。
+   外壳和正文排版就是日记阅读页的那一套（shared/diary-reader.css），这里只写它多出来的几样：颜色、跳转、当天的待办 / 日记 / 备忘录。 */
+
+/* 层级：比这一天的编辑框低一层——点“编辑”时编辑框盖在上面，关掉后回到展示页。 */
+.calendar-reader.diary-reader-overlay { z-index: 990; }
+.calendar-reader.full-sheet { z-index: 49; }
+/* 日记上锁时，日记阅读页整个不显示；日历不上锁，这一页照常看（“当天日记”那一块改成“解锁后查看”）。 */
+:is(html, body).journal-locked .diary-reader.calendar-reader { visibility: visible !important; pointer-events: auto !important; }
+
+/* 日期那一行：最前面是这一格的颜色，最后面是“跳到这一天”。 */
+.calendar-reader-color { flex: 0 0 auto; width: 12px; height: 12px; border: 1.5px solid var(--day-mark, var(--reader-line)); border-radius: 4px; background: rgb(var(--day-tint, 255, 255, 255)); }
+.calendar-reader .calendar-reader-jump { margin-left: auto; min-height: 30px; padding: 0 14px; border: 1px solid var(--reader-accent); border-radius: 999px; background: transparent; color: var(--reader-accent); font: inherit; font-size: max(12px, calc(1em - 1px)); font-weight: 650; line-height: 1.2; white-space: nowrap; cursor: pointer; box-shadow: none; transform: none; }
+.calendar-reader .calendar-reader-jump:focus-visible, .calendar-reader .calendar-reader-row:focus-visible { outline: 2px solid var(--reader-accent); outline-offset: 2px; }
+@media (hover: hover) { .calendar-reader .calendar-reader-jump:hover, .calendar-reader .calendar-reader-row:hover { background: var(--reader-alt); } }
+.calendar-reader.is-mobile .calendar-reader-jump { min-height: 36px; }
+
+/* 当天的待办、日记、备忘录：每块一个小标题，下面一列。 */
+.calendar-reader-section { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--reader-line); }
+.calendar-reader-heading { margin: 0 0 8px; color: var(--reader-soft); font-size: max(12px, calc(1em - 3px)); font-weight: 650; line-height: 1.5; }
+.calendar-reader-list { display: flex; flex-direction: column; gap: 6px; }
+.calendar-reader .calendar-reader-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: center; gap: 1px 12px; width: 100%; min-height: 42px; margin: 0; padding: 7px 12px; border: 1px solid var(--reader-line); border-radius: 10px; background: transparent; color: var(--reader-ink); font: inherit; font-size: max(13px, calc(1em - 2px)); line-height: 1.45; text-align: left; cursor: pointer; box-shadow: none; transform: none; }
+.calendar-reader-row-title { grid-column: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.calendar-reader-row:not(.has-preview) .calendar-reader-row-title { grid-row: 1 / span 2; }
+.calendar-reader-row-preview { grid-column: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--reader-soft); font-size: .92em; }
+.calendar-reader-row-hint { grid-column: 2; grid-row: 1 / span 2; color: var(--reader-accent); font-size: .92em; white-space: nowrap; }
+.calendar-reader-todo { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 2px 4px; font-size: max(13px, calc(1em - 1px)); line-height: 1.45; cursor: pointer; }
+.calendar-reader-todo input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--reader-accent); cursor: pointer; }
+.calendar-reader-todo input:disabled { cursor: default; }
+.calendar-reader-todo-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.calendar-reader-todo.is-done .calendar-reader-todo-text { color: var(--reader-soft); text-decoration: line-through; }
+.calendar-reader-flag { flex: 0 0 auto; padding: 0 8px; border-radius: 999px; font-size: .82em; font-weight: 600; line-height: 1.7; }
+.calendar-reader-flag.is-urgent { background: var(--danger-soft, #f7e3e0); color: var(--danger, #a23d3d); }
+.calendar-reader-flag.is-important { background: var(--warn-soft, #f5ead2); color: var(--warn, #84601d); }
+.calendar-reader-note { margin: 0; color: var(--reader-soft); font-size: max(12px, calc(1em - 2px)); line-height: 1.6; }

@@ -1,0 +1,79 @@
+/* 右键菜单：跟随主题的面板色与文字色；危险操作用红色。 */
+.chronicle-context-menu {
+    position: fixed; z-index: 10000; min-width: 168px; max-width: min(280px, calc(100vw - 12px)); padding: 5px;
+    border: 1px solid var(--theme-line, var(--line, #ddd6ca)); border-radius: 10px;
+    background: var(--theme-surface, var(--surface, #fffefa)); color: var(--theme-ink, var(--ink, #302f2b));
+    box-shadow: 0 10px 28px rgba(30, 26, 20, .18), 0 2px 6px rgba(30, 26, 20, .08);
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    outline: none; user-select: none;
+    /* 项目多时（如很多标签）在屏幕内滚动，不超出窗口。 */
+    max-height: calc(100vh - 12px); overflow-y: auto; overscroll-behavior: contain;
+}
+.chronicle-context-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 30px; padding: 5px 10px;
+    border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+    box-shadow: none; transform: none;
+}
+.chronicle-context-item small { color: var(--theme-muted, var(--ink-soft, #7a776f)); font-size: 11px; white-space: nowrap; }
+/* 悬停高亮只给有鼠标的设备：触屏上菜单升到手指下面时，那一项不会看起来像已被选中。 */
+.chronicle-context-item:focus-visible:not(:disabled) { background: var(--theme-alt, var(--surface-alt, #f3efe7)); outline: none; }
+@media (hover: hover) { .chronicle-context-item:hover:not(:disabled) { background: var(--theme-alt, var(--surface-alt, #f3efe7)); } }
+.chronicle-context-item:active:not(:disabled) { background: var(--theme-alt, var(--surface-alt, #f3efe7)); }
+.chronicle-context-item.is-danger { color: var(--theme-danger, #b3412f); }
+.chronicle-context-item.is-danger:is(:focus-visible, :active):not(:disabled) { background: rgba(179, 65, 47, .1); }
+@media (hover: hover) { .chronicle-context-item.is-danger:hover:not(:disabled) { background: rgba(179, 65, 47, .1); } }
+.chronicle-context-item:disabled { opacity: .45; cursor: default; }
+.chronicle-context-separator { height: 1px; margin: 4px 6px; background: var(--theme-line, var(--line, #e6e0d5)); }
+/* 进场 160ms 减速，退场 120ms 加速（时长与曲线同 shared/motion.css；这份样式单独使用时取后面的默认值）。
+   退场：菜单关掉后节点由 shared/motion.js 多留一小会儿并带上 is-leaving，这期间点不到。 */
+:is(.chronicle-context-menu, .chronicle-context-backdrop).is-leaving { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .chronicle-context-menu { animation: chronicleContextIn var(--chronicle-motion-menu, 160ms) var(--chronicle-motion-enter, cubic-bezier(.2,.8,.2,1)) both; }
+    .chronicle-context-menu.is-leaving { animation: chronicleContextOut var(--chronicle-motion-menu-out, 120ms) var(--chronicle-motion-leave, cubic-bezier(.4,0,1,1)) both !important; }
+    @keyframes chronicleContextIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    @keyframes chronicleContextOut { from { opacity: 1; } to { opacity: 0; } }
+}
+
+/* ---------- 手机、触屏：长按从底部升起的菜单 ---------- */
+.chronicle-context-backdrop { position: fixed; inset: 0; z-index: 9999; background: rgba(24, 22, 18, .32); touch-action: none; -webkit-tap-highlight-color: transparent; }
+html:is([data-app-theme="ink"], [data-app-theme="dusk"]) .chronicle-context-backdrop { background: rgba(0, 0, 0, .52); }
+.chronicle-context-menu.is-sheet {
+    box-sizing: border-box; left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-width: 520px; min-width: 0; max-height: min(80vh, 620px); margin: 0 auto;
+    overflow-y: auto; overscroll-behavior: contain; padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-width: 1px 1px 0; border-radius: 18px 18px 0 0; font-size: 16px; line-height: 1.35;
+    box-shadow: 0 -8px 30px rgba(30, 26, 20, .18);
+}
+.is-sheet .chronicle-context-title {
+    margin: 4px 6px 4px; padding: 8px 8px 10px; border-bottom: 1px solid var(--theme-line, var(--line, #e6e0d5));
+    color: var(--theme-muted, var(--ink-soft, #7a776f)); font-size: 14px; text-align: center;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.is-sheet .chronicle-context-item { min-height: 50px; padding: 8px 14px; border-radius: 12px; font-size: 1em; }
+.is-sheet .chronicle-context-item small { font-size: 13px; }
+.is-sheet .chronicle-context-separator { margin: 4px 10px; }
+.is-sheet .chronicle-context-cancel { justify-content: center; margin-top: 6px; background: var(--theme-alt, var(--surface-alt, #f3efe7)); font-weight: 600; }
+/* 底部菜单从下面升起、向下落回，遮罩淡入淡出。 */
+@media (prefers-reduced-motion: no-preference) {
+    .chronicle-context-menu.is-sheet { animation: chronicleSheetIn var(--chronicle-motion-menu, 160ms) var(--chronicle-motion-enter, cubic-bezier(.2,.8,.2,1)) both; }
+    .chronicle-context-menu.is-sheet.is-leaving { animation: chronicleSheetOut var(--chronicle-motion-menu-out, 120ms) var(--chronicle-motion-leave, cubic-bezier(.4,0,1,1)) both !important; }
+    .chronicle-context-backdrop { animation: chronicleBackdropIn var(--chronicle-motion-menu, 160ms) ease-out both; }
+    .chronicle-context-backdrop.is-leaving { animation: chronicleBackdropOut var(--chronicle-motion-menu-out, 120ms) var(--chronicle-motion-leave, cubic-bezier(.4,0,1,1)) both !important; }
+    @keyframes chronicleSheetIn { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes chronicleSheetOut { from { transform: none; opacity: 1; } to { transform: translateY(24px); opacity: 0; } }
+    @keyframes chronicleBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes chronicleBackdropOut { from { opacity: 1; } to { opacity: 0; } }
+}
+/* 触屏上能长按出菜单的地方：按住不选中文字、不弹系统的复制菜单（输入框里照常可以选字）。
+   只看“无悬停”：有的安卓 WebView 不报告粗指针。 */
+@media (hover: none) {
+    .has-context-menu { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    .has-context-menu :is(input, textarea, [contenteditable="true"]) { -webkit-touch-callout: default; -webkit-user-select: text; user-select: text; }
+}
+/* 分组小标题与单选项（如备忘录的“显示与排序”）。 */
+.chronicle-context-heading { padding: 8px 12px 4px; font-size: 11px; font-weight: 650; letter-spacing: .04em; color: var(--ink-soft, #6b6f6c); }
+.chronicle-context-menu.is-sheet .chronicle-context-heading { padding: 10px 18px 4px; font-size: 12px; }
+.chronicle-context-item.is-radio { display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+/* 单选项右边的小字（如分类、标签的条数）靠右对齐。 */
+.chronicle-context-item.is-radio > small { margin-left: auto; padding-left: 12px; }
+.chronicle-context-check { flex: 0 0 1.1em; text-align: center; font-weight: 700; color: var(--accent, #6a5338); }
+

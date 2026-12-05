@@ -1,0 +1,48 @@
+/* Compact theme samples. These colors describe each preview, not the current UI. */
+.chronicle-theme-picker { min-width:0; grid-column:1 / -1; margin:0 0 22px; padding:0 0 22px; border-bottom:1px solid var(--line, #d3ded8); }
+.chronicle-theme-heading h3 { margin:0; color:var(--ink, #283d34); font-size:15px; font-weight:700; }
+.chronicle-theme-hint { margin:7px 0 15px; color:var(--ink-soft, #63776d); font-size:12px; line-height:1.6; }
+.chronicle-theme-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; }
+.chronicle-theme-choice { position:relative; display:flex; flex-direction:column; align-items:stretch; width:100%; min-width:0; padding:5px; text-align:left; border:1px solid var(--line, #d3ded8); border-radius:12px; background:var(--surface, #fbfdfb); color:var(--ink, #283d34); cursor:pointer; overflow:hidden; transition:border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease; }
+.chronicle-theme-choice:hover { border-color:var(--accent, #44745f); transform:translateY(-1px); }
+.chronicle-theme-choice.is-selected { border-color:var(--accent, #44745f); box-shadow:0 0 0 1px var(--accent, #44745f); }
+.chronicle-theme-choice:focus-visible, .chronicle-theme-reset:focus-visible { outline:3px solid var(--accent, #44745f); outline-offset:3px; }
+.chronicle-theme-preview { position:relative; display:block; height:69px; overflow:hidden; border-radius:8px; background-color:var(--preview-paper); background-image:var(--preview-image, none); background-size:cover; background-position:center; }
+.chronicle-theme-preview-bar { position:absolute; top:10px; left:9px; width:35%; height:5px; border-radius:2px; background:var(--preview-accent); }
+.chronicle-theme-preview-sheet { position:absolute; top:23px; right:9px; left:9px; bottom:8px; padding:8px 9px; border-radius:5px; background:var(--preview-panel); opacity:.95; }
+.chronicle-theme-preview-title, .chronicle-theme-preview-line { display:block; height:3px; margin-bottom:5px; border-radius:2px; background:var(--preview-ink); opacity:.28; }
+.chronicle-theme-preview-title { width:48%; opacity:.75; }
+.chronicle-theme-preview-line.short { width:72%; }
+.chronicle-theme-caption { display:flex; flex-direction:column; gap:3px; padding:9px 6px 6px; }
+.chronicle-theme-name { font-size:13px; line-height:1.2; font-weight:650; }
+.chronicle-theme-note { font-size:10px; line-height:1.4; color:var(--ink-soft, #63776d); }
+.chronicle-theme-check { position:absolute; right:9px; top:9px; display:grid; place-items:center; width:18px; height:18px; border-radius:50%; font-size:12px; font-weight:750; color:var(--on-accent, white); background:var(--accent, #44745f); opacity:0; }
+.chronicle-theme-choice.is-selected .chronicle-theme-check { opacity:1; }
+.chronicle-theme-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:13px; }
+.chronicle-theme-local { font-size:11px; color:var(--ink-soft, #63776d); }
+.chronicle-theme-reset { flex-shrink:0; border:0; background:transparent; border-radius:6px; padding:6px 2px; font:inherit; font-size:12px; color:var(--accent, #44745f); cursor:pointer; }
+.chronicle-theme-status { margin:0; font-size:12px; line-height:1.6; }
+.chronicle-theme-status:empty { display:none; }
+.chronicle-theme-status.is-error { margin-top:9px; color:var(--danger, #b04444); }
+@media (max-width:600px) {
+    .chronicle-theme-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+    .chronicle-theme-preview { height:63px; }
+    .chronicle-theme-name { font-size:14px; }
+    .chronicle-theme-note { font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) { .chronicle-theme-choice { transition:none; } }
+
+/* 语言：跟随系统 / 简体中文 / English。与配色选项同样的卡片样式，三项一排。 */
+.chronicle-language-picker { min-width:0; grid-column:1 / -1; margin:0 0 20px; padding:0 0 18px; border-bottom:1px solid var(--line, #d3ded8); }
+.chronicle-language-title { margin:0; color:var(--ink, #283d34); font-size:15px; font-weight:700; }
+.chronicle-language-hint { margin:7px 0 12px; color:var(--ink-soft, #63776d); font-size:12px; line-height:1.6; }
+.chronicle-language-options { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+.chronicle-language-option { display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; min-height:48px; padding:9px 11px; text-align:left; border:1px solid var(--line, #d3ded8); border-radius:10px; background:var(--surface, #fbfdfb); color:var(--ink, #283d34); cursor:pointer; transition:border-color 180ms ease, box-shadow 180ms ease; }
+.chronicle-language-option:hover { border-color:var(--accent, #44745f); }
+.chronicle-language-option.is-selected { border-color:var(--accent, #44745f); box-shadow:0 0 0 1px var(--accent, #44745f); }
+.chronicle-language-option:focus-visible { outline:3px solid var(--accent, #44745f); outline-offset:3px; }
+.chronicle-language-label { font-size:13px; font-weight:650; line-height:1.25; overflow-wrap:anywhere; }
+.chronicle-language-note { font-size:11px; line-height:1.3; color:var(--ink-soft, #63776d); }
+.chronicle-language-status { margin:8px 0 0; font-size:12px; color:var(--ink-soft, #63776d); }
+.chronicle-language-status.is-error { color:var(--danger, #b3261e); }
+#menuDropdown .menu-panel .chronicle-language-title { margin:0 0 8px; }

@@ -1,0 +1,101 @@
+:root { --diary-font-size: 14px; --diary-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; --diary-first-line-indent: 0; --journal-paper: #fffefa; --journal-sidebar: #f1f4ee; --journal-ink: #293d31; --journal-muted: #60715c; --journal-line: #d9e2d4; }
+body[data-journal-theme="light"] { --journal-paper: #fff; --journal-sidebar: #f4f7f5; --journal-ink: #253c30; --journal-muted: #536859; --journal-line: #d9e4dc; }
+body[data-journal-theme="paper"] { --journal-paper: #fffefa; --journal-sidebar: #f1f4ee; --journal-ink: #293d31; --journal-muted: #60715c; --journal-line: #d9e2d4; }
+body[data-journal-theme="dark"] { --journal-paper: #202a25; --journal-sidebar: #18231d; --journal-ink: #e6eee2; --journal-muted: #b3c3ac; --journal-line: #465642; }
+body[data-journal-theme] :is(#diaryOverlay,#diaryEditorOverlay) .diary-window,
+body[data-journal-theme] .journal-attachment-viewer-box { background: var(--journal-paper); color: var(--journal-ink); border-color: var(--journal-line); }
+body[data-journal-theme] #diaryOverlay .diary-sidebar { background: var(--journal-sidebar); border-color: var(--journal-line); }
+body[data-journal-theme] #diaryOverlay :is(.diary-card-title,.diary-card-preview,.diary-card-date,.diary-title,.diary-empty),
+body[data-journal-theme] #diaryEditorOverlay :is(.diary-title,.diary-content-input,.journal-read-preview) { color: var(--journal-ink); }
+body[data-journal-theme] #diaryOverlay :is(.diary-filter-title,.diary-count,.diary-hint,.journal-card-context) { color: var(--journal-muted); }
+body[data-journal-theme] :is(#diaryOverlay,#diaryEditorOverlay) :is(input,select,textarea,.journal-read-preview) { background: var(--journal-paper); color: var(--journal-ink); border-color: var(--journal-line); }
+body[data-journal-theme] #diaryOverlay .diary-card { border-color: var(--journal-line); }
+body[data-journal-theme="dark"] #diaryOverlay :is(.diary-chip,.diary-card-category,.diary-tag-chip) { background: #354531; color: #dce9d5; border-color: #52664c; }
+body[data-journal-theme="dark"] #diaryOverlay .diary-chip.active { background: #506b46; color: #fff; }
+body[data-journal-theme="dark"] .journal-read-preview :is(code,pre) { background: #34412e; }
+body[data-journal-theme] #diaryOverlay .diary-card-preview,
+body[data-journal-theme] #diaryEditorOverlay :is(.diary-content-input,.journal-read-preview) { font-family: var(--diary-font-family); font-size: var(--diary-font-size); line-height: 1.85; }
+body[data-journal-theme] .journal-read-preview { text-indent: var(--diary-first-line-indent); }
+body[data-journal-theme] .journal-read-preview p { text-indent: var(--diary-first-line-indent); }
+.jls-overlay { position: fixed; inset: 0; z-index: 9500; display: grid; place-items: center; padding: 22px; background: #13221970; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.jls-dialog { width: min(600px,100%); max-height: calc(100dvh - 44px); display: flex; flex-direction: column; min-height: 0; background: var(--journal-paper); color: var(--journal-ink); border: 1px solid var(--journal-line); border-radius: 14px; box-shadow: 0 20px 70px #0b201e30; outline: none; }
+.jls-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 23px; border-bottom: 1px solid var(--journal-line); flex-shrink: 0; }
+.jls-header h2 { margin: 0; font-size: 20px; font-weight: 650; color: var(--journal-ink); }
+.jls-body { min-height: 0; padding: 4px 23px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.jls-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; padding: 14px 23px; border-top: 1px solid var(--journal-line); flex-shrink: 0; }
+.jls-section { padding: 20px 0; border-bottom: 1px solid var(--journal-line); }
+.jls-section:last-of-type { border-bottom: 0; }
+.jls-section h3 { margin: 0 0 12px; font-size: 15px; font-weight: 650; color: var(--journal-ink); }
+.jls-note { margin: 0 0 13px; color: var(--journal-muted); font-size: 12px; line-height: 1.7; }
+.jls-field { display: flex; align-items: center; gap: 14px; margin: 12px 0; color: var(--journal-ink); font-size: 14px; }
+.jls-field-label { display: block; min-width: 134px; font-size: 14px; }
+.jls-field :is(input,select) { flex: 1; min-width: 0; min-height: 39px; border: 1px solid var(--journal-line); border-radius: 7px; padding: 8px 10px; background: var(--journal-paper); color: var(--journal-ink); font-family: inherit; font-size: 14px; }
+.jls-field input[type="range"] { padding: 0; accent-color: var(--accent,#3e6b61); border: 0; }
+.jls-field output { min-width: 42px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.jls-field :is(input,select):focus-visible,.jls-button:focus-visible,.jls-check input:focus-visible { outline: 2px solid #86a476; outline-offset: 2px; }
+.jls-check { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; color: var(--journal-ink); font-size: 14px; line-height: 1.65; cursor: pointer; }
+.jls-check input { width: 17px; height: 17px; flex-shrink: 0; margin: 3px 0 0; accent-color: var(--accent,#3e6b61); }
+.jls-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.jls-lock-options { margin-top: 13px; }
+.jls-lock-options > .jls-button { margin-top: 7px; }
+.jls-button { display: inline-flex; align-items: center; justify-content: center; min-height: 37px; padding: 8px 13px; border: 1px solid var(--journal-line); border-radius: 7px; background: var(--journal-paper); color: var(--journal-ink); font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1.4; cursor: pointer; }
+.jls-button:hover { background: var(--journal-sidebar); transform: none; }
+.jls-button.primary { color: #fff; background: #3e6b61; border-color: #3e6b61; }
+.jls-button.primary:hover { background: #30594c; }
+.jls-button.quiet { border-color: transparent; }
+.jls-button:disabled { opacity: .55; cursor: wait; }
+.jls-message { margin: 10px 0 0; color: #467747; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+.jls-message.is-error { color: #b15742; }
+.jls-secret-overlay { z-index: 9700; }
+.jls-secret-fields { display: grid; gap: 12px; }
+.jls-secret-fields:has(.jls-pattern-field) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.jls-pattern-field { margin: 16px 0; }
+.jls-pattern { display: grid; grid-template-columns: repeat(3,54px); gap: 14px; width: fit-content; margin: 13px auto; padding: 12px; touch-action: none; user-select: none; }
+.jls-pattern-point { width: 54px; height: 54px; border: 1px solid var(--journal-line); border-radius: 50%; color: var(--journal-muted); background: var(--journal-sidebar); font: inherit; cursor: pointer; }
+.jls-pattern-point.selected { color: #fff; border-color: #3e6b61; background: #3e6b61; }
+.jls-lock-overlay { z-index: 9900; background: var(--journal-paper); }
+.jls-lock-overlay .jls-dialog { max-width: 460px; }
+.jls-lock-overlay .jls-body { padding-top: 20px; }
+body.journal-locked :is(#diaryOverlay,#reviewWorkspace,#usageWorkspace,#diaryEditorOverlay,#imageViewer,.journal-attachment-viewer) { visibility: hidden !important; pointer-events: none !important; }
+@media (max-width: 620px) { .jls-overlay { padding: 12px; } .jls-dialog { max-height: calc(100dvh - 24px); } .jls-header,.jls-footer { padding: 14px 16px; } .jls-body { padding: 4px 16px 16px; } .jls-field { align-items: stretch; flex-direction: column; gap: 7px; } .jls-field-label { min-width: 0; } .jls-field :is(input,select) { width: 100%; } .jls-secret-fields:has(.jls-pattern-field) { grid-template-columns: 1fr; } }
+/* One settings surface, shared with the main menu. */
+.menu-dropdown { width: min(510px, calc(100vw - 32px)); }
+.menu-tabs { overflow-x:auto; }
+.menu-tabs .menu-tab { flex:1 0 auto; padding:7px 9px; }
+.menu-panel .jls-section { margin:0; padding:12px 0; border-bottom:1px solid var(--journal-line); }
+.menu-panel .jls-section:last-child { border-bottom:0; }
+.menu-panel .jls-section h3 { font-size:13px; margin:0 0 10px; }
+.menu-panel .jls-field { gap:10px; margin:10px 0; }
+.menu-panel .jls-field-label { flex:0 0 115px; font-size:13px; }
+.menu-panel .jls-field :is(input,select) { min-height:34px; font-size:13px; padding:6px 8px; }
+.menu-panel .jls-check { font-size:13px; margin:9px 0; }
+.menu-panel .jls-note,.menu-note { font-size:12px; line-height:1.65; color:var(--workspace-muted,#657169); margin:8px 0; }
+/* Form panels share one content edge, including the previously unpadded fields. */
+.menu-panel:is([data-menu-panel="record"],[data-menu-panel="privacy"],[data-menu-panel="data"],[data-menu-panel="sync"]) { padding: 8px 22px 18px; }
+.menu-panel:is([data-menu-panel="data"],[data-menu-panel="sync"]) :is(.menu-group-title,.menu-action,.usage-line,.usage-row,.usage-note) { padding-left: 0; padding-right: 0; }
+.menu-panel[data-menu-panel="sync"] .usage-bar { margin-left: 0; margin-right: 0; }
+#desktopSyncSettings .jls-field { align-items: stretch; flex-direction: column; gap: 6px; margin: 12px 0; }
+#desktopSyncSettings .jls-field-label { flex-basis: auto; }
+#desktopSyncSettings .jls-field input { width: 100%; box-sizing: border-box; }
+#desktopSyncSettings .jls-actions { margin-top: 14px; }
+.menu-panel :is(.jls-section,.jls-field,.menu-note,.jls-note) { min-width: 0; overflow-wrap: anywhere; }
+.menu-settings-footer { position:sticky;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:10px 16px;background:#fafbf8;border-top:1px solid var(--journal-line);z-index:2; }
+.menu-settings-footer .jls-message { flex:1;margin:0;font-size:12px; }
+.menu-settings-footer .jls-message:empty { display:none; }
+#syncPreset { width:100%;min-height:36px;margin-top:7px;padding:6px 9px;border:1px solid #ccd8ce;border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:13px; }
+@media(max-width:520px) { .menu-panel .jls-field{flex-wrap:wrap}.menu-panel .jls-field-label{flex-basis:100%}.menu-tabs .menu-tab{padding:7px} }
+@media(max-width:520px) { .menu-panel:is([data-menu-panel="record"],[data-menu-panel="privacy"],[data-menu-panel="data"],[data-menu-panel="sync"]) { padding-left: 18px; padding-right: 18px; } #desktopSyncSettings .jls-field-label { flex-basis: auto; } }
+
+/* 设置面板统一：标签栏随内容固定在顶部；各分区同样的左右留白、标题字号和分隔线。 */
+#menuDropdown .menu-tabs { position: sticky; top: 0; z-index: 3; box-shadow: 0 0 0 8px var(--surface, #fcfcf9); }
+#menuDropdown .menu-panel { padding: 6px 22px 18px; }
+#menuDropdown .menu-panel :is(.menu-group-title,.menu-section-title,.menu-action,.usage-line,.usage-row,.usage-note,.control-row) { padding-left: 0; padding-right: 0; }
+#menuDropdown .menu-panel .usage-bar { margin-left: 0; margin-right: 0; }
+#menuDropdown .menu-panel .menu-group { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line, #dfe5dc); }
+#menuDropdown .menu-panel .menu-group:last-child { border-bottom: 0; }
+#menuDropdown .menu-panel :is(.menu-group-title,.menu-section-title,.jls-section h3,.chronicle-theme-heading h3,.chronicle-font-settings h3) { margin: 0 0 8px; font-size: 14px; font-weight: 650; line-height: 1.5; letter-spacing: 0; color: var(--ink, #293b33); }
+#menuDropdown .menu-panel .menu-group-title.archive-heading { margin-top: 12px; font-size: 12px; font-weight: 550; color: var(--ink-soft, #5d6d58); }
+#menuDropdown .menu-panel .chronicle-theme-picker { margin: 0; padding: 12px 0 16px; }
+#menuDropdown .menu-panel .chronicle-theme-hint { margin-top: 0; }
+#menuDropdown .menu-panel .chronicle-font-settings { padding: 14px 0; }
+#menuDropdown .menu-panel .control-row { min-height: 0; padding-top: 10px; padding-bottom: 12px; }

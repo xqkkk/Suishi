@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "created": "2026-10-05",
+  "purpose": "Chronicle offline readable background themes",
+  "generated": true,
+  "artworkModified": false,
+  "assets": [
+    {
+      "id": "mist",
+      "title": "远山",
+      "file": "mist.png",
+      "source": "Generated using the built-in image_gen tool",
+      "prompt": "Use case: stylized-concept. Asset type: a finished background image for Chronicle, a calm desktop and mobile diary/writing application, not a UI mockup. Create a refined panoramic minimalist Chinese ink-wash landscape: soft layered distant mountains in muted sage and blue-gray, a still pale lake, thin morning mist. Warm ivory paper-like sky occupies the upper two-thirds with generous clean negative space, the landscape is subtle and mostly along the bottom quarter and far edges. Painterly fine atmospheric transitions, restrained Japanese/Chinese editorial sensibility, very low saturation, very low contrast, almost no small detail, no foreground objects. The entire center must stay quiet so it works behind opaque writing panels, with graceful cropping on a tall phone. Landscape 16:9. No text, no letters, no interface, no border, no logo, no watermark. This is a premium ambient background for long reading and writing; calm and readable comes before visual drama.",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1504363,
+      "sha256": "5d12cbe01cf0b34e05a312dddb42e1be4e54040700c7fb5123a1005ef3888169"
+    },
+    {
+      "id": "dusk",
+      "title": "暮色",
+      "file": "dusk.png",
+      "source": "Generated using the built-in image_gen tool",
+      "prompt": "Use case: stylized-concept. Asset type: a finished background image for Chronicle, a calm desktop and mobile diary/writing application, not a UI mockup. Create a sophisticated quiet twilight sky above a barely visible distant horizon. Deep muted indigo and smoky slate blue blend into a soft dusty lavender glow near the very bottom; a few broad thin clouds have exceptionally soft blurred edges, subtle natural atmospheric grain. Predominantly dark with clean spacious empty central area; no bright points or strong contrasts, no stars, no moon, no sun, no crisp silhouettes, no people or objects. Editorial fine-art ambient landscape, elegant restrained tonal transitions, not neon, not a generic shiny technology gradient. Landscape 16:9, composition also gracefully crops portrait. No text, no letters, no UI, no frame, no logo, no watermark. Intended under opaque readable panels, gentle and restful for writing at night.",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1454702,
+      "sha256": "3254952e44667693810bf34c16e8fa604043d201f98dbb61131000550fcc27c1"
+    }
+  ]
+}

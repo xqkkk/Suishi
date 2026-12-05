@@ -1,0 +1,32 @@
+.chronicle-md-editor { display:contents; }
+.chronicle-md-editor:not(.is-markdown)>:not(.cmd-panes) { display:none; }
+.chronicle-md-editor:not(.is-markdown)>.cmd-panes { display:contents; }
+.chronicle-md-editor.is-markdown { display:flex;flex:0 0 auto;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--journal-line,#cddbd3);border-radius:9px;background:var(--journal-paper,#fffefa);color:var(--journal-ink,#294338); }
+.chronicle-md-editor.is-markdown:focus-within { border-color:var(--accent,#3e6b61);box-shadow:0 0 0 2px #3e6b6115; }
+.cmd-toolbar { display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px;border-bottom:1px solid var(--journal-line,#d9e2d4);background:var(--journal-sidebar,#f1f4ee); }
+.chronicle-md-editor :is(.cmd-button,.cmd-heading) { display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:34px;min-height:34px;height:34px;margin:0;padding:5px 9px;border:1px solid transparent;border-radius:5px;background:transparent;color:inherit;font-family:inherit;font-size:13px;line-height:22px;box-shadow:none;cursor:pointer; }
+.chronicle-md-editor .cmd-heading { width:auto;max-width:118px;border-color:var(--journal-line,#d9e2d4); }
+.chronicle-md-editor .cmd-button:hover { transform:none;background:var(--journal-paper,#fffefa);border-color:var(--journal-line,#d9e2d4); }
+.cmd-button[data-command=bold] { font-weight:750; }.cmd-button[data-command=italic] { font-style:italic; }
+.cmd-button[data-command=strike] { text-decoration:line-through; }
+.chronicle-md-editor :is(button,select,input):focus-visible { outline:2px solid var(--accent,#3e6b61);outline-offset:1px; }
+.cmd-panes { display:grid;grid-template-columns:minmax(0,1fr);min-width:0; }
+.chronicle-md-editor.is-markdown[data-mode=split]>.cmd-panes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#diaryEditorOverlay .chronicle-md-editor.is-markdown #diaryContent,.chronicle-md-editor.is-markdown #diaryContent { display:block;box-sizing:border-box;width:100%;min-width:0;height:clamp(270px,43vh,520px);min-height:260px;margin:0;padding:16px;border:0;border-radius:0;background:transparent;color:inherit;outline:none;box-shadow:none;resize:vertical; }
+.cmd-preview { box-sizing:border-box;height:clamp(270px,43vh,520px);min-width:0;overflow:auto;padding:16px;font-size:var(--diary-font-size,15px);font-family:var(--diary-font-family,inherit);line-height:1.85;overflow-wrap:anywhere; }
+.chronicle-md-editor.is-markdown .cmd-preview { border:0;border-radius:0;margin:0;background:transparent; }
+.chronicle-md-editor[data-mode=split] .cmd-preview { border-left:1px solid var(--journal-line,#d9e2d4); }
+.chronicle-md-editor [hidden],#diaryEditorOverlay .chronicle-md-editor #diaryContent[hidden] { display:none!important; }
+.cmd-footer { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 9px;border-top:1px solid var(--journal-line,#d9e2d4); }
+.cmd-count,.cmd-empty { color:var(--journal-muted,#65766a);font-size:12px; }.cmd-count { white-space:nowrap; }
+.cmd-modes { display:flex;gap:3px; }.cmd-modes .cmd-button { min-height:30px;height:30px;line-height:20px; }
+.cmd-modes .cmd-button[aria-pressed=true] { background:var(--accent,#3e6b61);color:#fff; }
+.cmd-link-form { display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:10px;border-bottom:1px solid var(--journal-line,#d9e2d4); }
+.cmd-link-form input { flex:1 1 160px;min-width:0;padding:8px;min-height:36px;border:1px solid var(--journal-line,#d9e2d4);border-radius:5px;background:var(--journal-paper,#fffefa);color:inherit;font:inherit;font-size:13px; }
+.cmd-link-error { flex-basis:100%;color:#a43c32; }.cmd-link-error:empty { display:none; }
+@media(max-width:720px){
+ .cmd-toolbar { flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:7px; }
+ .chronicle-md-editor :is(.cmd-button,.cmd-heading) { min-height:40px;height:40px; }
+ .chronicle-md-editor.is-markdown[data-mode=split]>.cmd-panes { grid-template-columns:minmax(0,1fr); }
+ .chronicle-md-editor[data-mode=split] .cmd-preview { border-left:0;border-top:1px solid var(--journal-line,#d9e2d4); }
+}

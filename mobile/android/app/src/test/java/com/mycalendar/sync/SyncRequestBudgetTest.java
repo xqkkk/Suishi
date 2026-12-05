@@ -1,0 +1,19 @@
+package com.mycalendar.sync;
+import org.junit.Test;
+import org.json.*;
+import static org.junit.Assert.*;
+public class SyncRequestBudgetTest{
+ @Test public void directoryPollsLeaveRoomForRealTransfers()throws Exception{
+  // 目录检查（PROPFIND）最多用 POLL_LIMIT 个名额；上传下载还能用到 LIMIT。与 shared/sync-request-budget.js 一致。
+  long now=1800000000000L;JSONObject s=SyncRequestBudget.normalize(null,now);
+  for(int i=0;i<SyncRequestBudget.POLL_LIMIT;i++){SyncRequestBudget.admit(s,now,true,true);SyncRequestBudget.reserve(s,now,true);now+=1000;}
+  try{SyncRequestBudget.admit(s,now,true,true);org.junit.Assert.fail();}catch(SyncRequestBudget.Pause pause){org.junit.Assert.assertEquals("request-budget",pause.reason);org.junit.Assert.assertEquals(s.getJSONArray("requests").getLong(0)+SyncRequestBudget.WINDOW+1000,pause.retryAt);}
+  for(int i=SyncRequestBudget.POLL_LIMIT;i<SyncRequestBudget.LIMIT;i++){SyncRequestBudget.admit(s,now,true,false);SyncRequestBudget.reserve(s,now,true);now+=1000;}
+  try{SyncRequestBudget.admit(s,now,true,false);org.junit.Assert.fail();}catch(SyncRequestBudget.Pause expected){}
+ }
+ @Test public void allModulesShareOneRollingAllowanceAndWindowRecovers()throws Exception{long now=1800000000000L;JSONObject state=SyncRequestBudget.normalize(null,now);for(int i=0;i<180;i++){assertEquals(0,SyncRequestBudget.admit(state,now,true));SyncRequestBudget.reserve(state,now,true);now+=601;state=SyncRequestBudget.normalize(state,now);}long retry=0;try{SyncRequestBudget.admit(state,now,true);fail();}catch(SyncRequestBudget.Pause pause){assertEquals("request-budget",pause.reason);retry=pause.retryAt;}assertEquals(0,SyncRequestBudget.admit(SyncRequestBudget.normalize(state,retry),retry,true));}
+ @Test public void rateLimitAndServiceBusyRespectServerDelayAcrossRestart()throws Exception{long now=System.currentTimeMillis();JSONObject state=SyncRequestBudget.normalize(null,now);SyncRequestBudget.Pause pause=SyncRequestBudget.observe(state,429,"120",null,now);assertEquals(now+120000,pause.retryAt);try{SyncRequestBudget.admit(new JSONObject(state.toString()),now+1000,true);fail();}catch(SyncRequestBudget.Pause expected){assertEquals("rate-limit",expected.reason);assertEquals(429,expected.httpStatus);}assertEquals("service-busy",SyncRequestBudget.observe(state,503,"60",null,now).reason);SyncRequestBudget.observe(state,200,null,null,now+120001);assertEquals(0,state.getLong("blockedUntil"));}
+ @Test public void serverDateHandlesClockSkewAndLongRetry()throws Exception{long now=1800000000000L;assertEquals(now+120000,SyncRequestBudget.retryAfter("Fri, 06 Nov 2026 10:02:00 GMT","Fri, 06 Nov 2026 10:00:00 GMT",now));assertEquals(now+3600000,SyncRequestBudget.retryAfter("3600",null,now));}
+ @Test public void deferredOutcomeKeepsLastSuccessAndDoesNotMeanQuotaExhaustion()throws Exception{JSONObject previous=new JSONObject().put("lastSyncedAt",123);JSONObject value=SyncRequestBudget.outcome(new SyncRequestBudget.Pause(System.currentTimeMillis()+120000,"rate-limit",429),previous);assertEquals("deferred",value.getString("status"));assertEquals(123,value.getLong("lastSyncedAt"));assertEquals(429,value.getInt("httpStatus"));assertFalse(value.getString("message").contains("流量不足"));}
+ @Test public void unsafeDiagnosticsAndAuthenticationNeverStartMinuteRetries()throws Exception{String text=SyncRequestBudget.safeMessage(new Exception("https://user:password@example.invalid/private?secret=1"));assertFalse(text.contains("password"));JSONObject value=SyncRequestBudget.outcome(new SyncRequestBudget.Failure("坚果云认证失败，请检查账号与应用密码",401,false),null);assertFalse(value.getBoolean("automaticRetry"));assertEquals(401,value.getInt("httpStatus"));assertEquals(0,value.getLong("retryAt"));assertTrue(SyncRequestBudget.outcome(new SyncRequestBudget.Failure("同步请求超时",0,true),null).getBoolean("automaticRetry"));}
+}

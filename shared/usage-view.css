@@ -1,0 +1,526 @@
+/* 时间轴：桌面与手机共用。颜色全部取自主题变量，按容器宽度在一栏 / 两栏之间切换。 */
+.chronicle-usage {
+  --ut-ink: var(--theme-ink, #302f2b);
+  --ut-mid: var(--theme-mid, #56564f);
+  --ut-muted: var(--theme-muted, #6a6960);
+  --ut-line: var(--theme-line, #ded8ce);
+  --ut-surface: var(--theme-surface, #fffdf8);
+  --ut-alt: var(--theme-alt, #f5f1e9);
+  --ut-sunken: var(--theme-sunken, #ebe6dc);
+  --ut-accent: var(--theme-accent, #766043);
+  --ut-ok: var(--theme-ok, #3f7054);
+  --ut-warn: var(--theme-warn, #84601d);
+  --ut-other: #b9b3a8;
+  --ut-dim: #ddd8cf;
+  --ut-idle: #e2cf9e;
+  --ut-away: #d3d8de;
+  --ut-away-strong: #b9c0c8;
+  --ut-sleep: #9aa6bd;
+  --ut-selected: #efe8dc;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  color: var(--ut-ink);
+  font-size: var(--chronicle-usage-font-size, 14px);
+  line-height: 1.5;
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+  .chronicle-usage {
+    --ut-other: color-mix(in srgb, var(--ut-muted) 42%, var(--ut-surface));
+    --ut-dim: color-mix(in srgb, var(--ut-muted) 20%, var(--ut-surface));
+    --ut-idle: color-mix(in srgb, var(--ut-warn) 32%, var(--ut-surface));
+    --ut-away: color-mix(in srgb, var(--ut-muted) 18%, var(--ut-surface));
+    --ut-away-strong: color-mix(in srgb, var(--ut-muted) 38%, var(--ut-surface));
+    --ut-sleep: color-mix(in srgb, #4d5f86 45%, var(--ut-surface));
+    --ut-selected: color-mix(in srgb, var(--ut-accent) 11%, var(--ut-surface));
+  }
+}
+.chronicle-usage *, .chronicle-usage *::before, .chronicle-usage *::after { box-sizing: border-box; }
+/* 桌面：工作区高度固定，内容在区内滚动；手机由外层分页滚动。 */
+#usageWorkspace { overflow: auto; overflow-anchor: none; overscroll-behavior: contain; padding: 2px 2px 24px; }
+.chronicle-usage :is(h3, p, ol) { margin: 0; }
+.chronicle-usage :focus-visible { outline: 2px solid var(--ut-accent); outline-offset: 2px; }
+.chronicle-usage [hidden] { display: none !important; }
+
+/* ---------- 按钮 ---------- */
+.ut-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 34px; padding: 0 12px; border: 1px solid var(--ut-line); border-radius: 10px;
+  background: var(--ut-surface); color: inherit; font: inherit; cursor: pointer; white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.ut-button:hover:not(:disabled) { background: var(--ut-alt); }
+.ut-button:disabled { opacity: .4; cursor: default; }
+.ut-icon-button { width: 34px; padding: 0; font-size: 1.25em; line-height: 1; }
+.ut-step { border-color: transparent; background: transparent; color: var(--ut-mid); }
+.ut-chip { min-height: 30px; padding: 0 12px; border-radius: 999px; font-size: .9em; }
+.ut-link { min-height: 30px; padding: 0 4px; border: 0; background: none; color: var(--ut-accent); font-weight: 600; }
+.ut-link:hover:not(:disabled) { background: none; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 工具栏 ---------- */
+.ut-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ut-datebar { position: relative; display: flex; align-items: center; gap: 2px; min-width: 0; }
+.ut-date-button { min-height: 40px; padding: 2px 10px; border: 0; background: transparent; gap: 10px; align-items: center; border-radius: 10px; }
+/* 日期和“今天”按基线对齐，整体在按钮里上下居中（原来按钮按基线排，文字贴在上沿）。 */
+.ut-date-text { display: inline-flex; align-items: baseline; gap: 10px; min-width: 0; overflow: hidden; }
+.ut-date-main { font-size: 1.3em; font-weight: 650; letter-spacing: .01em; }
+.ut-date-sub { color: var(--ut-accent); font-size: .86em; font-weight: 600; }
+/* 很窄或字号很大时日期文字先省略，翻页按钮始终留在屏幕内。 */
+.ut-datebar > .ut-step, .ut-date-sub { flex: none; }
+.ut-date-button { min-width: 0; flex: 0 1 auto; overflow: hidden; }
+.ut-date-main { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ut-date-input { position: absolute; left: 40px; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.ut-today { margin-left: 6px; flex: none; white-space: nowrap; }
+/* “回到今天”之后同一位置的“↩ 刚才的日期”。 */
+.ut-return { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ut-return[hidden] { display: none; }
+.ut-return .return-jump-icon { width: 14px; height: 14px; }
+.ut-return .return-jump-short { display: none; }
+.ut-devices { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--ut-alt); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.ut-devices::-webkit-scrollbar { display: none; }
+.ut-device { min-height: 30px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--ut-mid); font-size: .92em; }
+.ut-device:hover:not(:disabled) { background: transparent; color: var(--ut-ink); }
+.ut-device[aria-pressed="true"] { background: var(--ut-surface); color: var(--ut-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(40, 36, 28, .12); }
+.ut-refresh { margin-left: auto; }
+.ut-status { display: flex; align-items: center; gap: 8px; color: var(--ut-muted); font-size: .86em; margin-top: -4px; }
+.ut-status-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--ut-ok); }
+.ut-status[data-tone="idle"] .ut-status-dot { background: var(--ut-muted); }
+.ut-status[data-tone="warn"] .ut-status-dot { background: var(--ut-warn); }
+.ut-notice, .ut-message { padding: 8px 12px; border-radius: 10px; background: var(--ut-alt); color: var(--ut-mid); font-size: .88em; }
+.ut-message { color: var(--theme-danger, #a23d3d); }
+
+/* ---------- 卡片 ---------- */
+.ut-card { min-width: 0; padding: 16px 18px; border: 1px solid var(--ut-line); border-radius: 16px; background: var(--ut-surface); }
+.ut-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin-bottom: 12px; }
+.ut-card-head h3 { font-size: 1em; font-weight: 650; }
+.ut-muted { color: var(--ut-muted); font-size: .86em; }
+.ut-hint { margin-top: 10px; color: var(--ut-muted); font-size: .8em; }
+.ut-empty { padding: 18px 4px; color: var(--ut-muted); list-style: none; }
+
+/* ---------- 概览 ---------- */
+.ut-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 28px; }
+/* 宽屏：标题行（活跃使用 / 亮屏使用，点一下收起）和总时长在左，这一周的柱子在右边占两行，全天时间条在下面占满一行。行距已经把标题和内容隔开，不再另加下边距。 */
+.ut-summary > .ut-card-head { grid-column: 1; align-self: start; margin-bottom: -2px; }
+.ut-summary > .ut-week { grid-column: 2; grid-row: 1 / span 2; }
+.ut-summary:not(.is-open) { grid-template-columns: minmax(0, 1fr); }
+.ut-summary-main { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ut-hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.ut-hero-value { font-size: 2.6em; font-weight: 650; line-height: 1.1; letter-spacing: -.01em; }
+.ut-hero-value.is-empty { font-size: 1.6em; color: var(--ut-muted); font-weight: 600; }
+.ut-hero-delta { color: var(--ut-mid); font-size: .9em; }
+/* 这句写的是这一周的日均和与前一周的比较：前面一小段虚线，和柱子上那条日均线对应。 */
+.ut-hero-delta::before { content: ""; display: inline-block; width: 14px; margin-right: 6px; vertical-align: middle; border-top: 1.5px dashed currentColor; opacity: .75; }
+.ut-filter-note { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 2px 4px 2px 12px; border-radius: 999px; background: var(--ut-selected); color: var(--ut-ink); font-size: .88em; font-weight: 600; }
+/* 这一周的柱子：周日到周六固定 7 格，每格两行标注（周几 / 几号）；两端的小箭头翻到上一周、下一周。
+   柱子高度固定（--ut-week-bar），标注在下面自然排开：系统字体放大时只是标注变高，柱子和箭头不受影响。 */
+/* 柱子之间、柱子四周都收紧了（用户 2026-12-03：“不同柱之间以及和周围的空隙有点太大”）：格子变窄、柱子变宽。 */
+.ut-week { --ut-week-bar: 60px; --ut-week-pad: 4px; display: flex; align-items: flex-start; gap: 1px; min-width: 0; }
+.ut-week-days { position: relative; display: grid; grid-template-columns: repeat(7, 32px); gap: 3px; min-width: 0; }
+/* 英文界面：加粗的 “Today” 比两个汉字宽（标注字号到 12px 时约 36px），32px 的格子放不下，会伸出选中那天的浅底；
+   宽屏固定宽度的格子英文放回 36px（中文不变）。:where 不加权重，后面窄屏“每格均分”的规则照样生效。 */
+:where(html[lang|="en"]) .ut-week-days { grid-template-columns: repeat(7, 36px); }
+/* 这一周的日均：横穿七根柱子的一条虚线，高度按 --ut-week-avg（0–1，相对最高的那根柱子）。 */
+.ut-week-average { position: absolute; left: 1px; right: 1px; top: calc(var(--ut-week-pad) + var(--ut-week-bar) * (1 - var(--ut-week-avg, 0))); height: 0; margin-top: -1px; border-top: 1.5px dashed var(--ut-ink); opacity: .5; pointer-events: none; z-index: 1; transition: top .25s ease; }
+.ut-week-average[hidden] { display: none; }
+.ut-week-day { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; min-height: 0; padding: var(--ut-week-pad) 0 3px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+/* 指上去变浅色只在有鼠标时；触屏点过之后不留底色。选中的那一天始终有一块浅底。 */
+.ut-week .ut-week-day:hover:not(:disabled) { background: transparent; }
+@media (hover: hover) { .ut-week .ut-week-day:hover:not(:disabled) { background: var(--ut-alt); } }
+.ut-week .ut-week-day[aria-pressed="true"], .ut-week .ut-week-day[aria-pressed="true"]:hover:not(:disabled) { background: var(--ut-selected); }
+.ut-week-day:hover .ut-week-fill { filter: brightness(.95); }
+.ut-week-bar { position: relative; display: flex; align-items: flex-end; flex: none; width: 24px; height: var(--ut-week-bar); border-radius: 5px; background: var(--ut-sunken); overflow: hidden; }
+.ut-week-fill { width: 100%; border-radius: 4px 4px 0 0; background: var(--ut-other); transition: height .25s ease, background-color .15s ease; }
+.ut-week-day[aria-pressed="true"] .ut-week-fill { background: var(--ut-accent); }
+.ut-week-label { display: flex; flex-direction: column; align-items: center; color: var(--ut-muted); font-size: min(.76em, 12px); line-height: 1.3; white-space: nowrap; }
+.ut-week-date { font-variant-numeric: tabular-nums; }
+.ut-week-day.is-today .ut-week-name { color: var(--ut-accent); font-weight: 650; }
+.ut-week-day[aria-pressed="true"] .ut-week-label { color: var(--ut-ink); font-weight: 650; }
+/* 还没到的日子：只画空的柱槽（空心，和热力图里“尚未到来”的空心圈一个意思），标注变淡，不能点。 */
+.ut-week .ut-week-day:disabled { opacity: 1; cursor: default; }
+.ut-week-day.is-future .ut-week-bar { background: transparent; box-shadow: inset 0 0 0 1px var(--ut-line); }
+.ut-week-day.is-future .ut-week-label { opacity: .55; }
+/* 翻周的小箭头：看起来小而轻，和柱子一样高；点按范围用 ::after 向外扩到 40px 宽（不压到旁边的格子）。 */
+.ut-week .ut-week-step { position: relative; flex: none; width: 20px; min-height: 0; height: var(--ut-week-bar); margin-top: var(--ut-week-pad); padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ut-muted); font-size: min(1.15em, 18px); }
+.ut-week .ut-week-step::after { content: ""; position: absolute; top: 50%; width: 40px; height: max(100%, 40px); transform: translateY(-50%); }
+.ut-week .ut-week-prev::after { right: 0; }
+.ut-week .ut-week-next::after { left: 0; }
+.ut-week .ut-week-step:hover:not(:disabled) { background: transparent; }
+@media (hover: hover) { .ut-week .ut-week-step:hover:not(:disabled) { background: var(--ut-alt); color: var(--ut-ink); } }
+.ut-week .ut-week-step:active:not(:disabled) { background: var(--ut-alt); color: var(--ut-ink); }
+
+/* ---------- 每小时柱状图 + 应用 ---------- */
+/* 两张卡片之间的间距跟外层各卡片之间的一样（手机上外层收紧时一起收紧），五张卡片收起后间距一致。 */
+.ut-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr); gap: inherit; align-items: stretch; }
+/* 两栏时柱状图随右侧应用列表一起拉高（有上限），不留下半截空白。 */
+.ut-grid > .ut-hours { display: flex; flex-direction: column; }
+/* 两栏时柱状图铺满到与应用列表等高，卡片下方不留白；展开全部应用时柱状图保持原高，不被拉长。 */
+.ut-grid > .ut-hours > .ut-hour-chart { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(168px, 1fr) auto; }
+.ut-grid > .ut-apps { align-self: stretch; }
+.ut-grid.apps-expanded > .ut-hours { align-self: start; }
+.ut-grid.apps-expanded > .ut-hours > .ut-hour-chart { grid-template-rows: 300px auto; }
+.ut-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; color: var(--ut-mid); font-size: .8em; }
+.ut-legend-item { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.ut-legend-item span:last-child { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ut-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ut-swatch-other { background: var(--ut-other); }
+.ut-hour-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 168px auto; column-gap: 8px; }
+.ut-hour-y { grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; margin: -.5em 0 -.5em; color: var(--ut-muted); font-size: min(.72em, 12px); text-align: right; font-variant-numeric: tabular-nums; }
+.ut-hour-plot { position: relative; grid-row: 1; grid-column: 2; border-bottom: 1px solid var(--ut-line-strong, var(--ut-line)); }
+.ut-gridline { position: absolute; left: 0; right: 0; bottom: calc(var(--level) * 100%); border-top: 1px solid var(--ut-line); }
+.ut-hour-columns { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--ut-columns, 24), minmax(0, 1fr)); gap: 3px; }
+.ut-hour { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 100%; min-width: 0; padding: 0; border: 0; border-radius: 6px 6px 0 0; background: transparent; cursor: pointer; }
+.ut-hour:hover, .ut-hour[aria-pressed="true"] { background: var(--ut-selected); }
+.ut-hour-stack { display: flex; flex-direction: column-reverse; width: min(100%, 22px); height: 100%; transition: opacity .15s ease; }
+.ut-hour-piece { flex: none; width: 100%; border-radius: 1px; box-shadow: 0 -2px 0 var(--ut-surface); }
+.ut-hour-piece:first-child { box-shadow: none; }
+.ut-hour-piece:last-child { border-radius: 4px 4px 1px 1px; }
+.ut-hour-piece.is-other { background: var(--ut-other); }
+.ut-hour-piece.is-dim { background: var(--ut-dim); }
+.ut-hour:hover .ut-hour-piece, .ut-hour[aria-pressed="true"] .ut-hour-piece { box-shadow: 0 -2px 0 var(--ut-selected); }
+.ut-hour:hover .ut-hour-piece:first-child, .ut-hour[aria-pressed="true"] .ut-hour-piece:first-child { box-shadow: none; }
+.ut-hour-columns.has-selection .ut-hour:not([aria-pressed="true"]) .ut-hour-stack { opacity: .35; }
+.ut-hour.is-future { cursor: default; }
+.ut-hour.is-future:hover { background: transparent; }
+.ut-hour-x { grid-column: 2; display: grid; grid-template-columns: repeat(var(--ut-columns, 24), minmax(0, 1fr)); gap: 3px; margin-top: 6px; color: var(--ut-muted); font-size: min(.72em, 12px); text-align: center; font-variant-numeric: tabular-nums; }
+.ut-hour-tick { overflow: visible; white-space: nowrap; }
+.ut-app-list { display: flex; flex-direction: column; gap: 2px; padding: 0; list-style: none; }
+.ut-app { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 100%; min-height: 0; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; text-align: left; white-space: normal; }
+.ut-app:hover:not(:disabled) { background: var(--ut-alt); }
+.ut-app[aria-pressed="true"] { background: var(--ut-selected); }
+.ut-app-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.ut-app-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ut-app-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; }
+.ut-app-value { display: flex; align-items: baseline; gap: 10px; flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ut-app-share { min-width: 2.8em; color: var(--ut-muted); font-size: .86em; text-align: right; }
+.ut-app-track { display: block; height: 6px; margin-left: 34px; border-radius: 3px; background: var(--ut-sunken); overflow: hidden; }
+.ut-app-fill { display: block; height: 100%; border-radius: 3px; background: var(--ut-fill, var(--ut-other)); }
+.ut-apps-more { align-self: flex-start; margin-top: 8px; }
+.ut-badge { position: relative; display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--ut-app, var(--ut-other)); color: #fff; font-size: 11px; font-weight: 700; line-height: 1; overflow: hidden; }
+.ut-badge.has-icon { background: transparent; }
+.ut-badge.has-icon .ut-badge-glyph { visibility: hidden; }
+.ut-app-icon { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- 时段明细 ---------- */
+.ut-detail-head { align-items: center; }
+.ut-detail-nav { display: flex; align-items: center; gap: 4px; }
+.ut-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.ut-search, .ut-select { min-height: 36px; border: 1px solid var(--ut-line); border-radius: 10px; background: var(--ut-surface); color: inherit; font: inherit; }
+.ut-search { flex: 1 1 220px; min-width: 0; padding: 0 12px; }
+.ut-select { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 0 10px; }
+.ut-count { margin-left: auto; white-space: nowrap; }
+.ut-strip { position: relative; height: 26px; border-radius: 8px; background: var(--ut-sunken); overflow: hidden; cursor: crosshair; touch-action: pan-y; }
+.ut-strip-runs { position: absolute; inset: 0; }
+.ut-strip-run { position: absolute; top: 0; bottom: 0; }
+.ut-strip-run[data-kind="other"] { background: var(--ut-other); }
+.ut-strip-run[data-kind="dim"] { background: var(--ut-dim); }
+.ut-strip-run[data-kind="idle"] { background: var(--ut-idle); }
+.ut-strip-run[data-kind="away"] { background: var(--ut-away); }
+.ut-strip-run[data-kind="paused"], .ut-strip-run[data-kind="unknown"] { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--ut-line) 4px 5px); }
+.ut-strip-run[data-kind="future"] { background: var(--ut-surface); opacity: .55; }
+.ut-strip-ticks { position: relative; height: 1.5em; margin: 4px 0 8px; color: var(--ut-muted); font-size: min(.72em, 12px); font-variant-numeric: tabular-nums; }
+.ut-strip-ticks > span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.ut-sessions { padding: 0; list-style: none; }
+.ut-session { display: grid; grid-template-columns: 7.6em minmax(0, 1fr) auto; align-items: start; gap: 2px 14px; padding: 10px 4px; border-top: 1px solid var(--ut-line); }
+.ut-session:first-child { border-top: 0; }
+.ut-session-time { color: var(--ut-mid); font-size: .92em; white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.ut-session-main { min-width: 0; }
+.ut-session-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.ut-session-title strong { font-weight: 600; overflow-wrap: anywhere; }
+.ut-session-windows { display: block; margin-top: 2px; color: var(--ut-muted); font-size: .86em; overflow-wrap: anywhere; }
+.ut-session-duration { padding-top: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ut-flag { padding: 0 7px; border-radius: 999px; background: var(--ut-alt); color: var(--ut-mid); font-size: .76em; }
+.ut-state-dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--ut-away); }
+.ut-state-dot[data-state="idle"] { background: var(--ut-idle); }
+.ut-state-dot:is([data-state="unknown"], [data-state="paused"]) { background: transparent; border: 1.5px dashed var(--ut-muted); }
+.ut-state-dot[data-state="mixed"] { background: var(--ut-other); }
+.ut-session-parts { grid-column: 2 / -1; margin-top: 4px; font-size: .86em; }
+.ut-session-parts summary { width: max-content; color: var(--ut-accent); cursor: pointer; }
+.ut-session-parts ol { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: var(--ut-alt); list-style: none; }
+.ut-session-parts li { display: grid; grid-template-columns: 7.6em minmax(0, 1fr) auto; gap: 10px; overflow-wrap: anywhere; }
+.ut-more { margin-top: 8px; }
+.ut-footnote { color: var(--ut-muted); font-size: .8em; }
+
+/* ---------- 全天时间条（概览卡片底部） ---------- */
+.ut-ribbon { position: relative; height: 38px; border-radius: 8px; background: var(--ut-sunken); overflow: hidden; cursor: pointer; touch-action: pan-y; }
+.ut-ribbon-runs { position: absolute; inset: 0; }
+/* 按格画高低（从底边长起）：用得越多越高；一段的两头圆角。锁屏、熄屏、睡眠不画（只留底色）。 */
+.ut-ribbon-run { position: absolute; top: auto; bottom: 0; height: 100%; border-radius: 2px 2px 0 0; background: var(--ut-run, var(--ut-other)); }
+.ut-ribbon-run.is-first { border-top-left-radius: 4px; }
+.ut-ribbon-run.is-last { border-top-right-radius: 4px; }
+.ut-ribbon-run[data-kind] { height: 100%; border-radius: 0; }
+.ut-ribbon-run[data-kind="idle"] { background: var(--ut-idle); opacity: .75; }
+.ut-ribbon-run:is([data-kind="paused"], [data-kind="unknown"]) { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--ut-line) 4px 5px); }
+.ut-ribbon-run.is-dim { background: var(--ut-dim); }
+.ut-ribbon-future { position: absolute; top: 0; bottom: 0; right: 0; background: var(--ut-surface); opacity: .5; pointer-events: none; }
+.ut-ribbon-pick { position: absolute; inset: 0; pointer-events: none; }
+.ut-ribbon-shade { position: absolute; top: 0; bottom: 0; background: var(--ut-surface); opacity: .62; }
+.ut-ribbon-shade:first-child { left: 0; }
+.ut-ribbon-shade:last-child { right: 0; }
+.ut-ribbon { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ut-ribbon-now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ut-ink); }
+.ut-ribbon-ticks { position: relative; height: 1.5em; margin-top: 4px; color: var(--ut-muted); font-size: min(.75em, 12px); font-variant-numeric: tabular-nums; }
+.ut-ribbon-tick { position: absolute; top: 0; transform: translateX(-50%); }
+.ut-ribbon-tick { white-space: nowrap; }
+:is(.ut-ribbon-tick, .ut-strip-ticks > span).is-start { transform: none; }
+:is(.ut-ribbon-tick, .ut-strip-ticks > span).is-end { transform: translateX(-100%); }
+.ut-ribbon-legend { justify-content: flex-start; margin-top: 4px; }
+
+/* ---------- 时间条缩放与拖动 ---------- */
+.ut-timebar-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 4px; }
+.ut-timebar-foot > .ut-ribbon-legend { margin-top: 0; }
+.ut-zoom-note { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--ut-muted); font-size: min(.8em, 13px); font-variant-numeric: tabular-nums; }
+.ut-zoom-note .ut-link { min-height: 26px; padding: 0 2px; font-size: 1em; }
+.ut-zoom-note.is-zoomed { color: var(--ut-mid); }
+.ut-zoom-hint-coarse { display: none; }
+@media (hover: none) { .ut-zoom-hint-fine { display: none; } .ut-zoom-hint-coarse { display: inline; } }
+.ut-strip-zoom { display: flex; justify-content: flex-end; margin: -4px 0 8px; }
+.ut-strip-zoom:not(.is-zoomed) { display: none; }
+:is(.ut-ribbon, .ut-strip).is-zoomed { cursor: grab; }
+:is(.ut-ribbon, .ut-strip).is-dragging { cursor: grabbing; }
+
+/* ---------- 每 5 分钟点阵：每列一小时，从上到下每 5 分钟 ---------- */
+.chronicle-usage { --ut-dot-a: #2f78b5; --ut-dot-b: #c4486f; --ut-dot-l0: 11%; --ut-dot-l1: 40%; --ut-dot-l2: 62%; --ut-dot-l3: 82%; }
+/* 深色主题：颜色调亮，低档也拉开一些，少量使用不至于沉进底色。 */
+html:is([data-app-theme="ink"], [data-app-theme="dusk"]) .chronicle-usage { --ut-dot-a: #6aaee6; --ut-dot-b: #ec8bab; --ut-dot-l0: 15%; --ut-dot-l1: 50%; --ut-dot-l2: 70%; --ut-dot-l3: 86%; }
+.ut-dots { display: grid; grid-template-columns: max-content minmax(0, 340px) minmax(0, 1fr); grid-template-areas: "head head head" "grid side ." "axis side ."; column-gap: 28px; }
+/* 标题行、收起与展开的写法与其余卡片共用（见文件末尾“可收起的卡片”）。 */
+.ut-dots > .ut-card-head { grid-area: head; }
+.ut-dots-side { grid-area: side; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ut-dots-share { display: flex; flex-direction: column; gap: 2px; }
+.ut-dots-share-value { font-size: 2.2em; font-weight: 650; line-height: 1.05; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.ut-dots-share-label { color: var(--ut-muted); font-size: .82em; }
+.ut-dots-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ut-dots-info-time { font-weight: 650; font-variant-numeric: tabular-nums; }
+.ut-dots-info-text { color: var(--ut-mid); font-size: .92em; }
+.ut-dots-apps { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.ut-dots-app { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; min-width: 0; font-size: .9em; }
+.ut-dots-app-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ut-dots-app-time { color: var(--ut-muted); font-variant-numeric: tabular-nums; }
+/* 圆点紧挨着排：每格最大 16px、间隔 2px（窄屏 1.5px），窄屏时一起缩小，不铺满整行。 */
+/* 圆点之间的缝隙用 --ut-dot-gap：电脑 1.5px，手机窄屏 1px（用户 2026-12-03：“圆圈之间的缝隙再紧密一些、四周的边缘空白再少一些”）。 */
+.ut-dot-grid { grid-area: grid; justify-self: start; display: grid; grid-template-columns: repeat(var(--ut-columns, 24), minmax(0, 16px)); grid-template-rows: repeat(12, auto); gap: var(--ut-dot-gap, 1.5px); padding: 0; border-radius: 6px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ut-dot-axis { grid-area: axis; justify-self: start; display: grid; grid-template-columns: repeat(var(--ut-columns, 24), minmax(0, 16px)); column-gap: var(--ut-dot-gap, 1.5px); margin-top: 5px; color: var(--ut-muted); font-size: min(.75em, 12px); font-variant-numeric: tabular-nums; }
+.ut-dot-tick { grid-row: 1; justify-self: center; white-space: nowrap; }
+.ut-dot-scale { display: inline-flex; align-items: center; gap: 4px; color: var(--ut-muted); font-size: .8em; }
+.ut-dot-scale .ut-dot { width: 10px; }
+.ut-dot-scale-label { margin: 0 2px; }
+.ut-dot { --ut-dot-hue: var(--ut-dot-a); display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--ut-dot-hue) var(--ut-dot-l0), var(--ut-surface)); transition: box-shadow .12s ease, opacity .12s ease; }
+.ut-dot[data-band="b"] { --ut-dot-hue: var(--ut-dot-b); }
+.ut-dot[data-level="1"] { background: color-mix(in srgb, var(--ut-dot-hue) var(--ut-dot-l1), var(--ut-surface)); }
+.ut-dot[data-level="2"] { background: color-mix(in srgb, var(--ut-dot-hue) var(--ut-dot-l2), var(--ut-surface)); }
+.ut-dot[data-level="3"] { background: color-mix(in srgb, var(--ut-dot-hue) var(--ut-dot-l3), var(--ut-surface)); }
+.ut-dot[data-level="4"] { background: var(--ut-dot-hue); }
+/* 空心圈用主题线条色画边框：旧版 WebView（如 Chrome 113）把带 color-mix 的内阴影画成深色粗圈。 */
+.ut-dot[data-kind="future"] { background: transparent; border: 1px solid var(--ut-line); opacity: .7; }
+.ut-dot[data-kind="unknown"] { background: transparent; border: 1.5px solid var(--ut-line); }
+.ut-dot:is(.is-now, .is-hover, .is-selected) { position: relative; z-index: 1; }
+.ut-dot.is-now { box-shadow: 0 0 0 1.5px var(--ut-surface), 0 0 0 2.5px var(--ut-muted); }
+.ut-dot.is-hover { box-shadow: 0 0 0 1.5px var(--ut-surface), 0 0 0 3px var(--ut-muted); }
+.ut-dot.is-selected { box-shadow: 0 0 0 1.5px var(--ut-surface), 0 0 0 3px var(--ut-ink); }
+.ut-dot-grid { position: relative; z-index: 0; }
+/* 选中那一小时：整列垫一道看得清的底色（深浅主题都按文字色调淡）。 */
+.ut-dot-column { grid-row: 1 / -1; justify-self: stretch; align-self: stretch; margin: -3px calc(var(--ut-dot-gap, 1.5px) / -2); border-radius: 999px; background: rgba(0, 0, 0, .1); background: color-mix(in srgb, var(--ut-ink) 15%, transparent); z-index: -1; pointer-events: none; }
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .ut-dot { background: var(--ut-dot-hue); opacity: .14; }
+  .ut-dot[data-level="1"] { opacity: .42; }
+  .ut-dot[data-level="2"] { opacity: .64; }
+  .ut-dot[data-level="3"] { opacity: .84; }
+  .ut-dot[data-level="4"] { opacity: 1; }
+  .ut-dot[data-kind] { background: transparent; opacity: 1; }
+  .ut-dot[data-kind="future"] { opacity: .7; }
+}
+.ut-swatch[data-kind="activity"] { background: linear-gradient(90deg, #3579b8 0 34%, #258477 34% 67%, #b36726 67%); }
+.ut-swatch[data-kind="idle"] { background: var(--ut-idle); }
+.ut-swatch[data-kind="away"] { background: var(--ut-sunken); box-shadow: inset 0 0 0 1px var(--ut-line); }
+.ut-swatch[data-kind="sleep"] { background: var(--ut-sleep); }
+.ut-swatch[data-kind="unknown"] { background: repeating-linear-gradient(135deg, var(--ut-sunken) 0 2px, var(--ut-line) 2px 3px); }
+
+.ut-ribbon-wrap { grid-column: 1 / -1; min-width: 0; margin-top: 4px; }
+.ut-ribbon-scope { position: absolute; top: 0; bottom: 0; box-shadow: inset 0 0 0 2px var(--ut-ink); border-radius: 3px; pointer-events: none; }
+.ut-ribbon-wrap[hidden] { display: none !important; }
+
+/* ---------- 时间轴 / 明细 切换 ---------- */
+.ut-mode { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--ut-alt); }
+.ut-mode-button { min-height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ut-mid); font-size: .92em; }
+.ut-mode-button:hover:not(:disabled) { background: transparent; color: var(--ut-ink); }
+.ut-mode-button[aria-pressed="true"] { background: var(--ut-surface); color: var(--ut-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(40, 36, 28, .12); }
+.ut-detail-head { justify-content: flex-start; }
+/* 明细标题行：小箭头 + 标题在左（点一下收起），“‹ ›”紧跟在标题后面，“全天”在右，一行放下；“时间轴 / 明细”在筛选行最右。 */
+.ut-detail-head { flex-wrap: nowrap; gap: 8px; }
+.ut-detail.is-open > .ut-detail-head > .ut-fold-title { flex: 0 1 auto; }
+.ut-detail-nav { flex: none; gap: 2px; }
+.ut-detail-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ut-detail-head > .ut-chip { flex: none; margin-left: auto; }
+.ut-filters .ut-count { margin-left: 0; }
+.ut-filters .ut-mode { flex: none; margin-left: auto; }
+.ut-detail .ut-strip[hidden], .ut-detail .ut-strip-ticks[hidden] { display: none !important; }
+
+/* ---------- 时间轴段落 ---------- */
+.ut-entries { display: flex; flex-direction: column; padding: 0; list-style: none; }
+.ut-period { margin: 14px 0 6px 66px; color: var(--ut-muted); font-size: .8em; font-weight: 650; letter-spacing: .1em; list-style: none; }
+.ut-period:first-child { margin-top: 0; }
+.ut-entry { display: grid; grid-template-columns: 50px 12px minmax(0, 1fr); column-gap: 10px; min-height: var(--ut-entry-h, 44px); padding-right: 6px; border-radius: 12px; list-style: none; }
+.ut-entry-time { display: flex; flex-direction: column; align-items: flex-end; padding-top: 1px; line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ut-entry-time strong { font-size: .95em; font-weight: 650; }
+.ut-entry-time span { color: var(--ut-muted); font-size: .78em; }
+.ut-entry-rail { justify-self: center; width: 4px; margin: 4px 0 8px; border-radius: 2px; background: var(--ut-entry, var(--ut-other)); }
+.ut-entry-body { min-width: 0; padding-bottom: 14px; }
+.ut-entry-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ut-entry-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ut-entry-duration { flex: none; color: var(--ut-mid); font-size: .86em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ut-entry-app { margin-top: 3px; color: var(--ut-mid); font-size: .86em; overflow-wrap: anywhere; }
+.ut-entry-windows { display: -webkit-box; margin-top: 2px; color: var(--ut-muted); font-size: .84em; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.ut-entry-parts { margin-top: 6px; font-size: .84em; }
+.ut-entry-parts summary { width: max-content; max-width: 100%; color: var(--ut-accent); cursor: pointer; }
+.ut-entry-parts ol { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: var(--ut-alt); list-style: none; }
+.ut-entry-parts li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; }
+.ut-entry-parts li > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ut-entry-part-time, .ut-entry-part-duration { color: var(--ut-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 空闲、离开、睡眠：细虚线和灰字，不抢使用段的视线。 */
+.ut-gap { min-height: 36px; }
+.ut-gap .ut-entry-time strong { color: var(--ut-muted); font-size: .86em; font-weight: 500; }
+.ut-gap .ut-entry-rail { width: 0; border-left: 2px dashed var(--ut-away-strong); border-radius: 0; background: none; }
+.ut-gap[data-kind="sleep"] .ut-entry-rail { border-left: 3px dotted var(--ut-sleep); }
+.ut-gap[data-kind="idle"] .ut-entry-rail { border-left-color: var(--ut-idle); }
+.ut-gap .ut-entry-body { padding-bottom: 10px; }
+.ut-gap-label { flex: 1 1 auto; min-width: 0; color: var(--ut-mid); font-size: .9em; }
+.ut-gap .ut-entry-duration { color: var(--ut-muted); }
+.ut-gap-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ut-gap-detail { margin-left: 8px; color: var(--ut-muted); font-size: .92em; }
+.ut-entry.is-flash { background: var(--ut-selected); }
+
+
+/* ---------- 悬停提示（挂在 body 上） ---------- */
+.ut-tooltip {
+  position: fixed; z-index: 10000; display: flex; flex-direction: column; gap: 1px;
+  max-width: min(320px, calc(100vw - 16px)); padding: 8px 11px; border-radius: 10px;
+  background: var(--theme-ink, #302f2b); color: var(--theme-surface, #fffdf8);
+  font-size: 12.5px; line-height: 1.5; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.ut-tooltip[hidden] { display: none; }
+.ut-tooltip strong { font-weight: 650; }
+
+/* ---------- 窄容器（手机外屏、窄窗口） ---------- */
+@container (max-width: 720px) {
+  .ut-grid { grid-template-columns: minmax(0, 1fr); }
+  .ut-summary { grid-template-columns: minmax(0, 1fr); }
+  /* 窄屏：占比与所选那 5 分钟放在点阵下方——点不同圆点时下面的文字变长变短，点阵本身不跟着上下移动。 */
+  .ut-dots { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "grid" "axis" "side"; }
+  .ut-dots-side { flex-direction: row; align-items: flex-start; gap: 16px; margin-top: 12px; }
+  .ut-dots-share { flex: none; min-width: 4.4em; }
+  .ut-dots-info { flex: 1 1 auto; }
+  /* 窄屏：这一周的柱子在总时长下面占满一行，7 格平分两个箭头之间的宽度。 */
+  .ut-summary > .ut-week { grid-column: auto; grid-row: auto; }
+  .ut-summary { gap: 8px; }
+  /* 整条最多 380px：手机外屏本来就不到这么宽；电脑窗口拉窄时不把 7 根柱子拉满整行（柱子之间不留大空）。 */
+  .ut-week { --ut-week-bar: 56px; max-width: 380px; }
+  .ut-week-days { flex: 1 1 auto; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .ut-week-bar { width: 72%; max-width: 32px; }
+}
+@container (max-width: 520px) {
+  .chronicle-usage { gap: 10px; }
+  .ut-card { padding: 14px; border-radius: 14px; }
+  /* 第一行固定是“日期栏 + 刷新”：放不下时省略日期文字，刷新按钮不再被“回到今天”挤到单独一行；设备在第二行。 */
+  .ut-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .ut-datebar { grid-column: 1; grid-row: 1; min-width: 0; }
+  .ut-refresh { grid-column: 2; grid-row: 1; }
+  /* 窄屏上“返回刚才的日期”用短写法（↩ 11/6；读屏文字里有完整日期）。 */
+  .ut-return { padding-inline: 8px; }
+  .ut-return .return-jump-text { display: none; }
+  .ut-return .return-jump-short { display: inline; }
+  .ut-date-main { font-size: 1.15em; }
+  .ut-today { margin-left: auto; padding-inline: 8px; }
+  .ut-devices { grid-column: 1 / -1; grid-row: 2; }
+  .ut-device { flex: 1 1 0; min-height: 36px; padding: 0 8px; }
+  .ut-refresh { margin-left: 0; }
+  .ut-hero-value { font-size: 2.2em; }
+  .ut-hour-chart, .ut-grid > .ut-hours > .ut-hour-chart { grid-template-rows: 140px auto; }
+  .ut-hour-columns, .ut-hour-x { gap: 2px; }
+  .ut-legend { justify-content: flex-start; }
+  .ut-session { grid-template-columns: minmax(0, 1fr) auto; }
+  .ut-session-time { grid-column: 1 / -1; padding-top: 0; font-size: .86em; }
+  .ut-session-parts li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ut-session-parts li .ut-session-time { grid-column: 1 / -1; }
+  .ut-count { margin-left: 0; }
+  .ut-entry { grid-template-columns: 42px 10px minmax(0, 1fr); column-gap: 8px; padding-right: 2px; }
+  .ut-period { margin-left: 52px; }
+  .ut-entry-parts li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ut-entry-parts li > .ut-entry-part-time { grid-column: 1 / -1; }
+  .ut-ribbon { height: 34px; }
+  .ut-dots-share-value { font-size: 1.9em; }
+  /* 手机窄屏：缝隙 1px；圆点区向卡片两边各伸出 7px（标题仍和别的卡片对齐），圆点因此更大、四周留白更少；标题行和圆点之间也收紧。 */
+  .ut-dots { --ut-dot-gap: 1px; }
+  .ut-dots > :is(.ut-dot-grid, .ut-dot-axis) { justify-self: stretch; margin-inline: -7px; }
+  .ut-dots.is-open > .ut-card-head { margin-bottom: 8px; }
+  .ut-dots.is-open { padding-bottom: 12px; }
+  .ut-dots .ut-dots-side { margin-top: 10px; }
+  :is(.ut-button, .ut-search, .ut-select) { min-height: 40px; }
+  .ut-icon-button { width: 40px; }
+}
+/* 不支持容器查询的旧 WebView 退回视口宽度。 */
+@supports not (container-type: inline-size) {
+  @media (max-width: 720px) {
+    .ut-grid, .ut-summary { grid-template-columns: minmax(0, 1fr); }
+    .ut-summary > .ut-week { grid-column: auto; grid-row: auto; max-width: 380px; }
+    .ut-week-days { flex: 1 1 auto; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+    .ut-week-bar { width: 72%; max-width: 32px; }
+    .ut-dots { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "grid" "axis" "side"; }
+    .ut-dots-side { flex-direction: row; gap: 16px; margin-top: 12px; }
+  }
+}
+
+/* ---------- 可收起的卡片：概览、使用热力图、每小时、应用、时段明细五张共用 ---------- */
+/* 标题行是一个按钮（小箭头 + 标题 + 收起时的一句摘要），铺满这一行；收起时只剩这一行，整张卡片都能点（指上去整张卡片变浅色）。 */
+.ut-fold-title { display: flex; margin: 0; font-size: 1em; font-weight: 650; flex: 1 1 auto; min-width: 0; }
+.ut-fold-toggle { display: flex; align-items: baseline; gap: 8px; flex: 1 1 auto; min-width: 0; margin: -5px 0 -5px -6px; padding: 5px 6px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: inherit; text-align: left; cursor: pointer; }
+.ut-fold > .ut-card-head { cursor: pointer; }
+.ut-fold:not(.is-open) { cursor: pointer; }
+.ut-fold:not(.is-open) > .ut-card-head { margin-bottom: 0; }
+.ut-fold:not(.is-open) > :not(.ut-card-head), .ut-fold:not(.is-open) > .ut-card-head > :not(.ut-fold-title) { display: none !important; }
+@media (hover: hover) { .ut-fold:not(.is-open):hover { box-shadow: inset 0 0 0 100vmax var(--ut-alt); } }
+.ut-fold-chevron { flex: none; display: inline-block; width: .8em; color: var(--ut-muted); font-weight: 600; transition: transform .15s ease; }
+.ut-fold.is-open .ut-fold-chevron { transform: rotate(90deg); }
+/* 摘要放不下时换到标题下一行，与标题左对齐，不截断。 */
+.ut-fold-label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; min-width: 0; }
+.ut-fold-name { white-space: nowrap; }
+.ut-fold-summary { color: var(--ut-muted); font-size: .86em; font-weight: 400; font-variant-numeric: tabular-nums; }
+/* 展开时内容轻轻淡入（只在点开的那一下，自动刷新不重播；只改透明度，位置和尺寸立即到位）。小箭头旋转见上。 */
+@keyframes ut-fold-in { from { opacity: 0; } }
+.ut-fold.is-unfolding > :not(.ut-card-head), .ut-fold.is-unfolding > .ut-card-head > :not(.ut-fold-title) { animation: ut-fold-in .2s ease; }
+.ut-grid > .ut-fold:not(.is-open) { align-self: start; }
+
+/* ---------- 时间条下的说明；手机放大镜 ---------- */
+.ut-ribbon-wrap { position: relative; }
+.ut-inspect { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--ut-line); border-radius: 12px; background: var(--ut-alt); }
+.ut-inspect-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ut-inspect-time { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ut-inspect-total { min-width: 0; color: var(--ut-mid); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ut-inspect .ut-inspect-close { flex: none; width: 32px; min-height: 32px; margin: -6px -6px -6px auto; border-color: transparent; background: transparent; color: var(--ut-mid); }
+.ut-inspect-apps { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ut-inspect-app { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.ut-inspect-app .ut-badge { width: 20px; height: 20px; border-radius: 6px; font-size: 10px; }
+.ut-inspect-name { min-width: 0; max-width: 11em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ut-inspect-ms, .ut-inspect-more { color: var(--ut-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ut-inspect .ut-inspect-go { min-height: 28px; margin-top: 4px; padding: 0; }
+.ut-loupe { position: absolute; z-index: 6; bottom: calc(100% + 10px); left: 0; width: min(300px, 88%); padding: 8px 10px 6px; border: 1px solid var(--ut-line); border-radius: 12px; background: var(--ut-surface); box-shadow: 0 10px 28px rgba(30, 26, 20, .2); pointer-events: none; }
+.ut-loupe-label { overflow: hidden; font-weight: 650; font-size: .92em; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.ut-loupe-track { position: relative; height: 24px; margin-top: 6px; border-radius: 6px; background: var(--ut-sunken); overflow: hidden; }
+.ut-loupe-runs { position: absolute; inset: 0; }
+.ut-loupe-run { position: absolute; top: 0; bottom: 0; }
+.ut-loupe-run[data-kind="idle"] { background: var(--ut-idle); }
+.ut-loupe-run[data-kind="unknown"] { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--ut-line) 4px 5px); }
+.ut-loupe-cursor { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ut-ink); }
+.ut-loupe-edges { display: flex; justify-content: space-between; margin-top: 3px; color: var(--ut-muted); font-size: .75em; font-variant-numeric: tabular-nums; }
+.ut-ribbon.is-scrubbing { cursor: grabbing; }
+
+/* 原始记录 / 切换记录：点一行显示完整标题；记录很多时列表末尾有“再显示 / 全部显示”。 */
+:is(.ut-entry-parts, .ut-session-parts) li { cursor: default; }
+:is(.ut-entry-parts, .ut-session-parts) li.is-full > span:nth-child(2) { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+:is(.ut-entry-parts, .ut-session-parts) li.ut-parts-more { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding-top: 4px; }
+:is(.ut-entry-parts, .ut-session-parts) li.ut-parts-more .ut-link { min-height: 28px; font-size: 1em; }
+
+/* 系统“减弱动态效果”规则不能让字号调整产生过渡：设置后立即生效。 */
+@media (prefers-reduced-motion: reduce) { .chronicle-usage, .chronicle-usage * { animation: none !important; transition: none !important; } }

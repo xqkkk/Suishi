@@ -1,0 +1,119 @@
+{
+  "name": "calendar-desktop",
+  "version": "0.1.0",
+  "description": "岁时（Suishi）：日历、日记、待办、备忘录与设备使用时间放在一处的个人记录应用 / a local-first personal life log",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "python3 tools/release.py",
+    "build-win": "python3 tools/build-windows.py",
+    "build-portable": "python3 tools/build-windows.py",
+    "test": "node shared/sync-model.test.js && node shared/sync-race.test.js",
+    "test:cloud": "node shared/sync-engine.test.js",
+    "test:e2e": "node test-e2e-sync.js",
+    "build-mac": "python3 tools/build-mac.py",
+    "test:mac": "node tools/mac-runtime.test.js",
+    "test:sync": "node tools/sync-bridge.test.js && node tools/three-device-sync.test.js",
+    "test:archive": "node tools/desktop-archive.test.js && node tools/mobile-archive.test.js",
+    "test:opacity": "node tools/window-opacity.test.js",
+    "test:workspace": "node --test tools/task-workspace.test.js tools/chronicle-workspace.test.js tools/mobile-chronicle.test.js",
+    "release": "python3 tools/release.py",
+    "verify-release": "python3 tools/verify-release.py"
+  },
+  "keywords": [
+    "calendar",
+    "journal",
+    "diary",
+    "notes",
+    "todo",
+    "time-tracking",
+    "webdav",
+    "local-first",
+    "electron",
+    "capacitor"
+  ],
+  "author": "xqkkk",
+  "license": "MIT",
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "electron": "44.4.5",
+    "electron-builder": "^24.9.1",
+    "electron-packager": "^17.1.2",
+    "ws": "^8.18.0"
+  },
+  "build": {
+    "appId": "com.calendar.desktop",
+    "productName": "Suishi",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/branding/chronicle.ico",
+      "sign": null,
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "岁时 Suishi"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*",
+      "!dist/**/*",
+      "!*.md",
+      "!resources/**/*",
+      "!locales/**/*",
+      "!_merge_backup/**/*",
+      "!_pending_update/**/*",
+      "!_applying_update/**/*",
+      "!chrome_200_percent.pak",
+      "!v8_context_snapshot.bin",
+      "!vk_swiftshader_icd.json",
+      "!chrome_100_percent.pak",
+      "!LICENSE",
+      "!icudtl.dat",
+      "!d3dcompiler_47.dll",
+      "!vk_swiftshader.dll",
+      "!ffmpeg.dll",
+      "!snapshot_blob.bin",
+      "!libEGL.dll",
+      "!version",
+      "!我的日历.exe",
+      "!LICENSES.chromium.html",
+      "!resources.pak",
+      "!debug.log",
+      "!vulkan-1.dll",
+      "!libGLESv2.dll",
+      "!*.app/**/*",
+      "!.mac-build/**/*",
+      "!mac-settings.json",
+      "!*.command",
+      "!Windows同步更新.zip",
+      "!window-settings.json",
+      "!window-settings.json.tmp-*",
+      "!memos-v1/**/*",
+      "!sync-traffic-v1/**/*",
+      "!sync-request-v1/**/*",
+      "!pending-diary-tag-merges.json",
+      "!pending-daily-routine-consolidation.json",
+      "!daily-routine-consolidation-plan.private.json"
+    ]
+  }
+}

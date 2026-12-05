@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 应用名（启动器与系统设置里显示）：默认中文“岁时”，英文系统用 values-en 的 Suishi。包名与数据不随改名变化。 -->
+    <string name="app_name">岁时</string>
+    <string name="title_activity_main">岁时</string>
+    <string name="package_name" translatable="false">com.mycalendar.sync</string>
+    <string name="custom_url_scheme" translatable="false">com.mycalendar.sync</string>
+
+    <!-- 选择小组件时显示的名称与说明，跟随系统语言；英文在 values-en。 -->
+    <string name="widget_calendar_label">岁时 · 月历</string>
+    <string name="widget_calendar_desc">在桌面直接查看当月日历与标记</string>
+    <string name="widget_todo_label">岁时 · 待办</string>
+    <string name="widget_todo_desc">在桌面查看待办，点一下即可标记完成</string>
+
+    <!-- 小组件布局里的默认文字：选择小组件时的预览跟随系统语言；放到桌面后由代码按应用里选的界面语言改写。 -->
+    <string name="widget_calendar_title">日历</string>
+    <string name="widget_weekday_sun">日</string>
+    <string name="widget_weekday_mon">一</string>
+    <string name="widget_weekday_tue">二</string>
+    <string name="widget_weekday_wed">三</string>
+    <string name="widget_weekday_thu">四</string>
+    <string name="widget_weekday_fri">五</string>
+    <string name="widget_weekday_sat">六</string>
+    <string name="widget_todo_title">待办</string>
+    <string name="widget_todo_empty">暂无待办</string>
+</resources>

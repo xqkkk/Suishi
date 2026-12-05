@@ -1,0 +1,26 @@
+/* 正文工具条（日记、备忘录的编辑页共用；见 shared/writing-tools.js）。颜色跟随主题。 */
+.writing-tools { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 0 auto; }
+.writing-tools[hidden] { display: none !important; }
+.writing-tools .writing-tool {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: auto; min-width: 0; min-height: 34px; margin: 0; padding: 0 12px;
+  border: 1px solid var(--line, #ddd6ca); border-radius: 9px; background: var(--surface, #fffefa); color: var(--ink-mid, var(--ink, #3a3833));
+  font: inherit; font-size: 13px; font-weight: 500; line-height: 1.2; letter-spacing: 0; white-space: nowrap; cursor: pointer; box-shadow: none; transform: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.writing-tools .writing-tool:disabled { opacity: .45; cursor: default; }
+.writing-tools .writing-tool:focus-visible { outline: 2px solid var(--accent, #7a6144); outline-offset: 2px; }
+.writing-tools .writing-tool:active:not(:disabled) { background: var(--accent-soft, #f1ebe1); }
+@media (hover: hover) {
+  .writing-tools .writing-tool:hover:not(:disabled) { background: var(--accent-soft, #f1ebe1); border-color: var(--accent-line, var(--line, #ddd6ca)); color: var(--accent-strong, var(--ink, #3a3833)); }
+}
+@media (prefers-reduced-motion: no-preference) { .writing-tools .writing-tool { transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; } }
+
+/* 电脑：左边键盘提示，右边按钮。 */
+.writing-tools.is-desktop { justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+.writing-tools-hint { min-width: 0; font-size: 11px; line-height: 1.5; color: var(--ink-soft, #7a766d); }
+.writing-tools-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+
+/* 触屏：贴在正文下方（键盘上方）；按钮不压缩、文字不折行，放不下时整体换到第二行。只在编辑正文时出现（JS 加 is-active）。 */
+.writing-tools.is-touch { position: sticky; bottom: 0; z-index: 3; flex-wrap: wrap; gap: 6px; margin: 0; padding: 6px 0 8px; background: var(--surface, #fffdf8); }
+.writing-tools.is-touch .writing-tool { min-height: 36px; padding: 0 11px; }
+.writing-tools.is-touch:not(.is-active) { display: none; }

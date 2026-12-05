@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "files": {
+    "/dav/CalendarSync/usage-v1/parts/mac-test/2026-10-04/6e7ef292c608168d8b74064e9dc31098815c983b2a7924ae2a28e912631bf177.json": "{\"version\":1,\"deviceId\":\"mac-test\",\"deviceName\":\"mac-test\",\"date\":\"2026-10-04\",\"timeZone\":\"UTC\",\"segments\":[{\"id\":\"fixture-active\",\"deviceId\":\"mac-test\",\"start\":1791079200000,\"end\":1791079260000,\"state\":\"active\",\"timeZone\":\"UTC\",\"appName\":\"Editor\",\"bundleId\":\"test.editor\"},{\"id\":\"fixture-locked\",\"deviceId\":\"mac-test\",\"start\":1791079260000,\"end\":1791079500000,\"state\":\"locked\",\"timeZone\":\"UTC\",\"appName\":\"Editor\",\"bundleId\":\"test.editor\",\"locked\":true,\"displayState\":\"off\"}]}",
+    "/dav/CalendarSync/usage-v1/days/day-mac-test-2026-10-04.json": "{\"version\":2,\"deviceId\":\"mac-test\",\"deviceName\":\"mac-test\",\"date\":\"2026-10-04\",\"timeZone\":\"UTC\",\"kind\":\"chronicle-usage-index\",\"count\":2,\"parts\":[\"6e7ef292c608168d8b74064e9dc31098815c983b2a7924ae2a28e912631bf177\"]}",
+    "/dav/CalendarSync/usage-v1/manifest-mac-test.json": "{\"version\":2,\"deviceId\":\"mac-test\",\"deviceName\":\"Test Mac\",\"days\":{\"2026-10-04\":{\"format\":2,\"hash\":\"38ca2a088909b999f9ed23340e80d922a069f91b418296a8b3027e67a0045003\",\"count\":2,\"updatedAt\":1793962409325,\"timeZone\":\"UTC\"}},\"timeZone\":\"UTC\",\"platform\":\"darwin\"}"
+  }
+}

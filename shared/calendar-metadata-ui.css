@@ -1,0 +1,42 @@
+.calendar-metadata{margin:16px 0 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}
+.calendar-meta-summary{padding:12px 14px;font-size:13px;font-weight:600;line-height:1.5;cursor:pointer;color:var(--ink-mid)}
+.calendar-meta-body{padding:2px 14px 14px}.calendar-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calendar-meta-field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;color:var(--ink-soft)}
+.calendar-meta-field input{box-sizing:border-box;min-width:0;width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:13px;background:var(--surface);color:var(--ink)}
+.calendar-meta-value{display:flex;align-items:center;min-height:38px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}.calendar-meta-wide{grid-column:1/-1}
+.calendar-meta-coordinates{margin-top:14px}
+/* 展开“更多信息”时，状态只在菜单里显示一次。 */
+.calendar-meta-note:has(+ .calendar-metadata[open]){display:none}
+.calendar-meta-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.calendar-meta-button{min-height:36px;padding:7px 11px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--accent-strong);font:inherit;font-size:12px;cursor:pointer}.calendar-meta-note{overflow-wrap:anywhere}
+.calendar-meta-button:hover{background:var(--accent-soft)}.calendar-meta-button:disabled{opacity:.6;cursor:default}.calendar-meta-note{font-size:12px;line-height:1.7;color:var(--ink-soft);margin:10px 0 0}.calendar-meta-note:empty{display:none}
+.calendar-meta-consent{padding:12px;margin-top:12px;border:1px solid var(--accent-line);border-radius:8px;background:var(--accent-soft);color:var(--ink);font-size:12px;line-height:1.6}.calendar-meta-consent p{margin:0 0 9px}.calendar-meta-consent button+button{margin-left:8px}
+.calendar-meta-records{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}.calendar-meta-records h4{font-size:13px;margin:0 0 10px}.calendar-meta-record{margin-top:8px;border:1px solid var(--line);border-radius:7px;background:var(--surface-alt)}
+.calendar-meta-record>summary{padding:10px 12px;font-size:12px;line-height:1.6;cursor:pointer;overflow-wrap:anywhere}.calendar-meta-record-fields{display:grid;grid-template-columns:74px minmax(0,1fr);gap:7px 10px;padding:0 12px 12px;margin:0;font-size:12px;line-height:1.65}.calendar-meta-record-fields dt{color:var(--ink-soft)}.calendar-meta-record-fields dd{margin:0;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.calendar-meta-record-note{padding:0 12px 12px;margin:0;font-size:12px;line-height:1.65;color:var(--ink-soft)}
+.calendar-metadata [hidden]{display:none!important}.calendar-metadata :is(button,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calendar-meta-media{margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}
+.calendar-meta-media h4{margin:0 0 10px;font-size:13px;font-weight:600}
+.calendar-meta-media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,160px));gap:10px}
+.calendar-meta-media-grid>p{margin:0!important;min-width:0}.calendar-meta-media-grid .chronicle-inline-asset{margin:0!important}
+.calendar-meta-media-grid .chronicle-inline-asset img{display:block;width:100%;height:112px;object-fit:cover;border-radius:7px;cursor:zoom-in}
+.calendar-meta-media-grid .chronicle-inline-asset img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.calendar-meta-media-grid .chronicle-image-caption{font-size:12px;overflow-wrap:anywhere}
+body.journal-locked .calendar-meta-media,html.journal-locked .calendar-meta-media{display:none!important}
+@media(max-width:480px){.calendar-meta-body{padding:2px 12px 12px}.calendar-meta-field input{min-height:44px}.calendar-meta-button{min-height:40px}.calendar-meta-grid{gap:10px}.calendar-meta-record-fields{grid-template-columns:64px minmax(0,1fr)}}
+/* 收紧间距：标题、各行、各项之间更紧凑，不显得空旷。 */
+.calendar-metadata{margin:8px 0 6px}
+.calendar-meta-summary{padding:9px 12px}
+.calendar-meta-body{padding:0 12px 10px}
+.calendar-meta-grid{gap:8px 12px}
+.calendar-meta-field{gap:4px;margin:0}
+.calendar-metadata .calendar-meta-field input{min-height:34px;padding:6px 9px;margin:0}
+.calendar-meta-value{min-height:34px}
+.calendar-meta-coordinates{margin-top:8px}
+.calendar-meta-grid>.calendar-meta-note{margin:0;line-height:1.55}
+.calendar-metadata .calendar-meta-note{margin-top:6px}
+
+/* 日历编辑页里的“当天备忘录” */
+.calendar-day-memos{margin-top:12px}
+.calendar-day-memos[hidden]{display:none!important}
+.calendar-memo-preview{margin:4px 0 0;color:var(--ink-soft);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.calendar-memo-entry .calendar-memo-preview{display:block;margin:2px 0 0;font-size:12px}

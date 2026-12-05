@@ -1,0 +1,31 @@
+'use strict';
+// Loopback HTTP + synthetic archives only. No configuration or user files read.
+const {test}=require('node:test'),assert=require('node:assert/strict'),http=require('node:http');
+const W=require('../shared/webdav-client'),M=require('../shared/sync-model'),E=require('../shared/sync-engine');
+const clone=value=>JSON.parse(JSON.stringify(value));
+async function server(t,handle){const sockets=new Set(),srv=http.createServer(handle);srv.on('connection',socket=>{sockets.add(socket);socket.on('close',()=>sockets.delete(socket));});await new Promise(r=>srv.listen(0,'127.0.0.1',r));t.after(async()=>{for(const socket of sockets)socket.destroy();await new Promise(r=>srv.close(r));});return'http://127.0.0.1:'+srv.address().port;}
+function client(url){return W.create({baseUrl:url,folder:'synthetic',username:'synthetic',password:'not-a-real-credential',transport:W.createNodeTransport(require)});}
+async function bounded(task){let timer;try{return await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Synthetic transport failed to settle')),1000);})]);}finally{clearTimeout(timer);}}
+function truncated(res){res.writeHead(201,{'Content-Length':64});res.write('private-server-fragment');setTimeout(()=>res.destroy(),5);}
+test('response disconnect after headers rejects promptly, without echoing partial server data',async t=>{
+ const url=await server(t,(req,res)=>{req.resume();req.on('end',()=>truncated(res));});
+ await assert.rejects(bounded(client(url).put('device-local.json','{"synthetic":true}')),error=>/响应中断/.test(error.message)&&!error.message.includes('private-server-fragment'));
+});
+test('normal 23MB UTF-8 upload remains byte-exact, successful and repeatable after an interrupted response',async t=>{
+ const content=JSON.stringify({syntheticOnly:true,body:'合成数据 😀 '.repeat(1300000)});let fail=true,received=0,bytes=0,length;
+ const url=await server(t,(req,res)=>{const chunks=[];req.on('data',c=>chunks.push(c));req.on('end',()=>{const body=Buffer.concat(chunks);received++;bytes=body.length;length=Number(req.headers['content-length']);assert.equal(body.toString('utf8'),content);if(fail){fail=false;truncated(res);}else{res.writeHead(201,{ETag:'"synthetic-etag"'});res.end();}});});
+ const c=client(url);await assert.rejects(bounded(c.put('device-local.json',content)),/响应中断/);const result=await bounded(c.put('device-local.json',content));assert.equal(result.etag,'synthetic-etag');assert.equal(received,2);assert.equal(bytes,Buffer.byteLength(content));assert.equal(length,bytes);
+});
+test('engine releases failed upload flight; retry preserves an edit made during the interrupted PUT',async t=>{
+ const state={doc:M.docFromLegacy({a:{name:'Synthetic',data:{},todos:[],todoData:{}}},[],100),revision:0},files=new Map();M.saveDiaryEntry(state.doc,{id:'note',date:'2026-10-9',content:'Synthetic first'});state.legacy=M.docToLegacy(state.doc);
+ let engine,puts=0;
+ const url=await server(t,(req,res)=>{if(req.method==='PROPFIND'){res.writeHead(207,{'Content-Type':'application/xml'});res.end('<d:multistatus xmlns:d="DAV:">'+[...files].map(([name,file])=>'<d:response><d:href>/synthetic/'+name+'</d:href><d:getetag>"'+file.etag+'"</d:getetag></d:response>').join('')+'</d:multistatus>');return;}if(req.method==='MKCOL'){res.writeHead(405);res.end();return;}if(req.method==='GET'){const f=files.get(decodeURIComponent(req.url.split('/').pop()));res.writeHead(f?200:404,f?{ETag:'"'+f.etag+'"'}:{});res.end(f?.content||'');return;}if(req.method!=='PUT'){res.writeHead(405);res.end();return;}const chunks=[];req.on('data',c=>chunks.push(c));req.on('end',()=>{puts++;const content=Buffer.concat(chunks).toString('utf8');if(puts===1){M.saveDiaryEntry(state.doc,{id:'note',date:'2026-10-9',content:'Synthetic later edit'});state.revision++;engine.notifyLocalChange();truncated(res);}else{files.set('device-local.json',{content,etag:'success-'+puts});res.writeHead(201,{ETag:'"success-'+puts+'"'});res.end();}});});
+ engine=E.create({webdav:client(url),deviceId:'local',getLocalRevision:()=>state.revision,loadLocalDoc:()=>state.doc,readLegacy:()=>state.legacy,saveLocalDoc:doc=>state.doc=clone(doc),writeLegacy:legacy=>state.legacy=clone(legacy),activeInterval:60000,idleInterval:60000,pushDebounceMs:60000});t.after(()=>engine.stop());
+ await bounded(engine.start());assert.equal(engine.status().state,'error');assert.match(engine.status().lastError,/响应中断/);assert.equal(engine.status().lastSyncAt,0);assert.equal(files.size,0);assert.equal(state.doc.diary.entries.note.content,'Synthetic later edit');
+ await bounded(engine.syncNow());assert.equal(engine.status().state,'ok');assert.equal(puts,2);assert.equal(JSON.parse(files.get('device-local.json').content).doc.diary.entries.note.content,'Synthetic later edit');
+});
+test('a committed PUT with lost response is reconciled on retry, without duplicate publication',async t=>{
+ const doc=M.docFromLegacy({a:{name:'Synthetic',data:{},todos:[],todoData:{}}},[],100);M.saveDiaryEntry(doc,{id:'note',date:'2026-10-9',content:'Synthetic committed'});const state={doc,legacy:M.docToLegacy(doc)},files=new Map();let puts=0;
+ const url=await server(t,(req,res)=>{if(req.method==='PROPFIND'){res.writeHead(207);res.end('<d:multistatus xmlns:d="DAV:">'+[...files].map(([name,f])=>'<d:response><d:href>/synthetic/'+name+'</d:href><d:getetag>"'+f.etag+'"</d:getetag></d:response>').join('')+'</d:multistatus>');return;}if(req.method==='MKCOL'){res.writeHead(405);res.end();return;}if(req.method==='GET'){const f=files.get('device-local.json');res.writeHead(200,{ETag:'"'+f.etag+'"'});res.end(f.content);return;}const chunks=[];req.on('data',c=>chunks.push(c));req.on('end',()=>{puts++;files.set('device-local.json',{content:Buffer.concat(chunks).toString('utf8'),etag:'committed'});truncated(res);});});
+ const engine=E.create({webdav:client(url),deviceId:'local',getLocalRevision:()=>0,loadLocalDoc:()=>state.doc,readLegacy:()=>state.legacy,saveLocalDoc:doc=>state.doc=clone(doc),writeLegacy:legacy=>state.legacy=clone(legacy),activeInterval:60000,idleInterval:60000});t.after(()=>engine.stop());await bounded(engine.start());assert.equal(engine.status().state,'error');await bounded(engine.syncNow());assert.equal(engine.status().state,'ok');assert.equal(puts,1);
+});

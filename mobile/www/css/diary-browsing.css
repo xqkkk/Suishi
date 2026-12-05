@@ -1,0 +1,21 @@
+/* 与桌面一致的日记浏览入口，触摸控件保留 44px 点击区域。 */
+.diary-history-button { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-height: 44px; margin: 0 0 10px; padding: 9px 13px; border: 1px solid #cfdbcc; border-radius: 7px; background: #f6f8f2; color: #405e47; font: inherit; font-size: 13px; cursor: pointer; }
+.diary-history-button:active { background: #eaf0e4; }
+.pane-diary .diary-onthisday { padding: 0 12px; flex-shrink: 0; }
+.diary-memory-header { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.diary-memory-toggle { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: #36553f; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; }
+.diary-memory-action { margin-left: auto; color: #64775d; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.diary-memory-close { flex-shrink: 0; width: 44px; min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: #697b62; font-size: 22px; line-height: 1; cursor: pointer; }
+.diary-memory-close:active { background: #e1eadb; }
+.diary-memory-list { max-height: 200px; padding-bottom: 8px; overflow-y: auto; overscroll-behavior: contain; }
+.diary-history-button[hidden], .diary-memory-list[hidden] { display: none !important; }
+.diary-memory-toggle:focus-visible, .diary-memory-close:focus-visible, .diary-history-button:focus-visible, .diary-memory-list [role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Recall entries show the body without opening the full editor. */
+#diaryOnThisDay .diary-onthisday-item{align-items:flex-start;padding:8px 0;gap:10px}
+#diaryOnThisDay .diary-years-badge{margin-top:3px}
+#diaryOnThisDay .diary-onthisday-text{flex:1;min-width:0;white-space:normal;text-overflow:clip;overflow-wrap:anywhere;font-size:var(--chronicle-diary-font-size,16px)}
+#diaryOnThisDay .diary-memory-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.45;font-weight:600;color:var(--ink)}
+#diaryOnThisDay .diary-memory-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.65;color:var(--ink-mid,var(--ink))}
+#diaryOnThisDay .diary-memory-title+.diary-memory-preview{margin-top:5px}
+#diaryOnThisDay .diary-memory-list{max-height:max(200px,calc(var(--chronicle-diary-font-size,16px)*9))}

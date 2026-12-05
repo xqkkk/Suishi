@@ -1,0 +1,88 @@
+# 岁时（Suishi）源码仓库。
+# 这个文件夹同时是本机的实时数据目录（chronicle.db、media、备忘录、使用记录、同步配置、备份、导入文件……），
+# 所以用白名单：根目录下的内容默认一律不提交，只放行下面列出的源码；放行的目录里再排除机密和生成文件。
+# 不要用 git add -f 绕过这里的规则。
+# 根目录的 LICENSE、LICENSES.chromium.html 是 Electron 运行时自带的文件，不是项目的许可证（项目的是 LICENSE.md）。
+
+/*
+!/.gitignore
+!/README.md
+!/README.en.md
+!/CHANGELOG.md
+!/LICENSE.md
+!/RELEASE.md
+!/package.json
+!/package-lock.json
+!/main.js
+!/index.html
+!/icon.png
+!/test-e2e-sync.js
+!/android-sdk-setup.ps1
+!/assets/
+!/docs/
+!/native/
+!/scripts/
+!/shared/
+!/styles/
+!/tools/
+!/vendor/
+!/mobile/
+
+# ---------- 机密：绝不提交 ----------
+# 内置坚果云账号与应用密码（模板见 docs/sync-account.example.js）
+/shared/sync-account.js
+# 安卓签名：keystore 文件和它的密码（模板见 docs/keystore.properties.example）
+*.keystore
+*.jks
+/mobile/android/keystore.properties
+/mobile/android/keystore.properties.*
+
+# ---------- 不进仓库的旧文档 ----------
+# 早期的安卓构建笔记，内容已经过时；怎么构建见 README。
+/mobile/BUILDING.md
+
+# ---------- 生成文件与编译产物 ----------
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+# 原生程序由 tools/build-mac.py、tools/build-windows-capture.py 编译
+/native/*.node
+/native/usage-capture
+/native/usage-capture-windows.exe
+/native/usage-capture-windows.build.json
+# 手机端由 mobile/scripts/copy-shared.js 从 shared/、styles/、vendor/ 复制生成（其中也有账号文件的副本）
+/mobile/www/js/shared/
+/mobile/www/js/version.js
+/mobile/www/vendor/
+/mobile/www/styles/themes/
+/mobile/www/css/app-theme.css
+/mobile/www/css/calendar-metadata-ui.css
+/mobile/www/css/context-menu.css
+/mobile/www/css/diary-date-navigation.css
+/mobile/www/css/diary-event-ui.css
+/mobile/www/css/diary-explorer.css
+/mobile/www/css/diary-markdown.css
+/mobile/www/css/diary-reader.css
+/mobile/www/css/calendar-search.css
+/mobile/www/css/calendar-reader.css
+/mobile/www/css/common-ui.css
+/mobile/www/css/image-editor.css
+/mobile/www/css/emoji-picker.css
+/mobile/www/css/font-settings.css
+/mobile/www/css/markdown-editor.css
+/mobile/www/css/memo-view.css
+/mobile/www/css/motion.css
+/mobile/www/css/review-timeline.css
+/mobile/www/css/sync-overview.css
+/mobile/www/css/sync-traffic.css
+/mobile/www/css/task-editor.css
+/mobile/www/css/theme-picker.css
+/mobile/www/css/usage-view.css
+/mobile/www/css/writing-tools.css
+# 调试输出与测试临时文件
+/mobile/_*.txt
+/mobile/test/.test-store-*.json
+/mobile/test/_main-*.txt

@@ -1,0 +1,44 @@
+/* Reading scales are independent from the shared writing scale. */
+:root{--chronicle-calendar-font-size:15px;--chronicle-diary-font-size:16px;--chronicle-memos-font-size:16px;--chronicle-tasks-font-size:15px;--chronicle-usage-font-size:14px;--chronicle-review-font-size:15px;--chronicle-editor-font-size:18px}
+body .chronicle-usage{font-size:var(--chronicle-usage-font-size)}
+body .chronicle-usage :is(.ut-card-head h3,.ut-app-label,.ut-session-title strong,.ut-entry-title){font-size:var(--chronicle-usage-font-size)}
+body .chronicle-usage :is(.ut-session-windows,.ut-session-time,.ut-entry-app,.ut-entry-windows,.ut-gap-label,.ut-footnote,.ut-empty){font-size:max(10px,calc(var(--chronicle-usage-font-size) - 1px))}
+body .chronicle-usage :is(.ut-status,.ut-muted,.ut-hint,.ut-flag,.ut-period,.ut-entry-duration){font-size:max(10px,calc(var(--chronicle-usage-font-size) - 2px))}
+body .chronicle-usage .ut-hero-value{font-size:calc(var(--chronicle-usage-font-size) * 2.6)}
+body .ut-tooltip{font-size:max(11px,calc(var(--chronicle-usage-font-size) - 1px))}
+.chronicle-font-settings{min-width:0;padding:18px 20px;border-bottom:1px solid var(--line,#d9e2d4);color:var(--ink,#293d31)}
+.chronicle-font-settings h3{margin:0 0 10px;font-size:14px;font-weight:650;line-height:1.5}
+.chronicle-font-hint,.chronicle-font-status{font-size:12px;line-height:1.65;color:var(--ink-soft,#60715c);margin:0 0 14px;overflow-wrap:anywhere}
+.chronicle-font-grid{display:grid;gap:13px}
+.chronicle-font-row{display:grid;grid-template-columns:100px minmax(60px,1fr) 48px;align-items:center;gap:12px;margin:0;min-height:34px;font-size:13px;line-height:1.45;min-width:0}
+.chronicle-font-row input[type=range]{box-sizing:border-box;min-width:0;width:100%;min-height:30px;padding:0;margin:0;accent-color:var(--accent,#3e6b61);border:0;background:transparent;cursor:pointer}
+.chronicle-font-row output{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-soft,#60715c)}
+.chronicle-editor-font-row{border-top:1px solid var(--line,#d9e2d4);padding-top:14px;margin-top:2px}
+.chronicle-font-footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.chronicle-font-reset{min-height:34px;padding:6px 10px;border:1px solid var(--line,#d9e2d4);border-radius:6px;background:transparent;color:var(--accent,#3e6b61);font:inherit;font-size:12px;cursor:pointer}
+.chronicle-font-status{flex:1 1 170px;margin:0}.chronicle-font-status.is-error{color:#a84d41}
+#settingsAppearanceHost .chronicle-font-settings{padding:16px 0}
+@media(max-width:480px){.chronicle-font-settings{padding:16px}.chronicle-font-row{grid-template-columns:82px minmax(60px,1fr) 43px;gap:9px}}
+/* Inline cell-specific font sizes still win: these are display defaults only. */
+.day .day-text{font-size:var(--chronicle-calendar-font-size)}
+.day :is(.day-number,.day-num){font-size:var(--chronicle-calendar-font-size);height:auto;min-height:1.45em;line-height:1.45}
+.day .day-tag{font-size:max(10px,calc(var(--chronicle-calendar-font-size) - 2px));line-height:1.4}
+body .calendar-journal-body,body :is(#diaryOverlay,#diaryPane) .diary-card-preview,body #diaryList .diary-card-preview{font-size:var(--chronicle-diary-font-size)}
+body :is(#diaryOverlay,#diaryList) .diary-card-title{font-size:calc(var(--chronicle-diary-font-size) * 1.2);font-weight:700}
+body :is(#diaryOverlay,#diaryList) :is(.diary-card-date,.journal-card-context,.diary-card-time,.diary-card-mood){font-size:max(10px,calc(var(--chronicle-diary-font-size) - 2px))}
+body :is(#diaryOverlay,#diaryList) :is(.journal-entry-link,.journal-explorer-entry p){font-size:var(--chronicle-diary-font-size)}
+body .chronicle-memos .memo-note-card strong{font-size:var(--chronicle-memos-font-size)}
+body .chronicle-memos :is(.memo-snippet,.memo-history-body){font-size:var(--chronicle-memos-font-size)}
+body .chronicle-memos :is(.memo-note-card-meta,.memo-draft-card){font-size:max(10px,calc(var(--chronicle-memos-font-size) - 3px))}
+body :is(.task-title,.todo-text,.cell-todo-text){font-size:var(--chronicle-tasks-font-size)}
+body :is(.task-date,.todo-source,.todo-date){font-size:max(10px,calc(var(--chronicle-tasks-font-size) - 2px))}
+body :is(#reviewWorkspace,#paneReview) :is(.review-entry-title,.review-entry-summary,.journal-entry-link,.journal-explorer-entry p,.journal-place-row,.eui-record-link){font-size:var(--chronicle-review-font-size)}
+body :is(#reviewWorkspace,#paneReview) :is(.review-entry-date,.review-card-label,.review-card-note,.journal-stat-card span,.journal-explorer-entry small,.eui-event-date){font-size:max(10px,calc(var(--chronicle-review-font-size) - 2px))}
+body :is(#reviewWorkspace,#paneReview) :is(.review-card-value,.journal-stat-card strong){font-size:calc(var(--chronicle-review-font-size) * 1.7)}
+/* Editing is an independent accessibility preference, not stored formatting.
+   Dates, times, searches, selects, settings and formatting toolbar stay compact. */
+body :is(textarea,[contenteditable=true],[contenteditable=plaintext-only]),
+body :is(#taskDraftText,#todoInput,#dayTodoInput,.todo-edit-input,.task-title input,.todo-text input,.table-name-input,.tag-rename-input),
+body :is(#tagNameInput,#newTagInput,.memo-field input[type=text],.eui-editor input[type=text]){font-size:var(--chronicle-editor-font-size)!important;line-height:1.8}
+body :is(#diaryTitle,.memo-writing input.memo-title){font-size:clamp(28px,calc(var(--chronicle-editor-font-size) * 1.5),48px)!important;font-weight:700;line-height:1.4}
+body :is(#diaryEditorOverlay,#diaryEditor,#editOverlay,#editorMask,.memo-body-area) :is(.cmd-preview,.journal-read-preview,.journal-reading-view){font-size:var(--chronicle-editor-font-size)!important}

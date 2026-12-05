@@ -1,0 +1,189 @@
+/* Android workspace layout. Keep platform adaptations after shared component styles. */
+:root { --chronicle-calendar-font-size: 11px; --chronicle-diary-font-size: 15px; --chronicle-memos-font-size: 15px; --chronicle-tasks-font-size: 14px; --chronicle-usage-font-size: 13px; --chronicle-review-font-size: 14px; --chronicle-editor-font-size: 17px; }
+body { height: var(--journal-visible-height, 100dvh); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); font-size: 14px; }
+body:not([data-active-pane="calendar"]) .month-navigation,
+body:not([data-active-pane="calendar"]) > .table-tabs { display: none !important; }
+body .app-body > .pane:not(.visible) { display: none !important; }
+body.expanded .app-body > .pane { flex: 1; max-width: none; border-right: 0; }
+.app-bar { padding-block: 4px; }
+.app-brand { min-width: 0; font-size: 20px; }
+.app-body { position: relative; }
+/* ---------- 左右拖动换页 / 翻月（js/pane-swipe.js、shared/pane-swipe.js） ---------- */
+/* 拖动途中，当前这一页和旁边那一页一起跟着手移动。旁边那一页先显示出来（它还没有 visible），
+   由脚本摆在它切换之后会在的位置（top / height）。去日历页时，上面那行页签也先显示出来。 */
+body .app-body > .pane.pane-swipe-peer { display: flex !important; position: absolute; left: 0; width: 100%; z-index: 1; box-sizing: border-box; }
+body[data-active-pane] > .table-tabs.pane-swipe-peer { display: flex !important; position: fixed; left: 0; right: 0; z-index: 1; }
+/* 拖动翻月：旁边那个月画在一份临时的月历里（app.js 的 monthSlide），盖在原来的月历上、一样大。
+   日历页自己能竖向滚动；横向不许滚——不然右边那个月会把页面撑宽，手指一滑连页面一起被浏览器横着拖走。 */
+.pane-calendar { overflow-x: hidden; }
+.pane-calendar > .calendar-month-peer { position: absolute; z-index: 1; flex: none; min-height: 0; }
+.pane { position: relative; padding: 10px 12px; }
+/* 底部导航已标明当前分页；使用时间、回顾各有自己的工具栏，不再重复大标题。 */
+.pane-heading { display: none; }
+.pane-heading > span { display: none; }
+.pane-heading h1 { font-size: 19px; }
+.diary-top, .todo-add { position: relative; flex: 0 0 auto; gap: 6px; margin: 0 0 8px; align-items: center; }
+.diary-top .primary-btn, .todo-add .primary-btn { padding-inline: 11px; }
+.diary-top .diary-search, .todo-add > input { min-width: 0; width: 0; flex: 1; min-height: 44px; padding: 8px 10px; }
+.diary-list, .todo-list { min-height: 0; flex: 1; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.diary-card, .todo-main, .todo-text { min-width: 0; overflow-wrap: anywhere; }
+.diary-card-head { flex-wrap: wrap; }
+.todo-header { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.todo-tabs { flex: 1; min-width: 0; gap: 18px; }
+.todo-tab { font-size: 15px; }
+.mobile-task-scope { grid-template-columns: minmax(90px, .75fr) minmax(0, 1.25fr); gap: 6px; margin-bottom: 8px; }
+.mobile-task-scope :is(input, select) { min-height: 44px; }
+.mobile-tools { flex: 0 0 auto; min-width: 0; }
+.mobile-tools > summary { display: flex; align-items: center; justify-content: center; list-style: none; cursor: pointer; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-mid); font-size: 13px; white-space: nowrap; }
+.mobile-tools > summary::-webkit-details-marker { display: none; }
+#todoDetailsSummary { display: block; max-width: 108px; overflow: hidden; text-overflow: ellipsis; line-height: 26px; }
+.mobile-tools[open] > summary, .mobile-tools > summary[data-active="true"] { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent-line); }
+.mobile-tools > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mobile-tools-panel { position: absolute; top: 100%; right: 0; z-index: 12; display: flex; flex-direction: column; gap: 10px; width: min(430px, 100%); max-height: min(58dvh, 440px); max-height: min(calc(var(--journal-visible-height, 100dvh) * .58), 440px); padding: 12px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-3); }
+.mobile-tools:not([open]) > .mobile-tools-panel { display: none; }
+.todo-header { position: relative; }
+.mobile-tools-panel .chip-row { flex-wrap: wrap; gap: 4px; margin: 0; }
+.mobile-tools-panel .todo-toolbar { margin: 0; gap: 8px; }
+.mobile-tools-panel .diary-memory-setting { margin: 0; }
+.mobile-tools-panel .diary-onthisday { margin: 0; }
+.mobile-tools-panel.mobile-task-target, .all-calendars .mobile-tools-panel.mobile-task-target { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
+.mobile-tools-panel :is(input:not([type="checkbox"]):not([type="range"]), select) { min-height: 44px; }
+.mobile-tools-panel .mobile-record-toolbar { margin: 0; }
+/* Compact text does not shrink navigation and action hit areas. */
+.primary-btn, .ghost-btn, .journal-tool, .settings-menu-tabs button,
+.journal-field :is(input, select), .journal-review-tabs select,
+.mobile-task-scope :is(input, select), .mobile-task-target :is(input, select),
+.diary-search, #todoSearch { font-size: 13px; }
+.month-navigation .month-title { font-size: 17px; }
+.sheet-title { font-size: 22px; }
+.full-sheet-title { font-size: 15px; }
+body :is(#diaryTitle, .memo-writing input.memo-title) { font-size: clamp(26px, calc(var(--chronicle-editor-font-size) * 1.5), 46px) !important; }
+/* Filters stay in a scrollable panel; memories stay with the diary list. */
+.diary-filter-panel { gap: 0; padding: 0; width: min(440px, 100%); max-height: min(520px, calc(var(--journal-visible-height, 100dvh) - 170px)); overflow: hidden; }
+.diary-filter-header { flex: none; display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 4px 8px 4px 14px; border-bottom: 1px solid var(--line); }
+.diary-filter-header strong { flex: 1; font-size: 14px; font-weight: 650; }
+.diary-filter-header button { flex: none; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 12px; cursor: pointer; }
+.diary-filter-header #diaryFiltersDone { color: var(--accent-strong); font-weight: 650; }
+.diary-filter-header button:focus-visible, .diary-filter-options input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.diary-filter-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; }
+.diary-filter-group { min-width: 0; margin: 0; }
+.diary-filter-group:has(.chip-row:empty) { display: none; }
+.diary-filter-group h2 { margin: 0 0 6px; font-size: 11px; font-weight: 550; color: var(--ink-soft); line-height: 1.5; }
+.diary-filter-panel .chip-row { display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; }
+.diary-filter-panel .chip { min-height: 40px; max-width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; font-size: 12px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.diary-filter-panel .chip.active, .diary-filter-panel .mobile-record-filters button.active { color: var(--accent-strong); background: var(--accent-soft); border-color: var(--accent-line, var(--line-strong)); }
+.diary-filter-panel .mobile-record-toolbar { display: flex; gap: 4px 8px; padding: 0; margin: 0; border: 0; }
+.diary-filter-panel .mobile-record-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1 0 100%; gap: 4px; padding: 3px; border-radius: 9px; background: var(--surface-alt); }
+.diary-filter-panel .mobile-record-filters button { min-width: 0; min-height: 40px; padding: 7px 4px; font-size: 12px; }
+.diary-filter-panel .mobile-record-counts { order: 1; flex: 1 1 100px; align-self: center; font-size: 11px; }
+.diary-filter-panel #diaryNewEventBtn { order: 2; min-height: 40px; padding: 7px 8px; font-size: 12px; background: transparent; border: 0; }
+.diary-filter-options { border-top: 1px solid var(--line); padding-top: 6px; }
+.diary-filter-options:empty { display: none; }
+.diary-filter-options .diary-memory-setting { gap: 16px; min-height: 44px; font-size: 12px; cursor: pointer; }
+.diary-filter-options .diary-memory-setting input { appearance: none; -webkit-appearance: none; flex: 0 0 36px; width: 36px; min-width: 36px; height: 22px; min-height: 22px; max-height: 22px; margin: 0; padding: 2px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-alt); cursor: pointer; }
+.diary-filter-options .diary-memory-setting input::before { content: ''; display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--ink-soft); transition: transform 180ms ease; }
+.diary-filter-options .diary-memory-setting input:checked { background: var(--accent); border-color: var(--accent); }
+.diary-filter-options .diary-memory-setting input:checked::before { transform: translateX(14px); background: var(--surface); }
+.pane-diary #diaryOnThisDay { flex: none; min-width: 0; margin: 0 0 8px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-alt); }
+#diaryOnThisDay .diary-memory-toggle { font-size: 12px; }
+body #diaryOnThisDay .diary-memory-list { max-height: min(190px, calc(var(--journal-visible-height, 100dvh) * .26)); }
+.bottom-nav { flex: 0 0 auto; padding-top: 0; padding-bottom: var(--safe-bottom); }
+.bottom-nav .nav-item { min-height: 56px; min-width: 44px; padding: 6px 0; gap: 3px; }
+body.keyboard-open .bottom-nav { display: none; }
+.pane-review, .pane-usage { overflow: auto; overscroll-behavior: contain; }
+.pane-review #mobileReviewContent { flex: 0 0 auto; }
+.journal-review-tabs { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+.journal-review-tabs select { flex: 1; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+.journal-review-tabs button { min-height: 44px; }
+/* Reading size does not enlarge navigation/date controls into each other. */
+body .day .day-num { font-size: min(var(--chronicle-calendar-font-size), 20px); }
+body .day .day-tag { font-size: min(max(10px, calc(var(--chronicle-calendar-font-size) - 2px)), 14px); }
+/* A month may scroll vertically at larger reading sizes; never clip a half line. */
+.pane-calendar .days { grid-auto-rows: minmax(calc(72px + var(--chronicle-calendar-font-size) * 1.5), 1fr); min-height: calc(var(--calendar-rows, 5) * (72px + var(--chronicle-calendar-font-size) * 1.5)); }
+.pane-calendar .day-text { min-height: 1.5em; flex-shrink: 0; }
+.pane-calendar .day-tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.journal-stat-cards { grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--chronicle-review-font-size) * 6), 100%), 1fr)); }
+body #paneReview .journal-stat-card strong { overflow-wrap: anywhere; }
+.sheet-mask { top: var(--journal-visible-top, 0px); bottom: auto; height: var(--journal-visible-height, 100dvh); }
+.sheet-mask .sheet { max-height: 94%; }
+#settingsSheet.settings-menu-sheet { max-height: 96%; padding: 12px 16px calc(12px + var(--safe-bottom)); gap: 10px; }
+.settings-menu-tabs button, .settings-menu-header .icon-btn, .chronicle-memos .memo-button, .chronicle-memos select { min-height: 44px; }
+.settings-menu-content, .settings-menu-panel { min-width: 0; overflow-wrap: anywhere; }
+.settings-menu-content { overflow-x: hidden; }
+@media (prefers-reduced-motion: reduce) { .diary-filter-options .diary-memory-setting input::before { transition: none; } }
+@media (min-width: 600px) {
+    .pane { padding: 14px 20px; }
+    .pane-diary .diary-top, .pane-todo > :not(.todo-list) { width: 100%; max-width: 1120px; margin-left: auto; margin-right: auto; }
+    .diary-list, .todo-list { width: 100%; max-width: 1120px; margin-inline: auto; }
+    .diary-card { padding: 16px 6px; }
+    .pane-review #mobileReviewContent, .pane-usage #mobileUsageContent { width: 100%; max-width: 1400px; margin-inline: auto; }
+    body:not([data-active-pane="calendar"]) .app-bar { grid-template-columns: minmax(0, 1fr) auto 44px; }
+    body:not([data-active-pane="calendar"]) .sync-chip { grid-column: 2; }
+    body:not([data-active-pane="calendar"]) #settingsBtn { grid-column: 3; }
+}
+@media (max-width: 359px) {
+    .pane { padding-inline: 8px; }
+    .diary-top .primary-btn, .todo-add .primary-btn, .mobile-tools > summary { padding-inline: 8px; }
+    .mobile-task-scope { grid-template-columns: minmax(86px, .72fr) minmax(0, 1.28fr); }
+    .pane-calendar { padding-inline: 4px; }
+    .pane-calendar .day { padding-inline: 2px; }
+}
+/* 外屏日历：七列很窄，减小内边距和字距，默认字号下一行能放下四个字（字号仍听“外观 → 文字大小”）；标签留到内屏和日期编辑里看。 */
+body.compact .pane-calendar .day { padding: 3px 2px 2px; }
+body.compact .pane-calendar .day-text { line-height: 1.35; letter-spacing: -.02em; -webkit-line-clamp: 4; }
+body.compact .pane-calendar .day-tags { display: none; }
+/* 待办：未标记的紧急/重要只是浅色文字，已标记的才是彩色标签；点标题打开编辑。 */
+.todo-flags .flag-btn:not(.on) { border-color: transparent !important; background: transparent !important; opacity: .45; }
+/* 只在待办页隐藏；日历当天待办面板里“编辑”是唯一入口，保留。 */
+#todoList .todo-flags .task-edit-button { display: none; }
+/* 已标记的紧急/重要显示为小胶囊，不再是大方块；上下透明边框让点按区域仍有 38px。 */
+.todo-flags { align-items: center; gap: 2px; }
+#todoList .todo-flags .flag-btn { min-height: 0; height: 38px; padding: 0 10px; border: 8px solid transparent !important; border-inline-width: 0 !important; background-clip: padding-box; border-radius: 999px; line-height: 1; }
+
+/* ---------- 表格与页面（2.39.0）：页签工具、编辑面板里的当天待办、设置里的表格列表 ---------- */
+.table-tabs { align-items: center; }
+.table-tab-tool { flex-shrink: 0; min-width: 34px; padding: 4px 10px; color: var(--ink-soft); font-size: 15px; line-height: 1.2; }
+.table-tab-tool + .table-tab-tool { margin-left: -6px; }
+.table-tab-input { flex: 0 0 auto; width: 9em; max-width: 60vw; padding: 4px 10px; border: 1px solid var(--accent); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; }
+/* 页签行右端的“今天 / ↩ 刚才的月份”：页签很多、横向滚动时它固定在右边，四周用底色盖住滑到下面的页签。
+   看起来是 30px 高的小胶囊，::after 把点按区域撑到 40px。 */
+.table-tabs > .calendar-jump { position: sticky; right: 0; z-index: 1; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-left: auto; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface); color: var(--accent-strong); font: inherit; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; box-shadow: 0 0 0 5px var(--surface), -14px 0 8px 2px var(--surface); cursor: pointer; }
+.table-tabs > .calendar-jump::after { content: ''; position: absolute; inset: -5px 0; }
+.table-tabs > .calendar-jump[hidden] { display: none; }
+.table-tabs > .calendar-jump:active { opacity: .7; }
+.table-tabs > .calendar-jump .return-jump-icon { width: 14px; height: 14px; }
+.day.has-text-and-todos .day-text { -webkit-line-clamp: 2; flex-shrink: 1; min-height: 0; }
+.editor-todo-section { display: flex; flex-direction: column; gap: 6px; }
+.editor-todo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.editor-todo-head small { color: var(--ink-faint, var(--ink-soft)); font-size: 12px; }
+.editor-todo-list { margin: 0; }
+.editor-todo-list .todo-item { margin-bottom: 6px; }
+.editor-todo-empty { padding: 6px 0; text-align: left; }
+.editor-todo-add { margin-bottom: 0; }
+.editor-todo-add .primary-btn, .editor-todo-add .task-edit-button { flex-shrink: 0; }
+.book-settings-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.book-settings-head h3 { margin: 0; }
+.book-settings-head .ghost-btn { padding: 6px 12px; }
+.book-settings-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.book-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm, 10px); background: var(--surface); }
+.book-row.is-current { border-color: var(--accent); background: var(--accent-soft); }
+.book-row-name { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; padding: 2px 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
+.book-row-name strong { max-width: 100%; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.book-row-name small { color: var(--ink-soft); font-size: 12px; }
+.book-row-actions { display: flex; flex-shrink: 0; gap: 4px; }
+.book-action { padding: 6px 9px; font-size: 13px; }
+.book-action.danger { color: var(--danger, #c0392b); }
+.book-action:disabled { opacity: .45; }
+.book-rename-input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--accent); border-radius: var(--radius-sm, 10px); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; }
+.archived-table-row > .book-action + .book-action { margin-left: -6px; }
+
+/* 日期编辑面板：“内容”标签与“表情”按钮同一行，不再各占一行留出大片空白。 */
+#editorTextField { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; row-gap: 6px; }
+#editorTextField > label { grid-column: 1; grid-row: 1; margin: 0; }
+#editorTextField > .calendar-emoji-toolbar { grid-column: 2; grid-row: 1; margin: 0; }
+#editorTextField > .calendar-emoji-toolbar .calendar-emoji-button { min-height: 34px; padding: 4px 10px; }
+#editorTextField > textarea, #editorTextField > :not(label):not(.calendar-emoji-toolbar) { grid-column: 1 / -1; }
+#editorSheet { touch-action: pan-y; overscroll-behavior: contain; }
+
+/* 启动时日历先显示、文档稍后到位：到位之前只能看不能点。 */
+body.doc-loading .app-body, body.doc-loading .table-tabs, body.doc-loading .bottom-nav, body.doc-loading .month-navigation { pointer-events: none; }

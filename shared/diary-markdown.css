@@ -1,0 +1,75 @@
+/* Consistent reading typography in desktop and mobile diary surfaces. */
+.chronicle-markdown.chronicle-markdown { white-space: normal; overflow-wrap: anywhere; line-height: 1.7; }
+.chronicle-markdown :is(h1,h2,h3,h4,h5,h6) { color: inherit; font-weight: 650; line-height: 1.45; margin: .85em 0 .4em; }
+.chronicle-markdown h1 { font-size: 1.45em; }
+.chronicle-markdown h2 { font-size: 1.25em; }
+.chronicle-markdown :is(h3,h4,h5,h6) { font-size: 1.1em; }
+.chronicle-markdown p { margin: 0 0 .65em; }
+.chronicle-markdown :is(ul,ol) { padding-left: 1.5em; margin: .4em 0 .7em; }
+.chronicle-markdown ul { list-style: disc; }
+.chronicle-markdown ol { list-style: decimal; }
+.chronicle-markdown li { margin: .12em 0; }
+.chronicle-markdown blockquote { margin: .55em 0; padding: .1em 0 .1em .85em; border-left: 3px solid currentColor; opacity: .85; }
+.chronicle-markdown :is(code,pre) { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; background: color-mix(in srgb,currentColor 7%,transparent); border-radius: 4px; }
+.chronicle-markdown code { padding: .1em .3em; }
+.chronicle-markdown pre { padding: .7em .9em; white-space: pre-wrap; overflow-wrap: anywhere; margin: .6em 0; }
+.chronicle-markdown pre code { background: none; padding: 0; }
+.chronicle-markdown table { border-collapse: collapse; max-width: 100%; margin: .6em 0; font-size: .95em; }
+.chronicle-markdown :is(th,td) { border: 1px solid color-mix(in srgb,currentColor 25%,transparent); padding: .3em .6em; text-align: left; }
+.chronicle-markdown a { color: var(--accent,#3e6b61); text-decoration: underline; text-underline-offset: 2px; }
+.chronicle-markdown input[type=checkbox] { width: 1em; height: 1em; min-height: 0; margin: 0 .4em 0 0; vertical-align: middle; accent-color: var(--accent,#3e6b61); }
+.chronicle-markdown > :first-child { margin-top: 0; }
+.chronicle-markdown > :last-child { margin-bottom: 0; }
+/* 列表卡片上的正文摘要最多显示几行：电脑 6 行、手机 5 行（手机在 mobile-density.css 里改这个变量）；纯文本和 Markdown 一样。 */
+#diaryOverlay .diary-card-preview.chronicle-markdown-compact,.diary-card-preview.chronicle-markdown-compact,.diary-card-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--diary-card-lines, 6); max-height: none; overflow: hidden; }
+.chronicle-markdown-compact :is(h1,h2,h3,h4,h5,h6) { font-size: 1.12em; margin: .45em 0 .25em; }
+.chronicle-markdown-compact p { margin-bottom: .35em; }
+.chronicle-inline-asset { display: block; margin: .8em 0; }
+.chronicle-inline-asset img { display: block; max-width: 100%; max-height: 65vh; object-fit: contain; border-radius: 6px; cursor: zoom-in; }
+.chronicle-image-caption { display: block; margin-top: .3em; font-size: .9em; opacity: .8; }
+.chronicle-markdown-compact .chronicle-inline-asset img { max-height: 100px; }
+/* 纯文本日记里的图片（2.44）：文字段保留原有的空格与换行，图片按原位置单独成块。 */
+.chronicle-plain-rich { white-space: normal; overflow-wrap: anywhere; }
+.chronicle-plain-rich .chronicle-plain-text { white-space: pre-wrap; }
+.chronicle-plain-rich > .chronicle-inline-asset:first-child { margin-top: .2em; }
+.chronicle-plain-rich > .chronicle-inline-asset:last-child { margin-bottom: .2em; }
+.chronicle-plain-compact .chronicle-inline-asset { margin: .45em 0; }
+.chronicle-plain-compact .chronicle-inline-asset img { max-height: 100px; }
+/* 列表卡片下方的小图：点开看原图（卡片其余位置仍是打开日记）。 */
+.diary-card-images img[role=button] { cursor: zoom-in; }
+.diary-card-images img[role=button]:focus-visible { outline: 2px solid var(--accent,#3e6b61); outline-offset: 2px; }
+
+/* 日记的图文编辑：与备忘录同一套“文字段 + 图片块”（shared/memo-images.js），隐藏的正文文本框仍是数据来源。 */
+.diary-flow-active #diaryContent { display: none !important; }
+.diary-flow {
+    --memo-ink: var(--journal-ink, var(--ink, #294338)); --memo-muted: var(--journal-muted, var(--ink-soft, #6a7b71));
+    --memo-line: var(--journal-line, var(--line, #d9e1da)); --memo-accent: var(--accent, #3e6b61);
+    --memo-soft: color-mix(in srgb, var(--memo-accent) 7%, transparent);
+    box-sizing: border-box; width: 100%; color: var(--memo-ink); cursor: text;
+}
+.diary-flow .memo-flow-text { font: inherit; color: inherit; line-height: inherit !important; letter-spacing: inherit; tab-size: 4; }
+.diary-flow .memo-flow-text::placeholder { color: var(--memo-muted); opacity: .8; }
+.diary-flow.is-readonly .memo-flow-text { cursor: default; }
+/* 电脑端：与正文文本框同样的纸面、边框和高度，内容多了整体随编辑区滚动。 */
+#diaryEditorOverlay .diary-flow {
+    flex: 0 0 auto; min-height: clamp(260px,43vh,520px); padding: 12px 16px 18px; border: 1px solid var(--line-strong, var(--journal-line, #d1ddd4));
+    border-radius: var(--radius-sm, 8px); background: var(--surface, var(--journal-paper, #fffefa));
+    font-family: var(--diary-font-family, inherit); font-size: var(--diary-font-size, 14px); line-height: 1.85;
+}
+#diaryEditorOverlay .diary-flow:focus-within { border-color: var(--accent, #3e6b61); }
+#diaryEditorOverlay .diary-flow .memo-flow-frame img { max-height: min(380px, 46vh); }
+/* 手机：和正文文本框一样没有边框，字号、字体跟随日记的阅读设置。 */
+#diaryEditor .diary-flow {
+    flex-shrink: 0; min-height: clamp(156px, calc((var(--journal-visible-height, 100dvh) - 170px) * .66), 560px);
+    padding: 0 0 12px; border: 0; background: transparent; color: var(--ink, #294338); line-height: 1.85;
+    font-size: var(--journal-font-size, 16px); font-family: var(--journal-font-family, system-ui, sans-serif);
+}
+/* 图片上那排按钮在手机上每个 36px，共 6 个（含“编辑图片”）：很小的图片也留出这排按钮的宽度。 */
+#diaryEditor .diary-flow .memo-flow-image { margin: 8px 0; min-width: min(100%, 256px); }
+/* 写字时正文下方贴着一行工具（缩进、表情、图片……）：正在写的那段滚到它上方，不被挡住。 */
+#diaryEditor .diary-flow { padding-bottom: 48px; }
+#diaryEditor .diary-flow .memo-flow-text { scroll-margin-block: 12px 64px; }
+#diaryEditor .diary-flow .memo-flow-frame img { max-height: min(340px, 48vh); }
+#diaryEditor .diary-flow .memo-flow-tool { min-width: 36px; height: 36px; min-height: 36px !important; line-height: 36px; }
+/* 只留在附件里、还没放进正文的图片（旧日记或导入的日记）。 */
+.diary-loose-images-label { flex-basis: 100%; margin: 0 0 4px; font-size: 12px; color: var(--journal-muted, var(--ink-soft, #6a7b71)); }

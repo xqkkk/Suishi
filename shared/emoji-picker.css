@@ -1,0 +1,16 @@
+.chronicle-emoji-picker { position:fixed;z-index:9800;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;padding:12px;border:1px solid var(--journal-line,#cad8d0);border-radius:14px;background:var(--journal-paper,#fffefa);color:var(--journal-ink,#294338);box-shadow:0 12px 35px #152a2433;overflow:auto; }
+.chronicle-emoji-header { display:flex;align-items:center;justify-content:space-between;flex-shrink:0;min-height:30px;font-size:13px; }
+.chronicle-emoji-header button { width:30px;height:30px;min-height:30px;padding:0;border:0;background:transparent;color:inherit;font-size:24px;border-radius:6px;cursor:pointer; }
+.chronicle-emoji-picker .chronicle-emoji-search { box-sizing:border-box;width:100%;min-width:0;min-height:36px;flex-shrink:0;padding:7px 9px;border:1px solid var(--journal-line,#cad8d0);border-radius:7px;background:var(--journal-paper,#fffefa);color:inherit;font:inherit;font-size:13px; }
+.chronicle-emoji-categories { display:flex;gap:4px;flex-shrink:0; }
+.chronicle-emoji-categories button { flex:1;min-width:0;min-height:32px;padding:5px 1px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer; }
+.chronicle-emoji-categories button[aria-pressed=true] { background:var(--accent-soft,#80a89426);color:var(--accent-strong,#32685a);font-weight:700; }
+.chronicle-emoji-grid { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-content:start;gap:4px;min-height:46px;overflow-y:auto;overscroll-behavior:contain; }
+.chronicle-emoji-grid button { min-width:0;min-height:42px;padding:4px;border:0;border-radius:8px;background:transparent;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:26px;line-height:1.2;cursor:pointer; }
+.chronicle-emoji-grid button:hover,.chronicle-emoji-grid button:focus-visible { background:#80a89426;outline:2px solid #578c7970;outline-offset:-2px;transform:none; }
+.chronicle-emoji-empty { grid-column:1/-1;margin:12px 0;text-align:center;font-size:13px;color:var(--journal-muted,#708179); }
+/* 正文下方的工具条（键盘提示、＋ 图片、☺ 表情）现在是共用组件，样式在 shared/writing-tools.css。 */
+.diary-emoji-button { flex-shrink:0;min-height:34px;padding:6px 11px;border:1px solid var(--journal-line,#cad8d0);border-radius:7px;background:var(--journal-paper,#fffefa);color:var(--journal-ink,#294338);font:inherit;font-size:13px;cursor:pointer; }
+.format-toolbar .calendar-emoji-button { min-height:28px;padding:4px 9px;line-height:1;border-radius:5px; }
+.calendar-emoji-toolbar { display:flex;justify-content:flex-end;margin-bottom:7px; }
+@media (pointer:coarse) { .calendar-emoji-button { min-height:40px; }.chronicle-emoji-search { font-size:16px!important; }.chronicle-emoji-categories button { min-height:36px; } }

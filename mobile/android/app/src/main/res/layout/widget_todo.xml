@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_bg"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/todo_widget_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#1F2733"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:text="@string/widget_todo_title" />
+
+        <TextView
+            android:id="@+id/todo_widget_add"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="10dp"
+            android:paddingEnd="6dp"
+            android:textColor="#2F6FE0"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:text="+" />
+
+        <TextView
+            android:id="@+id/todo_widget_refresh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="6dp"
+            android:textColor="#6B7684"
+            android:textSize="15sp"
+            android:text="↻" />
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/todo_widget_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp" />
+
+    <TextView
+        android:id="@+id/todo_widget_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="#6B7684"
+        android:textSize="13sp"
+        android:visibility="gone"
+        android:text="@string/widget_todo_empty" />
+</LinearLayout>

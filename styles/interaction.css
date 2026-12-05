@@ -1,0 +1,54 @@
+/* Electron 的原生拖动区域不遵循网页弹层的 z-index。
+   默认整页都可点击，由 window-drag.js 的标题指针捕获移动窗口。 */
+body.widget-mode,
+body.widget-mode * {
+    -webkit-app-region: no-drag !important;
+    app-region: no-drag !important;
+}
+
+.window-drag-handle {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 100px;
+    min-height: 40px;
+    padding: 6px 16px;
+    color: #596e65;
+    font-size: 12px;
+    border-radius: 7px;
+    cursor: grab;
+    user-select: none;
+}
+.window-drag-handle:hover { background: rgba(62, 107, 97, .06); }
+.window-drag-handle:active { cursor: grabbing; }
+.window-drag-grip { width: 15px; height: 20px; flex-shrink: 0; }
+body.widget-mode .calendar-kicker,
+body.widget-mode .window-drag-handle,
+body.widget-mode .window-drag-handle * {
+    -webkit-app-region: no-drag !important;
+    app-region: no-drag !important;
+}
+
+/* 打开菜单/弹窗后，底下也不能残留可拖动区域，否则会吞掉真实鼠标点击。
+   使用 :has 自动跟随显示状态，避免通过别的入口关闭时遗留状态。 */
+body.widget-mode:has(.menu-dropdown.show),
+body.widget-mode:has(.menu-dropdown.show) *,
+body.widget-mode:has(#editOverlay[style*="grid"]),
+body.widget-mode:has(#editOverlay[style*="grid"]) *,
+body.widget-mode:has(.overlay[style*="block"]),
+body.widget-mode:has(.overlay[style*="block"]) *,
+body.widget-mode:has(.diary-overlay[style*="flex"]),
+body.widget-mode:has(.diary-overlay[style*="flex"]) * {
+    -webkit-app-region: no-drag !important;
+    app-region: no-drag !important;
+}
+.menu-close { width: 34px; height: 34px; }
+.menu-tab { min-height: 36px; }
+@media (max-width: 850px) {
+    .window-drag-handle { min-width: 48px; padding: 4px 8px; }
+    .window-drag-handle span { display: none; }
+}
+
+.calendar-kicker { cursor: grab; user-select: none; }

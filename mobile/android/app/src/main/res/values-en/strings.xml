@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- 英文系统下的应用名，以及选择小组件时显示的名称、说明与预览文字；中文原文在 values/strings.xml。 -->
+<resources>
+    <string name="app_name">Suishi</string>
+    <string name="title_activity_main">Suishi</string>
+
+    <string name="widget_calendar_label">Suishi · Calendar</string>
+    <string name="widget_calendar_desc">View this month\'s calendar and marks right on your home screen</string>
+    <string name="widget_todo_label">Suishi · To-dos</string>
+    <string name="widget_todo_desc">View your to-dos on your home screen and tap one to mark it done</string>
+
+    <string name="widget_calendar_title">Calendar</string>
+    <string name="widget_weekday_sun">Sun</string>
+    <string name="widget_weekday_mon">Mon</string>
+    <string name="widget_weekday_tue">Tue</string>
+    <string name="widget_weekday_wed">Wed</string>
+    <string name="widget_weekday_thu">Thu</string>
+    <string name="widget_weekday_fri">Fri</string>
+    <string name="widget_weekday_sat">Sat</string>
+    <string name="widget_todo_title">To-dos</string>
+    <string name="widget_todo_empty">No to-dos</string>
+</resources>
